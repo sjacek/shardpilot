@@ -60,6 +60,15 @@ public final class ShardPlan {
         return new ShardPlan(shardCount, assignments, families);
     }
 
+    boolean measured(String family) { return durations.containsKey(family); }
+
+    ShardPlan reassigned(Map<String, Integer> owners) {
+        var result = new TreeMap<>(assignments);
+        // Unknown families keep hash ownership; recordedSeconds must not treat them as measured.
+        owners.forEach((family, owner) -> { if (durations.containsKey(family)) result.put(family, owner); });
+        return new ShardPlan(shardCount, result, durations);
+    }
+
     /**
      * Finds the owner of a measured or unmeasured class.
      * @param className binary class name, including any nested-class suffix

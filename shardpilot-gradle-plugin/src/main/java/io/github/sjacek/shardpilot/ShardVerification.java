@@ -26,6 +26,8 @@ final class ShardVerification {
             task.getClassDirectories().from(options.getClassDirectories());
             task.getShardCount().set(options.getShardCount());
             task.getHistory().set(history);
+            task.getSetupAffinity().set(settings.setupAffinityText());
+            task.getSetupAffinityPath().set(settings.getSetupAffinityFile().map(file -> file.getAsFile().getAbsolutePath()).orElse(""));
             task.getSelectionManifest().set(settings.selectedManifest());
             task.getSelectionIdentity().set(identity);
             task.getSelectionShardCount().set(settings.getShardCount());

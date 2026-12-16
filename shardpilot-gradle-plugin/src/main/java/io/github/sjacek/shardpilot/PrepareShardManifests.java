@@ -25,8 +25,10 @@ import org.gradle.api.tasks.TaskAction;
  */
 @CacheableTask
 public abstract class PrepareShardManifests extends DefaultTask {
+
     /** Creates a Gradle-managed task. */
-    public PrepareShardManifests() { }
+    public PrepareShardManifests() {
+        getSetupAffinity().convention(""); getSetupAffinityPath().convention(""); }
 
     /**
      * Supplies eligible unsharded bytecode.
@@ -91,6 +93,18 @@ public abstract class PrepareShardManifests extends DefaultTask {
     @OutputDirectory
     public abstract DirectoryProperty getDirectory();
 
+    /** Maintained source location, used only for output ownership checks.
+     * @return source path or empty when disabled
+     */
+    @org.gradle.api.tasks.Internal
+    public abstract Property<String> getSetupAffinityPath();
+
+    /** Exact optional affinity document; empty preserves the legacy planner.
+     * @return managed metadata text
+     */
+    @Input
+    public abstract Property<String> getSetupAffinity();
+
     /**
      * Writes sorted baseline and partitions using the same planner as the execution predicate.
      * Validates eligibility/history/count before touching existing evidence. The output directory
@@ -100,6 +114,7 @@ public abstract class PrepareShardManifests extends DefaultTask {
     @TaskAction
     public void prepare() throws IOException {
         var names = ClassManifest.compiled(getClasses().getFiles(), getClassDirectories().getFiles());
+        if (!getSetupAffinity().get().isEmpty()) SetupAffinity.parse(getSetupAffinity().get()).validateEligible(names);
         var history = DurationHistory.parse(getHistory().get());
         if (getSelectionManifest().isPresent()) {
             if (!getShardCount().get().equals(getSelectionShardCount().get())) {
@@ -111,8 +126,15 @@ public abstract class PrepareShardManifests extends DefaultTask {
             history = TestSelection.history(getHistory().get(), names);
         }
         int count = getShardCount().get();
+        if (!getSetupAffinityPath().get().isEmpty()) {
+            var source = java.nio.file.Path.of(getSetupAffinityPath().get());
+            var output = getDirectory().get().getAsFile().toPath();
+            if (EvidenceFiles.canonical(source).startsWith(EvidenceFiles.canonical(output))) throw new IllegalArgumentException("Keep affinity metadata outside generated outputs");
+            TestSelection.protectInput(source, output.resolve("baseline.yaml"), output.resolve("selection.id"));
+            for (int index = 1; index <= count; index++) TestSelection.protectInput(source, output.resolve("planned-" + index + ".yaml"));
+        }
         var directory = getDirectory().get().getAsFile().toPath();
-        ShardManifests.prepare(directory, names, history, count);
+        ShardManifests.prepare(directory, names, history, count, getSetupAffinity().get());
         if (getSelectionIdentity().isPresent()) {
             java.nio.file.Files.copy(getSelectionIdentity().get().getAsFile().toPath(), directory.resolve("selection.id"),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING);

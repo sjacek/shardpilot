@@ -279,7 +279,7 @@ public final class ExecutionEvidence {
         var root = object(document(bytes));
         String mode = choice(root.get("mode"), "full", "explicit");
         if (!mode.equals(expected.selection.get("mode"))) throw problem(SELECTION_MISMATCH);
-        if (BigDecimal.valueOf(2).equals(root.get("schemaVersion"))) {
+        if (BigDecimal.valueOf(2).equals(root.get("schemaVersion")) || BigDecimal.valueOf(3).equals(root.get("schemaVersion"))) {
             state.reportVersion = 2;
             var plans = new TreeMap<String, String>();
             expected.nodes.forEach((index, node) -> plans.put(Integer.toString(index), node.planHash));

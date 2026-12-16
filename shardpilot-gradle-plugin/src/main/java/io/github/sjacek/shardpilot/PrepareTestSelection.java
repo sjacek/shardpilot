@@ -21,8 +21,10 @@ import org.gradle.api.tasks.TaskAction;
 /** Validates selection before candidate filtering; only managed inputs survive configuration caching. */
 @CacheableTask
 public abstract class PrepareTestSelection extends DefaultTask {
+
     /** Creates the Gradle-managed producer. */
     public PrepareTestSelection() {
+        getSetupAffinity().convention(""); getSetupAffinityPath().convention("");
         // Frozen input must verify the current checkout even when bytecode/report bytes are unchanged.
         // Both checks matter: a worker must neither skip restoration nor restore its result from cache.
         getOutputs().upToDateWhen(task -> !((PrepareTestSelection) task).getSnapshotDirectory().isPresent());
@@ -126,6 +128,18 @@ public abstract class PrepareTestSelection extends DefaultTask {
     @OutputDirectory
     public abstract DirectoryProperty getDirectory();
 
+    /** Maintained source location, used only for output ownership checks.
+     * @return source path or empty when disabled
+     */
+    @org.gradle.api.tasks.Internal
+    public abstract Property<String> getSetupAffinityPath();
+
+    /** Exact optional affinity document; empty preserves the legacy planner.
+     * @return managed metadata text
+     */
+    @Input
+    public abstract Property<String> getSetupAffinity();
+
     /**
      * Validates before publishing the selected baseline. Invalid input cannot fall back to full.
      * @throws IOException if a manifest or report cannot be read/written
@@ -133,8 +147,16 @@ public abstract class PrepareTestSelection extends DefaultTask {
     @TaskAction
     public void prepare() throws IOException {
         var directory = getDirectory().get().getAsFile().toPath();
+        if (!getSetupAffinityPath().get().isEmpty()) {
+            var source = java.nio.file.Path.of(getSetupAffinityPath().get());
+            if (EvidenceFiles.canonical(source).startsWith(EvidenceFiles.canonical(directory))) throw new IllegalArgumentException("Keep affinity metadata outside generated outputs");
+            for (String file : java.util.List.of("selected.yaml", "eligible.yaml", "selection.id", "selection.json", "selection.html", "setup-affinity.json")) {
+                TestSelection.protectInput(source, directory.resolve(file));
+            }
+        }
         if (getPolicyFile().isPresent() || getProfile().isPresent() || getSnapshotDirectory().isPresent()) {
             prepareProfile(directory);
+            affinityReport(directory);
             return;
         }
         if (!getManifestFile().isPresent()) throw new IllegalArgumentException("Selection requires a manifest or a policy/profile pair");
@@ -150,10 +172,23 @@ public abstract class PrepareTestSelection extends DefaultTask {
             var eligible = ClassManifest.compiled(getClasses().getFiles(), getClassDirectories().getFiles());
             var selection = TestSelection.read(getManifestFile().get().getAsFile().toPath(), eligible, getSuite().get());
             selection.write(directory, getHistory().get(), getShardCount().get());
+            affinityReport(directory);
         } catch (IllegalArgumentException failure) {
             TestSelection.writeFailure(directory, failure.getMessage());
             throw failure;
         }
+    }
+
+    private void affinityReport(java.nio.file.Path directory) throws IOException {
+        if (getSetupAffinity().get().isEmpty()) return;
+        java.nio.file.Files.deleteIfExists(directory.resolve("setup-affinity.json"));
+        var affinity = SetupAffinity.parse(getSetupAffinity().get());
+        affinity.validateEligible(ClassManifest.compiled(getClasses().getFiles(), getClassDirectories().getFiles()));
+        var selected = ClassManifest.read(directory.resolve("selected.yaml"), false);
+        var history = TestSelection.history(getHistory().get(), selected);
+        var baseline = ShardPlan.create(history, getShardCount().get());
+        var plan = SetupAffinity.plan(history, getShardCount().get(), selected, getSetupAffinity().get());
+        java.nio.file.Files.writeString(directory.resolve("setup-affinity.json"), affinity.report(selected, baseline, plan, getShardCount().get()));
     }
 
     private void prepareProfile(java.nio.file.Path directory) throws IOException {

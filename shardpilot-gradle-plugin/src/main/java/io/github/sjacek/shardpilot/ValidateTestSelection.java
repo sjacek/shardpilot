@@ -21,8 +21,10 @@ import org.gradle.work.DisableCachingByDefault;
  */
 @DisableCachingByDefault(because = "Read-only guard runs before Test's NO-SOURCE check")
 public abstract class ValidateTestSelection extends DefaultTask {
+
     /** Creates the Gradle-managed guard. */
-    public ValidateTestSelection() { }
+    public ValidateTestSelection() {
+        getSetupAffinity().convention(""); }
 
     /**
      * Supplies whether profile execution must use a frozen common planning snapshot.
@@ -83,6 +85,12 @@ public abstract class ValidateTestSelection extends DefaultTask {
     @Input
     public abstract Property<Integer> getShardIndex();
 
+    /** Exact optional affinity document; empty preserves the legacy planner.
+     * @return managed metadata text
+     */
+    @Input
+    public abstract Property<String> getSetupAffinity();
+
     /**
      * Fails mismatched native class filters even when no Test actions would execute.
      * @throws IOException if the validated snapshot cannot be read
@@ -94,7 +102,7 @@ public abstract class ValidateTestSelection extends DefaultTask {
         }
         ShardPlan.validateShard(getShardCount().get(), getShardIndex().get());
         var selected = ClassManifest.read(getSelectionManifest().get().getAsFile().toPath(), false);
-        var plan = ShardPlan.create(TestSelection.history(getHistory().get(), selected), getShardCount().get());
+        var plan = SetupAffinity.plan(TestSelection.history(getHistory().get(), selected), getShardCount().get(), selected, getSetupAffinity().get());
         selected.removeIf(name -> plan.shardFor(name) != getShardIndex().get());
         var actual = ClassManifest.compiled(getClasses().getFiles(), getClassDirectories().getFiles());
         if (!actual.equals(selected)) {

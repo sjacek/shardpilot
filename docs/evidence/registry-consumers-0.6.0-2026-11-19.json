@@ -1,0 +1,1366 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-11-19",
+  "version": "0.6.0",
+  "status": "PASSED",
+  "source": "audited-registries",
+  "consumerSourceCommit": "a4f36392494955c10a415b03c290cba25005795a",
+  "auditedReleaseSourceCommit": "55c44e8d85f0b75c83807c62211bbac71797f83e",
+  "environment": {
+    "execution": "local-maintainer",
+    "os": "Windows-11-10.0.26300-SP0",
+    "gradle": "9.9.1",
+    "maven": "3.10.0",
+    "jdk": "Temurin 25.0.1",
+    "testBytecodeRelease": 17
+  },
+  "audit": {
+    "passed": true,
+    "version": "0.6.0",
+    "defaultPublishedVersion": "0.6.0",
+    "dispatchInputs": {},
+    "sourceCommit": "55c44e8d85f0b75c83807c62211bbac71797f83e",
+    "toolingCommit": "a4f36392494955c10a415b03c290cba25005795a",
+    "runUrl": "https://github.com/sjacek/shardpilot/actions/runs/44404724545",
+    "artifactSha256": "sha256:d9fe8d50b28f267ffa52f4b83260e1b6df17729c7db981660b9711c64e46ddb9",
+    "reportSha256": "ad8564ba68e05058e9f80f91e62d8261e0a7e57c697cf720156794c8d176e29f",
+    "registryArtifacts": 15,
+    "openPgpSignatures": 10,
+    "measuredRuns": 28,
+    "comparisons": 8,
+    "outboundAttempts": 0,
+    "positiveControlAttempts": 1,
+    "rejectedMutations": 24,
+    "verifiedToolingFiles": 13
+  },
+  "publication": {
+    "schemaVersion": 1,
+    "version": "0.6.0",
+    "source": "audited-registries",
+    "provenance": {
+      "sourceTag": "v0.6.0",
+      "sourceCommit": "55c44e8d85f0b75c83807c62211bbac71797f83e",
+      "auditSha256": "d8f83178c0494fc4f26d1509c4c9cbdc068bf51b15f8d2c7d285668e9a1d513f"
+    },
+    "files": {
+      "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-javadoc.jar": {
+        "sha256": "9917ad159cc6d9d3a1eb61964f3f559d26f2ebdb8f6d7a9e6067c28f35d8085d",
+        "bytes": 607946
+      },
+      "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-sources.jar": {
+        "sha256": "9ba1270b212267efff061f5e74b865f86f1fb1dd7c9fd8862aac252dbb494aa6",
+        "bytes": 122427
+      },
+      "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.jar": {
+        "sha256": "a4fa7e649483a36681c4f6c34fd085537a4c3c9d917e5f07b6122c70093786cc",
+        "bytes": 296138
+      },
+      "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.pom": {
+        "sha256": "5054583a86d1a51d9f0546ba7ab971d410758861aba1c9d5d82a8ed6f21b1bdd",
+        "bytes": 2308
+      },
+      "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-javadoc.jar": {
+        "sha256": "8f8898d895b264ac0059f3239a28d1a6d438ad5d30182b8328f823fff88b1f81",
+        "bytes": 193325
+      },
+      "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-sources.jar": {
+        "sha256": "60e4fbdde942c76cd81ecc714c95e6deb9308efb17915ded6a6109bf4adf54c3",
+        "bytes": 33504
+      },
+      "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.jar": {
+        "sha256": "1ea74e648a0ff7485d508e2b2c959f525e0ba9ef99c14f1854cf3f3f41091f02",
+        "bytes": 68731
+      },
+      "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.pom": {
+        "sha256": "761cd5f03986295499d2b24d441ec435b6c0b0b55237f27aaabaf2ba4eefe2a2",
+        "bytes": 5345
+      },
+      "io/github/sjacek/shardpilot-parent/0.6.0/shardpilot-parent-0.6.0.pom": {
+        "sha256": "3ba418ecd166a32ad23b1c10deac2cba74b796001318249cf7a6c385b499909a",
+        "bytes": 18418
+      },
+      "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-javadoc.jar": {
+        "sha256": "a5ef1e55610267943cf8ebff54ec90b8871fb154d0a9f03788723c94f6d31bf0",
+        "bytes": 4619698
+      },
+      "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-sources.jar": {
+        "sha256": "37955a82248c0e40d3e56c85ca38a0cd6d00e577ec0730b45d0758adea7027f2",
+        "bytes": 165056
+      },
+      "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.jar": {
+        "sha256": "f4aed6987d08e3fd32743748f3b6de67e9f2dbe161802d2846047ad59385de18",
+        "bytes": 363593
+      },
+      "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.module": {
+        "sha256": "fa7dc839236b7f94271be8d01b3737aeef4460f2d15900a43038fccdd9ff36b0",
+        "bytes": 3665
+      },
+      "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.pom": {
+        "sha256": "244dfeaf3de389af97f983f9d38f5aeb088ddc70db83f794e1bdbc5a7cdf914a",
+        "bytes": 3188
+      },
+      "io/github/sjacek/shardpilot/io.github.sjacek.shardpilot.gradle.plugin/0.6.0/io.github.sjacek.shardpilot.gradle.plugin-0.6.0.pom": {
+        "sha256": "725833517d307c62aeecb26a8b4a0b6699ddc93cd14d575254cc6210d1f71222",
+        "bytes": 663
+      }
+    }
+  },
+  "registryFiles": [
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-javadoc.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-javadoc.jar",
+      "sha256": "9917ad159cc6d9d3a1eb61964f3f559d26f2ebdb8f6d7a9e6067c28f35d8085d",
+      "bytes": 607946
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0-sources.jar",
+      "sha256": "9ba1270b212267efff061f5e74b865f86f1fb1dd7c9fd8862aac252dbb494aa6",
+      "bytes": 122427
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.jar",
+      "sha256": "a4fa7e649483a36681c4f6c34fd085537a4c3c9d917e5f07b6122c70093786cc",
+      "bytes": 296138
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-core/0.6.0/shardpilot-core-0.6.0.pom",
+      "sha256": "5054583a86d1a51d9f0546ba7ab971d410758861aba1c9d5d82a8ed6f21b1bdd",
+      "bytes": 2308
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-javadoc.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-javadoc.jar",
+      "sha256": "8f8898d895b264ac0059f3239a28d1a6d438ad5d30182b8328f823fff88b1f81",
+      "bytes": 193325
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-sources.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0-sources.jar",
+      "sha256": "60e4fbdde942c76cd81ecc714c95e6deb9308efb17915ded6a6109bf4adf54c3",
+      "bytes": 33504
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.jar",
+      "sha256": "1ea74e648a0ff7485d508e2b2c959f525e0ba9ef99c14f1854cf3f3f41091f02",
+      "bytes": 68731
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-maven-plugin/0.6.0/shardpilot-maven-plugin-0.6.0.pom",
+      "sha256": "761cd5f03986295499d2b24d441ec435b6c0b0b55237f27aaabaf2ba4eefe2a2",
+      "bytes": 5345
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot-parent/0.6.0/shardpilot-parent-0.6.0.pom",
+      "url": "https://repo.maven.apache.org/maven2/io/github/sjacek/shardpilot-parent/0.6.0/shardpilot-parent-0.6.0.pom",
+      "sha256": "3ba418ecd166a32ad23b1c10deac2cba74b796001318249cf7a6c385b499909a",
+      "bytes": 18418
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-javadoc.jar",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-javadoc.jar",
+      "sha256": "a5ef1e55610267943cf8ebff54ec90b8871fb154d0a9f03788723c94f6d31bf0",
+      "bytes": 4619698
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-sources.jar",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0-sources.jar",
+      "sha256": "37955a82248c0e40d3e56c85ca38a0cd6d00e577ec0730b45d0758adea7027f2",
+      "bytes": 165056
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.jar",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.jar",
+      "sha256": "f4aed6987d08e3fd32743748f3b6de67e9f2dbe161802d2846047ad59385de18",
+      "bytes": 363593
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.module",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.module",
+      "sha256": "fa7dc839236b7f94271be8d01b3737aeef4460f2d15900a43038fccdd9ff36b0",
+      "bytes": 3665
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.pom",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/0.6.0/shardpilot-0.6.0.pom",
+      "sha256": "244dfeaf3de389af97f983f9d38f5aeb088ddc70db83f794e1bdbc5a7cdf914a",
+      "bytes": 3188
+    },
+    {
+      "repositoryPath": "io/github/sjacek/shardpilot/io.github.sjacek.shardpilot.gradle.plugin/0.6.0/io.github.sjacek.shardpilot.gradle.plugin-0.6.0.pom",
+      "url": "https://plugins.gradle.org/m2/io/github/sjacek/shardpilot/io.github.sjacek.shardpilot.gradle.plugin/0.6.0/io.github.sjacek.shardpilot.gradle.plugin-0.6.0.pom",
+      "sha256": "725833517d307c62aeecb26a8b4a0b6699ddc93cd14d575254cc6210d1f71222",
+      "bytes": 663
+    }
+  ],
+  "reportSha256": "82535461baaa4165786e7717ddfcd1fd366de2ab62a7aa99467c3b2157ed73f2",
+  "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+  "profilesParity": [
+    {
+      "profile": "smoke-testdata",
+      "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+      "selectedClasses": 2,
+      "status": "PASSED"
+    },
+    {
+      "profile": "full-testdata",
+      "decisionIdentity": "ab9fec4ed1c7801038adcde7a98052bddfadc5162a87f0f9706a68e228f946b0",
+      "selectedClasses": 3,
+      "status": "PASSED"
+    },
+    {
+      "profile": "acceptance-affected-testdata",
+      "decisionIdentity": "6af326c329bdcc4b9a3a93ea3eac07e0d144af6d6b66623ac4a9ddc7973d1478",
+      "selectedClasses": 2,
+      "status": "PASSED"
+    }
+  ],
+  "cases": [
+    {
+      "name": "gradle-smoke-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "gradle",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:29.688020Z",
+            "finishedAt": "2026-11-19T05:19:32.370773Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:32.422509Z",
+            "finishedAt": "2026-11-19T05:19:34.817499Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:19:34.868180Z",
+          "finishedAt": "2026-11-19T05:19:36.100669Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 2,
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "0284e9c02716b7614df5b28137a5b0e27a4dc7c9a1d9252b814e795d4f4e32fa",
+          "compiledArtifactsSha256": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+          "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+            "2": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "smoke-testdata",
+          "profileMode": "SMOKE",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+          "suite": "profile-smoke-testdata"
+        }
+      },
+      "compiledManifestSha256": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 2,
+      "outputs": {
+        "evidence/compiled.json": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "b49d3c15a37f536340e6be50cd53ac420ad78b885a2fb97657bd2fec77e651ce",
+        "evidence/report.html": "78d0bbc319d5041bd053a3505ae9ccedc709fea97b27c4a3f759e6544d5af526",
+        "evidence/report.json": "ba1fe141f338d4a648a2843620063ca6cab48447ece4320348773d24c7f275ce",
+        "evidence/selection.json": "635329a76b0eab724fb1b93219205a75c017e7c59b8cbb0844d2e743c1feb52f",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "3dc8de9b1d296a940b5034d20cab6c3385635bf3b59a5509872f6b70a104cbe6",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "07cf2edc8c45e762f38c90277b2235830480ad7facc07ea1da5eed17785794a0",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "3d846b2d7fb3217bc17f88590c02a8c61297740bb2df5b3b85327323be0177ff",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.PaymentTest.xml": "4ba51cd690f6a1ac559dea55eae6601b7ede6ea95abd7061c783f645ffdbcca4",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "8990dcbedd0a71382d5334aee4010e0c706e4bc1589fff833ce926e1726f838b",
+        "binding.log": "25f711bbed765e42c6900d0e477b768ce17fdda1dc27882b5cb381f130863078",
+        "planning.log": "51eecab84addb0c9ecf01e70ae49fbc971047302e036f859eb93ad717e486e21",
+        "sealing.log": "a7cfef1526cf495032b2302979302081ea3b85adc844913b7932a0d790ea2b26",
+        "worker-1.log": "201633f7bfb207a5f4374f630e40a5ab592bf384727cb14b1c6cc7e747a4b164",
+        "worker-2.log": "b482100836e935395b01bfc1047d524ababab7892c9de2595a76bca16edd198e",
+        "workflow.json": "336be8ae73f95d5ad70eb2de9f5567043670fb976f2273437fb4725e422dc7b5",
+        "build.gradle": "f26e4ed8994114e3597962363edc70683a2e0c910c3c080dccf7f6ca249ad461",
+        "settings.gradle": "7e202ee4c241a8aaf939d7e73ae2f6077b7434ad0b139988b07e444bcc627b52",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "build/classes/java/test/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "build/classes/java/test/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "build/classes/java/test/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "gradle-full-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "gradle",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:40.409630Z",
+            "finishedAt": "2026-11-19T05:19:42.487019Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:42.535760Z",
+            "finishedAt": "2026-11-19T05:19:44.948377Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:19:45.001743Z",
+          "finishedAt": "2026-11-19T05:19:46.304024Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "full-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "ab9fec4ed1c7801038adcde7a98052bddfadc5162a87f0f9706a68e228f946b0",
+        "selectedClasses": 3,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 3,
+          "executed": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "0e87d96fd85deed76051b565e00f5575037eaece66f86b457f8621ddb2f3413f",
+          "compiledArtifactsSha256": "fa7fc4ca03f63af815b3db23fd3ed62141750e7d4940593cf4efe4e2b4266ded",
+          "decisionIdentity": "ab9fec4ed1c7801038adcde7a98052bddfadc5162a87f0f9706a68e228f946b0",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "ff6ea0e2215df742cd9991a1bb33785467886f61093f60baab3335c8d546c4f8",
+            "2": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "full-testdata",
+          "profileMode": "FULL",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "e07766df3c091f6f9727d27afcae32f106e3e5ca7100fbc9365007d163cb7f2d",
+          "suite": "profile-full-testdata"
+        }
+      },
+      "compiledManifestSha256": "fa7fc4ca03f63af815b3db23fd3ed62141750e7d4940593cf4efe4e2b4266ded",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 3,
+      "outputs": {
+        "evidence/compiled.json": "fa7fc4ca03f63af815b3db23fd3ed62141750e7d4940593cf4efe4e2b4266ded",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "9251c209c5777fa8a71616d41b0ef1ebd136958afc46249c451d7456cf186e6a",
+        "evidence/report.html": "2d31b56ec6751720210dcac1118b42a2759917dd0ab8990ef9c8bfd93c5cfb6b",
+        "evidence/report.json": "abb8445c5cca4123d2d0436ab7706467aeab5c85bc1599fac7bfaf9551874640",
+        "evidence/selection.json": "f495dacb9e5b95b76cac2db01e359154b9f897492e87584c86e453a6a8c78eea",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selection.html": "d0e9c66f76ac11cbaec68b83898ab486e1373b2c55bf17c865962259603ffa2c",
+        "evidence/frozen-selection/selection.id": "702489978c0095c241b53189c37698615a04b246272f5e814a5148a116d99989",
+        "evidence/frozen-selection/selection.json": "5659cfb99dc7633a47cb0ff21eccefa65c179420e6bc0c33da9a6bc02cf72e0a",
+        "evidence/nodes/node-1/evidence.json": "edb5b48ad4fc1e212b749b883c334e953b60778d834f9463cddb441c89aca81a",
+        "evidence/nodes/node-1/plan.yaml": "ff6ea0e2215df742cd9991a1bb33785467886f61093f60baab3335c8d546c4f8",
+        "evidence/nodes/node-2/evidence.json": "eda9bdcc155112986e864ba7e19d5f91f004e6824bd17d5df911e4487a77d6eb",
+        "evidence/nodes/node-2/plan.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "1024b28517352463cd74c49903b6699a89cee4a29d11067e52055b1e60e312d2",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.PaymentTest.xml": "4688ae1e393a1f93b940cb19a99de7dea21ad7bce8845505d3fce6ed605a68c7",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.UnrelatedTest.xml": "9eccfe8bcaea133f5cb5591efd2a5868d2f0b2bc8bc6e2e13df32b0afadb419d",
+        "evidence/frozen-selection/decision/decision.html": "5c23c09782cbd85de0d03195524e78a909fb2d85f705899ddf010a8cda3fefec",
+        "evidence/frozen-selection/decision/decision.id": "c3895dfb9d2d2b084d1bd4f8d28512dcffafe438b9ce36580f78541a38332363",
+        "evidence/frozen-selection/decision/decision.json": "e1183fde91963b893008584971b0fe9da738639dccca1da8402d7a975a4c92bd",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "e07766df3c091f6f9727d27afcae32f106e3e5ca7100fbc9365007d163cb7f2d",
+        "aggregate.log": "8990dcbedd0a71382d5334aee4010e0c706e4bc1589fff833ce926e1726f838b",
+        "binding.log": "b82da8e467fa764ed3fba44174961eb51b2c9b052945ce8f339de6ddeca4c232",
+        "planning.log": "4a01d61314421ea11ca818c5fb8dccc858404cc7db50cbb4a2efcdd4bf730f52",
+        "sealing.log": "bc482822b69d7ea4866c1ff100fb9bfae9b528820d500bd6f85143593a6baf61",
+        "worker-1.log": "043528d88db27da49cc94712bde3fd525295bd0580cfd9481e8fe2129f6c6e06",
+        "worker-2.log": "36ac0f1c1d7d2b50e56842dcd68b7917786500658098c55f4c58cb93fdd8c34f",
+        "workflow.json": "cb5b0ee044172d8a1ae69aee2ff2774ecb1b454c42780e34202e74af93471a12",
+        "build.gradle": "f26e4ed8994114e3597962363edc70683a2e0c910c3c080dccf7f6ca249ad461",
+        "settings.gradle": "7e202ee4c241a8aaf939d7e73ae2f6077b7434ad0b139988b07e444bcc627b52",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "build/classes/java/test/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "build/classes/java/test/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "build/classes/java/test/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "gradle-acceptance-affected-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "gradle",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:52.233023Z",
+            "finishedAt": "2026-11-19T05:19:54.933112Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:19:54.979161Z",
+            "finishedAt": "2026-11-19T05:19:57.543709Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:19:57.598524Z",
+          "finishedAt": "2026-11-19T05:19:59.338957Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "acceptance-affected-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "6af326c329bdcc4b9a3a93ea3eac07e0d144af6d6b66623ac4a9ddc7973d1478",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 2,
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "14af126270164d8e928719c4541f83a1d51b248a8fb3b7638f29bd03b105f1ba",
+          "compiledArtifactsSha256": "d3a10c35cf16139a6f413a52dd3e394d50f71c05ae2d140746a3962acb02e5f3",
+          "decisionIdentity": "6af326c329bdcc4b9a3a93ea3eac07e0d144af6d6b66623ac4a9ddc7973d1478",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "5e118c886a830db9fe46eb5e669fd462d0ce2644d962f3c86b652b02c9dd364d",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+            "2": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "acceptance-affected-testdata",
+          "profileMode": "AFFECTED",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "49e10c00a18ae76e09fc0a76662c2694a1c5d7990eb82bd7840ca5f5931f0f8e",
+          "suite": "profile-acceptance-affected-testdata"
+        }
+      },
+      "compiledManifestSha256": "d3a10c35cf16139a6f413a52dd3e394d50f71c05ae2d140746a3962acb02e5f3",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 2,
+      "outputs": {
+        "evidence/compiled.json": "d3a10c35cf16139a6f413a52dd3e394d50f71c05ae2d140746a3962acb02e5f3",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "ec56d2398f9dcfe5d86406d7645bd44489a601f19e1517b61f144aa6705f3559",
+        "evidence/report.html": "d293e389abfbfb7e0dc3c4ef72d54510f22bcd8ea12c8f6c3c0dd9a05fd5df77",
+        "evidence/report.json": "5b5fc3cddb7f08284ff05f6abdc75f78843e6e993d633c4cdb03fc56c75de26d",
+        "evidence/selection.json": "a381a211cca9eded116a22f408d566e21b17257219a25c65604bd8a82fd01335",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "56eb26de2ff5642f057c21e759986104d6efb3950a6de9f27c2221e292bfd9c0",
+        "evidence/frozen-selection/selection.id": "5d6f4f2805fc416b6486f87e21dc18404c469e3f0d511113204605feb0ce57ec",
+        "evidence/frozen-selection/selection.json": "75bc944ffbef23d571419bc66f622d589f5ab4e688a256f5809de11a516784fe",
+        "evidence/nodes/node-1/evidence.json": "12971254f5397add0bd5de118f39a22028d669a1308f8656310dbc9ca88bd823",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "66193972d9194f95d024971d5bba746f39eba06dc39ed633ccc3e96cfe8c7236",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "cb19ccd62d3ad236ad524902e0f3550cd59df8d4762688398f4735285cd01887",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.PaymentTest.xml": "047543e573c2d35f87ea41914b5c1e6e4dfc2fc58ff3907f26adf3eeaabb77cc",
+        "evidence/frozen-selection/decision/decision.html": "246163ee153a0e5bee0a44f4bb456e9b33b5ab9ddb7b89e544fd1a30eede4cb4",
+        "evidence/frozen-selection/decision/decision.id": "0a0e4ca52ba8fd8cc03c6b6531bb97f7258a110e2533a1f871634c36fbb4ced5",
+        "evidence/frozen-selection/decision/decision.json": "ad1b9c1e3c117b7acb0cd82a15b99c2947541fca9d05f02f812146d14f3c7630",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "5e118c886a830db9fe46eb5e669fd462d0ce2644d962f3c86b652b02c9dd364d",
+        "evidence/frozen-selection/decision/selected.yaml": "49e10c00a18ae76e09fc0a76662c2694a1c5d7990eb82bd7840ca5f5931f0f8e",
+        "aggregate.log": "8990dcbedd0a71382d5334aee4010e0c706e4bc1589fff833ce926e1726f838b",
+        "binding.log": "0bca8ac5f3ea54248cfce5eac1bdd5a1f55fa5fd51f1f58370904d722abd97d8",
+        "planning.log": "cdd8d01805fdfc150b290afbf93043fd42e2604cce2f7d293fda5262db0e8621",
+        "sealing.log": "c6a45ec0bc92954201bec417c5b5c96cb80732a4bdfed9f301e8b0e0ce028260",
+        "worker-1.log": "201633f7bfb207a5f4374f630e40a5ab592bf384727cb14b1c6cc7e747a4b164",
+        "worker-2.log": "b482100836e935395b01bfc1047d524ababab7892c9de2595a76bca16edd198e",
+        "workflow.json": "3ae644c087aef93e2fcbc5e7cfd3c12aba5bb86a3b739d72edfe306b3e8e36ca",
+        "build.gradle": "f26e4ed8994114e3597962363edc70683a2e0c910c3c080dccf7f6ca249ad461",
+        "settings.gradle": "7e202ee4c241a8aaf939d7e73ae2f6077b7434ad0b139988b07e444bcc627b52",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "build/classes/java/test/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "build/classes/java/test/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "build/classes/java/test/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "gradle-invalid-bytes",
+      "workflow": {
+        "status": "EXPECTED_REJECTION",
+        "tool": "gradle",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:20:03.694175Z",
+            "finishedAt": "2026-11-19T05:20:04.891565Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:20:04.937574Z",
+            "finishedAt": "2026-11-19T05:20:06.109695Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 1,
+          "startedAt": "2026-11-19T05:20:06.152368Z",
+          "finishedAt": "2026-11-19T05:20:07.261356Z"
+        },
+        "corruption": "bytes",
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "FAILED",
+        "gates": {
+          "provenance": "FAILED",
+          "nativeProcess": "UNKNOWN",
+          "plannedCoverage": "UNKNOWN",
+          "reportedCoverage": "UNKNOWN",
+          "skipPolicy": "UNKNOWN"
+        },
+        "totals": null,
+        "reasons": [
+          "COMPILED_ARTIFACT_MISMATCH"
+        ],
+        "selectionProvenance": null
+      },
+      "compiledManifestSha256": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 0,
+      "outputs": {
+        "evidence/compiled.json": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "48bbc531f8f575e584647c6f1f2efa60de3a32b9ba73d4485f11dce6d863b2ee",
+        "evidence/report.html": "1ab6a7cd8f4c857d215a575b209a9812d11d60656234dd5ec2fb3132a2067e37",
+        "evidence/report.json": "e40a6784af22e09a3aec60d5752162b5d986d11cb3373f15ca7e941e322df5e6",
+        "evidence/selection.json": "635329a76b0eab724fb1b93219205a75c017e7c59b8cbb0844d2e743c1feb52f",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "90297117f08a746b3c43228ffd75012e188803695d2fe39955bcf7e3944b439c",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "a421a7f136cf7aa3075385c9919315c72f75825c56767beb0b3ad442745c1b27",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "dc0b16eff7fd8e3ef036b8eae91da62c95f7cb978faf3bd91042036009653ce8",
+        "binding.log": "bb3cbb8563dfe21f812186ae515d09f7dcc71fe0b3a1717297ab5c6c749843a9",
+        "planning.log": "06cf9e932b2b655db924568f8bcbe6b6d01be0278a64e7ec6a69037833ad4e13",
+        "sealing.log": "780511495fe89e4c80fc950ef9eaa1203aef8240ca0c7f619863640810e9c2d3",
+        "worker-1.log": "895c643255774e77de730f839f436cef0d65cbbc4e05b0bea497f1b7756c0918",
+        "worker-2.log": "73b520016cd3b36c11608b6bb82bc56a59375f23bb8b0b0d4d0835f983a384c2",
+        "workflow.json": "abb8a59d0eb149ce2ec57c528ad219df40eb6d7944d1b51b57abc09c85d12dda",
+        "build.gradle": "f26e4ed8994114e3597962363edc70683a2e0c910c3c080dccf7f6ca249ad461",
+        "settings.gradle": "7e202ee4c241a8aaf939d7e73ae2f6077b7434ad0b139988b07e444bcc627b52",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "build/classes/java/test/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "build/classes/java/test/example/workflow/PaymentTest.class": "33b314559225bb967dd1b131c293363f9f007f72d3ee6eda0fb7ed6f5113de8b",
+        "build/classes/java/test/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "gradle-invalid-revision",
+      "workflow": {
+        "status": "EXPECTED_REJECTION",
+        "tool": "gradle",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:20:11.712756Z",
+            "finishedAt": "2026-11-19T05:20:13.402387Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:20:13.467558Z",
+            "finishedAt": "2026-11-19T05:20:15.829931Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 1,
+          "startedAt": "2026-11-19T05:20:15.878296Z",
+          "finishedAt": "2026-11-19T05:20:17.123055Z"
+        },
+        "corruption": "revision",
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "FAILED",
+        "gates": {
+          "provenance": "FAILED",
+          "nativeProcess": "UNKNOWN",
+          "plannedCoverage": "UNKNOWN",
+          "reportedCoverage": "UNKNOWN",
+          "skipPolicy": "UNKNOWN"
+        },
+        "totals": null,
+        "reasons": [
+          "COMPILED_ARTIFACT_MISMATCH"
+        ],
+        "selectionProvenance": null
+      },
+      "compiledManifestSha256": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 0,
+      "outputs": {
+        "evidence/compiled.json": "2ec04e4a3bf5d62c61551963b5ef292ff8d7294a08b8872ec3fb4c6ee4469006",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "4e71539a0a5b679a9bb7798d811334bf6493538807c24c74f43e4c5fc6560e5b",
+        "evidence/report.html": "a3b03741f725df8797b09afe10e793f6a2301af86055a086bd06d95454e904fc",
+        "evidence/report.json": "98cb00d1e88940bfae63c1b60c76edd2a8345f48bf3eadf5855a4f86f5fc4098",
+        "evidence/selection.json": "635329a76b0eab724fb1b93219205a75c017e7c59b8cbb0844d2e743c1feb52f",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "4fb4be34d71cd0ae28ac6909c71e5d4e2545f36725d0b2413495abeafd6c720f",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "cb1307b5491d386c8ad271ea96d485704f9a9af5f52fcc0dd009a8b5f32ae5cd",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "9fc06b98c372501a7236b4a97b39ed0a76c879cb3f556430ff1e53c6884509bf",
+        "binding.log": "25f711bbed765e42c6900d0e477b768ce17fdda1dc27882b5cb381f130863078",
+        "planning.log": "06cf9e932b2b655db924568f8bcbe6b6d01be0278a64e7ec6a69037833ad4e13",
+        "sealing.log": "6d1b8ca0e9cd0f1a6285432348540e658d7c009e39b0225c8592ee76238f659e",
+        "worker-1.log": "74f8c4ba53de68ebb4b103f7665a126dc7dc66c20a3491e3c4b6fbb93fdb49f0",
+        "worker-2.log": "8f06ca3c790b94aa128b10758bdd62ed5f0b3bad789f30707d67e6e10c3b63aa",
+        "workflow.json": "6239d1dc6483b009ed055fb75b6c19e03bf11f5838542ab87730ce8f5bcda907",
+        "build.gradle": "f26e4ed8994114e3597962363edc70683a2e0c910c3c080dccf7f6ca249ad461",
+        "settings.gradle": "7e202ee4c241a8aaf939d7e73ae2f6077b7434ad0b139988b07e444bcc627b52",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "build/classes/java/test/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "build/classes/java/test/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "build/classes/java/test/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "maven-smoke-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "maven",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:20:31.940592Z",
+            "finishedAt": "2026-11-19T05:20:37.742789Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:20:37.842564Z",
+            "finishedAt": "2026-11-19T05:20:43.018353Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:20:43.131242Z",
+          "finishedAt": "2026-11-19T05:20:46.775263Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 2,
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "0284e9c02716b7614df5b28137a5b0e27a4dc7c9a1d9252b814e795d4f4e32fa",
+          "compiledArtifactsSha256": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+          "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+            "2": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "smoke-testdata",
+          "profileMode": "SMOKE",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+          "suite": "profile-smoke-testdata"
+        }
+      },
+      "compiledManifestSha256": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 2,
+      "outputs": {
+        "evidence/compiled.json": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "a3473e8fd2dd16e78e25a2d70e47f70548a37b7018545f92b890d776adc88be1",
+        "evidence/report.html": "3e64a582380b26bb425e8ed743a80e34daeef14a3cc73da70a668b2084ac5fec",
+        "evidence/report.json": "67094053fa53a72b08b987d2f8f7b08b24f03a3d75fb48dab2729cda327ddc35",
+        "evidence/selection.json": "e62e5a45aa0606b5fef082b36187df21170b3df294005f5370a461ad5596643c",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "e42f95c02416f936cb77c085370fc2dde6079068e0680d3d861b5bbd4207b7bb",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "a2513f10a26cbc3f20c9d52cbc9eb8696a1eb2f39f9f5129f082a1478eabd86f",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "91371b4e89f8b90a4cc1644eec4c87eb070687574480a3ad31d2e777c1dfeb44",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.PaymentTest.xml": "61e969f95de3b23bb68d2201d97d59510ff26f88e8de914abf4980f46ec79fdc",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "4838c72a3575f024267d1cfd8198233d2ac122d145cd71bb62fb1a9f59b5065d",
+        "binding.log": "3f87e6b5518858da177ee779396730d86e5cd084f2562430e30ab14592a07430",
+        "planning.log": "929555aa781cda60f1055a10efa83cdcdab8f73c83dd5e2cc63be7150037f97d",
+        "sealing.log": "d8d0ad59dabb021cc2d53bd887298b650558715cd052ba8bd724b123a545309d",
+        "worker-1.log": "f8baa8411cbfccafb1860fc28b1be960eeb818e54509f3ed2fdfc4eb03e11968",
+        "worker-2.log": "5ef94ccda490ba197e7e534fa7bb57814bd5bcfd8b97b122ceaf9397593ec8f8",
+        "workflow.json": "a5e2616b3bfe955e281dee49494025d70a3c2784b8e8e084fc277cff20debfff",
+        "pom.xml": "f209e4a66b5b65efd1cb4f5d40d73215f72750062738a24294fb0524f695ffb4",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "target/test-classes/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "target/test-classes/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "target/test-classes/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "maven-full-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "maven",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:21:06.429760Z",
+            "finishedAt": "2026-11-19T05:21:13.770428Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:21:13.883487Z",
+            "finishedAt": "2026-11-19T05:21:20.680845Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:21:20.949718Z",
+          "finishedAt": "2026-11-19T05:21:25.830984Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "full-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "ab9fec4ed1c7801038adcde7a98052bddfadc5162a87f0f9706a68e228f946b0",
+        "selectedClasses": 3,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 3,
+          "executed": 3,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "0e87d96fd85deed76051b565e00f5575037eaece66f86b457f8621ddb2f3413f",
+          "compiledArtifactsSha256": "df9a84466bfcea998ae2ec62ca5d445b7075358fa98d3ae72602a0cff4e8fc54",
+          "decisionIdentity": "ab9fec4ed1c7801038adcde7a98052bddfadc5162a87f0f9706a68e228f946b0",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "ff6ea0e2215df742cd9991a1bb33785467886f61093f60baab3335c8d546c4f8",
+            "2": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "full-testdata",
+          "profileMode": "FULL",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "e07766df3c091f6f9727d27afcae32f106e3e5ca7100fbc9365007d163cb7f2d",
+          "suite": "profile-full-testdata"
+        }
+      },
+      "compiledManifestSha256": "df9a84466bfcea998ae2ec62ca5d445b7075358fa98d3ae72602a0cff4e8fc54",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 3,
+      "outputs": {
+        "evidence/compiled.json": "df9a84466bfcea998ae2ec62ca5d445b7075358fa98d3ae72602a0cff4e8fc54",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "356ea5abce6d06ed21ab61dab2abcdd934c01994bf420f3150222ba597121f74",
+        "evidence/report.html": "89350e1c4918e919b6144b01b7af5bb7b56620aaccdf4e10891750bcf942aa8f",
+        "evidence/report.json": "e7eae77ba74dd8ed20337508b7f96960d46582f337f4e360016b23baef60e7e9",
+        "evidence/selection.json": "4ef377e5563c9450dc66dcc27494a1eac44fcefcee993ca8468bbe1f9973c4bf",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selection.html": "d0e9c66f76ac11cbaec68b83898ab486e1373b2c55bf17c865962259603ffa2c",
+        "evidence/frozen-selection/selection.id": "702489978c0095c241b53189c37698615a04b246272f5e814a5148a116d99989",
+        "evidence/frozen-selection/selection.json": "5659cfb99dc7633a47cb0ff21eccefa65c179420e6bc0c33da9a6bc02cf72e0a",
+        "evidence/nodes/node-1/evidence.json": "12ca4de250e9d973d6a3f4f73afea12e9618409d78c1e7f5b16c2355d98568b8",
+        "evidence/nodes/node-1/plan.yaml": "ff6ea0e2215df742cd9991a1bb33785467886f61093f60baab3335c8d546c4f8",
+        "evidence/nodes/node-2/evidence.json": "8afe962a2d3422f7122ef6f3d5f18cceb881e2527bcbcf8a853a84ab6ca16f1e",
+        "evidence/nodes/node-2/plan.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "50cc4cea1f8df11b1ad6cc64a8e8c39bc857a29c8f8e53084283e33c71671eca",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.PaymentTest.xml": "5d1ef0cc138fee69e96094128c67e9e7c281cb2a1a8db9a45b8b4a8a9735fa02",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.UnrelatedTest.xml": "e9a77d59536e4958f8cf4bd1ca1f433a4dc9310f0622b94721f40b53263ba146",
+        "evidence/frozen-selection/decision/decision.html": "5c23c09782cbd85de0d03195524e78a909fb2d85f705899ddf010a8cda3fefec",
+        "evidence/frozen-selection/decision/decision.id": "c3895dfb9d2d2b084d1bd4f8d28512dcffafe438b9ce36580f78541a38332363",
+        "evidence/frozen-selection/decision/decision.json": "e1183fde91963b893008584971b0fe9da738639dccca1da8402d7a975a4c92bd",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "e07766df3c091f6f9727d27afcae32f106e3e5ca7100fbc9365007d163cb7f2d",
+        "aggregate.log": "66d62cb0d6f866818d30f3f38cd89de26976d6578c8e607cbb76fc5022dca98d",
+        "binding.log": "4028ef11c939c61f3a4d7ae36b583cf0f5cdd86e4ca557045d516331ff7492f9",
+        "planning.log": "f19ca9316ac61b584142d78ab2292bc18a2fa1e62cbcdbb636a04bfb1ddbf015",
+        "sealing.log": "6bd42f3e199817f5ee974a9718b811e76de4409bb8df511be910a138e0efbf76",
+        "worker-1.log": "8d9f21ba818b4b316da135c8e8f2d0df684c7b15de1747342c6cb76b9a7ab4cd",
+        "worker-2.log": "8829965a871649040da5cc9389e98a8bbff54f3761d51f7d12b24541f18a4490",
+        "workflow.json": "8f5bf8e7f8d5328b73d1e8687d6ee6e85e14808b8d1ebb0bb06e9865a6b59db4",
+        "pom.xml": "f209e4a66b5b65efd1cb4f5d40d73215f72750062738a24294fb0524f695ffb4",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "target/test-classes/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "target/test-classes/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "target/test-classes/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "maven-acceptance-affected-testdata",
+      "workflow": {
+        "status": "PASSED",
+        "tool": "maven",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:21:46.169802Z",
+            "finishedAt": "2026-11-19T05:21:53.621684Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 0,
+            "startedAt": "2026-11-19T05:21:53.742927Z",
+            "finishedAt": "2026-11-19T05:22:02.226323Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 0,
+          "startedAt": "2026-11-19T05:22:02.326927Z",
+          "finishedAt": "2026-11-19T05:22:08.057181Z"
+        },
+        "corruption": null,
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "acceptance-affected-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "6af326c329bdcc4b9a3a93ea3eac07e0d144af6d6b66623ac4a9ddc7973d1478",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "PASSED",
+        "gates": {
+          "provenance": "PASSED",
+          "nativeProcess": "PASSED",
+          "plannedCoverage": "PASSED",
+          "reportedCoverage": "PASSED",
+          "skipPolicy": "PASSED"
+        },
+        "totals": {
+          "tests": 2,
+          "executed": 2,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "reasons": [],
+        "selectionProvenance": {
+          "cohortSha256": "14af126270164d8e928719c4541f83a1d51b248a8fb3b7638f29bd03b105f1ba",
+          "compiledArtifactsSha256": "e6befa3208e2d1f75d7d46b3027c3b64cbd7225b120dd67dcd56b1724d282127",
+          "decisionIdentity": "6af326c329bdcc4b9a3a93ea3eac07e0d144af6d6b66623ac4a9ddc7973d1478",
+          "eligibilitySha256": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+          "engineVersion": 1,
+          "gitSha256": "5e118c886a830db9fe46eb5e669fd462d0ce2644d962f3c86b652b02c9dd364d",
+          "historySha256": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+          "planSha256": {
+            "1": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+            "2": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75"
+          },
+          "policySha256": "013ba46701069eb34e064ec173c0bb01e64b6a387017e9b5572eaa415b2caff8",
+          "profile": "acceptance-affected-testdata",
+          "profileMode": "AFFECTED",
+          "revision": "a4f36392494955c10a415b03c290cba25005795a",
+          "shardCount": 2,
+          "sourceManifestSha256": "49e10c00a18ae76e09fc0a76662c2694a1c5d7990eb82bd7840ca5f5931f0f8e",
+          "suite": "profile-acceptance-affected-testdata"
+        }
+      },
+      "compiledManifestSha256": "e6befa3208e2d1f75d7d46b3027c3b64cbd7225b120dd67dcd56b1724d282127",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 2,
+      "outputs": {
+        "evidence/compiled.json": "e6befa3208e2d1f75d7d46b3027c3b64cbd7225b120dd67dcd56b1724d282127",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "897efe85be9790585b4ad4ee947c79d55188cc0b44030727539b211902e627f1",
+        "evidence/report.html": "41538b1704ea9d77c6093a1dbf89168069433b635d876f9d0933b64065e30756",
+        "evidence/report.json": "add105c8ee1379b16c8647a294bf709b6256e81308e7e75c8c90294a47e05250",
+        "evidence/selection.json": "41a7438a3094b996b14a9603a8ef78b84f662d6e39126ccc7b46c3787436b3b0",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "56eb26de2ff5642f057c21e759986104d6efb3950a6de9f27c2221e292bfd9c0",
+        "evidence/frozen-selection/selection.id": "5d6f4f2805fc416b6486f87e21dc18404c469e3f0d511113204605feb0ce57ec",
+        "evidence/frozen-selection/selection.json": "75bc944ffbef23d571419bc66f622d589f5ab4e688a256f5809de11a516784fe",
+        "evidence/nodes/node-1/evidence.json": "df533711743a6510e14094dd98ec3b7ee5f3f856952687e1d1e670e34d873eea",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "eedbfdc65e3c975b3933963bf8080b33b8df8d4a690985512b1bbf794ab3bdee",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/nodes/node-2/reports/TEST-example.workflow.LoginTest.xml": "0188d5eecfe68e3d35180d93824b404857576b6079b31cad8a8eef600f8e24fe",
+        "evidence/nodes/node-1/reports/TEST-example.workflow.PaymentTest.xml": "542d4d59e8bb059b64e277a303f837d04e9dfd4cdad97c1d00b9fa1648e6ff3a",
+        "evidence/frozen-selection/decision/decision.html": "246163ee153a0e5bee0a44f4bb456e9b33b5ab9ddb7b89e544fd1a30eede4cb4",
+        "evidence/frozen-selection/decision/decision.id": "0a0e4ca52ba8fd8cc03c6b6531bb97f7258a110e2533a1f871634c36fbb4ced5",
+        "evidence/frozen-selection/decision/decision.json": "ad1b9c1e3c117b7acb0cd82a15b99c2947541fca9d05f02f812146d14f3c7630",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "5e118c886a830db9fe46eb5e669fd462d0ce2644d962f3c86b652b02c9dd364d",
+        "evidence/frozen-selection/decision/selected.yaml": "49e10c00a18ae76e09fc0a76662c2694a1c5d7990eb82bd7840ca5f5931f0f8e",
+        "aggregate.log": "5c3d5c62781f9000e52c80c462cf3425fb104c59bc41f4698363e30683d65568",
+        "binding.log": "1f2e3bb654bd21d828b517cc9cf16a78dfd7face216f650ae89e446feef2b4ce",
+        "planning.log": "a75be49870492616e9d41589a07be507bf00a994dd24969b6de3db5bf81fd779",
+        "sealing.log": "10b895853296aac0e4ff52383147f8caa0d09ee1019c93a408f917824282e8c9",
+        "worker-1.log": "8ee28dcdfcf22a2a62c6d1c92f7c5e47264167cb64cd83f78b9c8531632db3e7",
+        "worker-2.log": "0c2f743d0774bd3f43eb4398b4a8f0b46dae957a7ea70eae0a8e00465d2b6d94",
+        "workflow.json": "7a11ec9368be4f6f4e47f291a622f7ea70ba45f0e6e8961bba358cd3c36313f2",
+        "pom.xml": "f209e4a66b5b65efd1cb4f5d40d73215f72750062738a24294fb0524f695ffb4",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "target/test-classes/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "target/test-classes/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "target/test-classes/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "maven-invalid-bytes",
+      "workflow": {
+        "status": "EXPECTED_REJECTION",
+        "tool": "maven",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:22:25.973391Z",
+            "finishedAt": "2026-11-19T05:22:29.695548Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:22:29.789648Z",
+            "finishedAt": "2026-11-19T05:22:33.465816Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 1,
+          "startedAt": "2026-11-19T05:22:33.560560Z",
+          "finishedAt": "2026-11-19T05:22:37.656143Z"
+        },
+        "corruption": "bytes",
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "FAILED",
+        "gates": {
+          "provenance": "FAILED",
+          "nativeProcess": "UNKNOWN",
+          "plannedCoverage": "UNKNOWN",
+          "reportedCoverage": "UNKNOWN",
+          "skipPolicy": "UNKNOWN"
+        },
+        "totals": null,
+        "reasons": [
+          "COMPILED_ARTIFACT_MISMATCH"
+        ],
+        "selectionProvenance": null
+      },
+      "compiledManifestSha256": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 0,
+      "outputs": {
+        "evidence/compiled.json": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "6667c00e78e3121b1c823583f493436e99dde237adf55289042a07cb1fc8cfcf",
+        "evidence/report.html": "a4f308577693bc39b9d2da770485d1ae9d287ae5518e8c74403868f8382fd709",
+        "evidence/report.json": "c5100b49f89625ead7e5ef5ce5ae2e30b2a526a8f2117012c0698204fb03dc5a",
+        "evidence/selection.json": "e62e5a45aa0606b5fef082b36187df21170b3df294005f5370a461ad5596643c",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "147a77d42e50ddc7be64897dfd19bc3d093c929759876428f4b04dd352cee62c",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "2526fc769634296756e19db76f8ed9604a6a650b99eaf7ab084a53fe4437a64b",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "e842e4743f72a207b03ba181d47217a8c689782af1a08b685947691be477c044",
+        "binding.log": "0bfedee9141e6956fd49d90cdef4004063c7b365d2e680fffe905a847931738c",
+        "planning.log": "cd506e541c0fc62935560d0753ee67dfcc1a41122f3c4dff115757b1b503392d",
+        "sealing.log": "740e6814daa7c15b01c99973a79c92cd9b0c538b565568a2fb746eb938150b6b",
+        "worker-1.log": "ec56b52bc5a200202f5886bf2d1b7b3978da44d6469fad836a6f97c44124070e",
+        "worker-2.log": "1573f4998a0ce34ad3ec864c1240dd11a3465b114c5b16d2f25b217d1c3134e5",
+        "workflow.json": "ea185c6ef8ade04a8ffb2a815d42fddb0eb74c0bbe461ba87a30fa6e4e0aa2b0",
+        "pom.xml": "f209e4a66b5b65efd1cb4f5d40d73215f72750062738a24294fb0524f695ffb4",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "target/test-classes/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "target/test-classes/example/workflow/PaymentTest.class": "33b314559225bb967dd1b131c293363f9f007f72d3ee6eda0fb7ed6f5113de8b",
+        "target/test-classes/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    },
+    {
+      "name": "maven-invalid-revision",
+      "workflow": {
+        "status": "EXPECTED_REJECTION",
+        "tool": "maven",
+        "revision": "a4f36392494955c10a415b03c290cba25005795a",
+        "nativeProcesses": [
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:22:51.547767Z",
+            "finishedAt": "2026-11-19T05:22:55.174430Z"
+          },
+          {
+            "state": "completed",
+            "exitCode": 1,
+            "startedAt": "2026-11-19T05:22:55.298877Z",
+            "finishedAt": "2026-11-19T05:22:59.510787Z"
+          }
+        ],
+        "aggregateProcess": {
+          "state": "completed",
+          "exitCode": 1,
+          "startedAt": "2026-11-19T05:22:59.661318Z",
+          "finishedAt": "2026-11-19T05:23:04.246860Z"
+        },
+        "corruption": "revision",
+        "frozenSnapshotUnchanged": true,
+        "localSyntheticJobMetadata": true,
+        "benchmark": false,
+        "profile": "smoke-testdata",
+        "version": "0.6.0",
+        "consumerSource": "publication",
+        "publicationSha256": "7524685d1e98fb6565cd06c334bed19ae1687539377aca10f7561237202ce529",
+        "workersOffline": true,
+        "decisionIdentity": "d8743759783c2d59be77fb43cacff0de1d8f6dcf542e1f2b62f7cae4d796b56d",
+        "selectedClasses": 2,
+        "eligibleClasses": 3
+      },
+      "c2": {
+        "status": "FAILED",
+        "gates": {
+          "provenance": "FAILED",
+          "nativeProcess": "UNKNOWN",
+          "plannedCoverage": "UNKNOWN",
+          "reportedCoverage": "UNKNOWN",
+          "skipPolicy": "UNKNOWN"
+        },
+        "totals": null,
+        "reasons": [
+          "COMPILED_ARTIFACT_MISMATCH"
+        ],
+        "selectionProvenance": null
+      },
+      "compiledManifestSha256": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+      "compiledRevision": "a4f36392494955c10a415b03c290cba25005795a",
+      "nativeXmlFiles": 0,
+      "outputs": {
+        "evidence/compiled.json": "8979e56d5a3d36b6b3121501de28432c1d64b36da93206f79d4b5048fd700a54",
+        "evidence/eligibility.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/expected.json": "27a334ea9663442deaa93a115d66397c7e723ea7e6d9a18b214db83aebbc565f",
+        "evidence/report.html": "9d410cfdcaf91c40f7ddd0623f1edbaf4e4c2e62b9ca356c817e8d80b6d0890f",
+        "evidence/report.json": "4b62eae66b07c121250d2f9bbbe7e631f33efa387c60023304b88b4c9acc46b6",
+        "evidence/selection.json": "e62e5a45aa0606b5fef082b36187df21170b3df294005f5370a461ad5596643c",
+        "evidence/frozen-selection/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/selected.yaml": "2097f5ccee5e25b4b0964cff39f96cfbad9e9053ab8d3406eba539c483d4d0be",
+        "evidence/frozen-selection/selection.html": "d2b355854afbae8af6e1cd457112aa2dddfad98c1be8f50bc044d4f4e8c0e30f",
+        "evidence/frozen-selection/selection.id": "ffdc0e6cea7ce85468cdda66e3b38a0821dc789d163e6222b961bf0be19a1cd2",
+        "evidence/frozen-selection/selection.json": "99c22e69cc05cec6a5809738a546b63c8e2b2ea1373f4611adbbb735d6909db3",
+        "evidence/nodes/node-1/evidence.json": "c7d6ea2460e11e5443f255a7aea03d4b96d88fdaa3f63dda03d154ab7a08e184",
+        "evidence/nodes/node-1/plan.yaml": "f607e5ef722ee5315763cbf1d68718967d4fee4561262db05b1ea53efbf25f95",
+        "evidence/nodes/node-2/evidence.json": "ac25ba5fd3024f4904c36cf65b63972cd100e725f1b3e997cbf88109ffc3e840",
+        "evidence/nodes/node-2/plan.yaml": "5fd8affcc44aa8768f2b7162a34d37e23d10383c3bd7a4ed9ae5d3b073046e75",
+        "evidence/frozen-selection/decision/decision.html": "0332de9c32eb3cf7b3f087d33b28facd6d86bbc9858117e2d38408bd410a9d76",
+        "evidence/frozen-selection/decision/decision.id": "99901fd7be1e6742d7547cfd988033cdedd92adcddcb92f3e3103f0c1c72fdd4",
+        "evidence/frozen-selection/decision/decision.json": "2cae37cf2de871e9232268f4431f8bf8a76984a22ca879bb98423d0bee29e390",
+        "evidence/frozen-selection/decision/eligible.yaml": "6dd060c6c34751ddb5f16d133ba51743e8dd47aec8086db0548dda9d8ff0294e",
+        "evidence/frozen-selection/decision/git.json": "b84ae2358f8978b0aef19f02eb309001265ad62ad6eebd4d7d814843e8247abb",
+        "evidence/frozen-selection/decision/selected.yaml": "89041eac0110f38f2de6ac6afdf0a26f89814391f036284e99d8a3e4547ecd1c",
+        "aggregate.log": "e31d10b9c17efd838e45760200b58c34f34417be1ef02891ff43255e08430275",
+        "binding.log": "909f07d9fbe8bf7215882204efd9812338742a8e4901fbf101dcb4fdce34a2f1",
+        "planning.log": "4cc0bbc33902a103e300aad25dfb5ce426f820a0ec46e355bbbdc1bceba87c9e",
+        "sealing.log": "f28f1aa28439fc5ae2ffa8aeaf090b6bd459e693613ac784ed7e3f80d9bc69f7",
+        "worker-1.log": "926807afa422f6a78c5bcd898130a9060c23540d873ea99e570882d6c61c975e",
+        "worker-2.log": "0197b061f2586ea1ed510c24670dbae3bb492b97590f9e9741f9ed1dc13fbca6",
+        "workflow.json": "990b755841f8b37f14d265ddfd411372fcec7580b3556cba02bb869395d1f0a3",
+        "pom.xml": "f209e4a66b5b65efd1cb4f5d40d73215f72750062738a24294fb0524f695ffb4",
+        "policy.yaml": "f1110378b42a68b8b30f95b505f5da18d8d7fa50e726e2483eeb2cdea6c85c37",
+        "durations.tsv": "7d758486cb6ece57ea0d4382bebb99e2587a50a7e0be29a98604453279f438c3",
+        "src/test/java/example/workflow/LoginTest.java": "cd9b30f2d39bc96db3e0ebb94de3c8361224309c8d26a075b3cd27c9a0524a37",
+        "src/test/java/example/workflow/PaymentTest.java": "0748e16ebee9a625075154b6cfed71a2d0b4601095ef5adc43d35405f881c732",
+        "src/test/java/example/workflow/UnrelatedTest.java": "a27455571a68955f338410db848f9fd97b3a80d09bbc2d7e9d094f764c9fc8fa",
+        "target/test-classes/example/workflow/LoginTest.class": "7b0bc344663f071d109247deabad6b44340706e8b4110193b49f8bdc4daf7cd6",
+        "target/test-classes/example/workflow/PaymentTest.class": "199bc754627836a96507c4835443d8f21d143b7384a684820193b7021e60e9ca",
+        "target/test-classes/example/workflow/UnrelatedTest.class": "b227cfe9d3cbe1fde592c1aac595110f90d6d4023deec489216e1cb61b253267"
+      }
+    }
+  ],
+  "retainedArchive": {
+    "localPath": "build/registry-consumer-acceptance-0.6.0-2026-11-19/registry-consumers-0.6.0-2026-11-19-reports.zip",
+    "sha256": "6b40d1bf47142b0715189e27191d19eba27319d8ca02d0e5fb79a3a37fb38466",
+    "bytes": 6918397,
+    "files": 400,
+    "retentionIndexSha256": "91c945799f39f2bc20cdbe6db43aef99a4df5d2071e64557775ba6c22fcbf22a"
+  },
+  "limits": [
+    "Synthetic local job metadata; not hosted CI execution or a service migration.",
+    "Warm reviewed dependency downloads; preparation, workers and aggregation requested offline mode.",
+    "No network namespace or strace in this consumer run; see the separately verified input audit.",
+    "Affected profile uses the documented broad fixture rule over a real committed Git diff.",
+    "No performance measurement or independent security certification."
+  ],
+  "benchmark": false
+}

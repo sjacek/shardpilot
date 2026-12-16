@@ -15,7 +15,7 @@ import org.gradle.work.DisableCachingByDefault;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Prepares C2 selection v2 from retained C5/C3 artifacts without scheduling Git, compilation or tests.
+ * Prepares C2 selection v2, or opt-in affinity v3, from retained C5/C3 artifacts without running producers.
  * File properties are metadata-only: core bounds reads and validates aliases before Gradle can walk
  * an untrusted snapshot. Use already retained paths instead of wiring these properties to producer
  * outputs: their inputs must be available without scheduling compilation or tests.
@@ -28,6 +28,7 @@ public abstract class PrepareExecutionSelection extends ExecutionArtifactTask {
         doNotTrackState("Validate retained selection and artifact boundaries before any Gradle file snapshots");
         var providers = getProject().getProviders();
         var layout = getProject().getLayout();
+        getSetupAffinityFile().convention(layout.file(providers.gradleProperty("shardpilot.setupAffinityFile").map(File::new)));
         getProfile().convention(providers.gradleProperty("shardpilot.selectionProfile"));
         getRevision().convention(providers.gradleProperty("shardpilot.executionRevision"));
         getSuite().convention(providers.gradleProperty("shardpilot.selectionSuite").orElse(getProfile().map(ProfileSelection::defaultSuite)));
@@ -95,7 +96,7 @@ public abstract class PrepareExecutionSelection extends ExecutionArtifactTask {
     public abstract Property<Integer> getShardCount();
 
     /** Generated executable selection document.
-     * @return canonical selection v2 output outside all retained input trees
+     * @return canonical selection v2/v3 output outside all retained input trees
      */
     @OutputFile
     public abstract RegularFileProperty getSelectionFile();
@@ -119,6 +120,12 @@ public abstract class PrepareExecutionSelection extends ExecutionArtifactTask {
         options.getRevision().convention(getRevision()); options.getSuite().convention(getSuite());
     }
 
+    /** Optional affinity input, read and bounded by the artifact-only core.
+     * @return optional metadata file
+     */
+    @Internal
+    public abstract RegularFileProperty getSetupAffinityFile();
+
     /**
      * Writes fresh canonical evidence after ownership validation; replay failures revoke the prior output.
      * Configuration/ownership errors may fail earlier, so consumers must require this invocation's outcome.
@@ -130,7 +137,8 @@ public abstract class PrepareExecutionSelection extends ExecutionArtifactTask {
                 getEligibilityFile().get().getAsFile().toPath(), getHistoryFile().isPresent() ? getHistoryFile().get().getAsFile().toPath() : null,
                 getExplicitManifestFile().isPresent() ? getExplicitManifestFile().get().getAsFile().toPath() : null,
                 getProfile().get(), getRevision().get(), getSuite().get(), getShardCount().get(), compiledInputs());
-        String hash = ExecutionSelection.write(inputs, getSelectionFile().get().getAsFile().toPath());
+        String hash = ExecutionSelection.write(inputs, getSelectionFile().get().getAsFile().toPath(),
+                getSetupAffinityFile().isPresent() ? getSetupAffinityFile().get().getAsFile().toPath() : null);
         getLogger().lifecycle("ShardPilot execution selection SHA-256: {}", hash);
     }
 }

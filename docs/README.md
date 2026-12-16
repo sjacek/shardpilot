@@ -2,6 +2,8 @@
 
 Current release: **[0.6.0](releases/0.6.0.md)**, published in both registries on 18 November 2026.
 See [fresh Gradle/Maven consumer acceptance](release-consumers.md) for the separate package-consumer checks.
+The [19 November registry acceptance](reports/registry-consumers-0.6.0-2026-11-19.md) passed
+smoke/full/affected profiles and C2/C3 checks for both tools using authenticated published bytes.
 
 [![ShardPilot avatar: three parallel green shard towers and a mint fan-out arrow.](assets/branding/shardpilot-avatar-256.png)](assets/branding/README.md)
 
@@ -14,7 +16,7 @@ for either adapter. Current snippets target this
 release; use the [local development setup](https://github.com/sjacek/shardpilot/blob/main/README.md#local-plugin-development) for source changes.
 
 The default [published/audited baseline is 0.6.0](published-artifact-audit.md#published-060-baseline-18-november-2026).
-[Current audit status](security-review-2026-11-12.md#current-status-18-november-2026)
+[Current audit status](security-review-2026-11-12.md#current-status-19-november-2026)
 distinguishes registry evidence, source CI checks and remaining assurance work.
 
 ![Coding agents choose relevant tests from a growing suite and distribute classes across three balanced parallel CI shards. The screen reads: Too many tests? Choose relevant tests. Run balanced shards.](assets/illustrations/shardpilot-agent-team.png)

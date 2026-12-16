@@ -8,6 +8,25 @@ remaining work. It is not an independent penetration test, a dependency vulnerab
 production-security approval. The report's recommendations are inputs to this review, not
 instructions that authorize changes to GitHub settings, publication or consumer infrastructure.
 
+## Current status: 19 November 2026
+
+Published **0.6.0** remains the reviewed baseline. The default-input audit and the separate
+registry-mode profile/C2/C3 consumer acceptance are now complete; the historical checkpoints
+below preserve their original outstanding work and evidence boundaries.
+
+| Area | Confirmed evidence | Boundary / next step |
+| --- | --- | --- |
+| Default published baseline | [Audit 44404724545](https://github.com/sjacek/shardpilot/actions/runs/44404724545), using tooling `a4f3639`, ran with no version input and selected 0.6.0/source `55c44e8`. All fifteen registry files, ten signatures, 28 isolated executions, eight comparisons and 24 negative controls passed. | The original explicit-version audit and its former 0.5.0 policy snapshot remain unchanged. |
+| Fresh registry consumers | [Local receipt and report](reports/registry-consumers-0.6.0-2026-11-19.md): all ten Gradle/Maven smoke/full/affected and byte/revision rejection scenarios passed using authenticated published files. Positive C2/C3 verification and profile-decision parity passed. | Windows/JDK 25, Gradle 9.9.1, Maven 3.10.0; synthetic local job metadata. No hosted registry-consumer job or production service migration is claimed. |
+| Source CI and Pages | [Main run 44401822765](https://github.com/sjacek/shardpilot/actions/runs/44401822765) passed all fifteen jobs; [Pages deployment](https://github.com/sjacek/shardpilot/actions/runs/44401821582) passed for the same tooling revision. | Candidate-publication consumers in CI remain distinct from the local registry-mode receipt. |
+| Remaining assurance and adoption | Registry acceptance enables controlled service CI adoption. | Preserve independent full-suite gates and reviewed service policies. Real-suite benchmarking remains deferred; independent external security assurance remains separate. |
+
+The [compact registry-consumer record](evidence/registry-consumers-0.6.0-2026-11-19.json) binds
+the exact publication cohort, source-audit identity, scenario outputs and retained archive.
+The [audit details](published-artifact-audit.md#subsequent-default-input-and-consumer-checks)
+separate source/tooling revisions and observed network isolation. Dated dependency findings
+and their scoped treatment below remain visible; this is not a zero-vulnerability claim.
+
 ## Current status: 18 November 2026
 
 Published **0.6.0** is the reviewed audit baseline, bound to signed tag `v0.6.0` and source
@@ -259,5 +278,5 @@ The earlier hosted `bb712b0` run stopped in cache warmup on a missing local-cand
 before SCA or matrix execution. The helper then added a five-file invocation-bound candidate
 baseline to that offline-resolution step. At that stage, the all-realms Maven gate still blocked
 on Site/Jetty. The later explicit producer tooling boundary and green hosted confirmation are
-recorded in the [current status](#current-status-18-november-2026) above. Findings remain visible,
+recorded in the [current status](#current-status-19-november-2026) above. Findings remain visible,
 the blocking threshold is unchanged, and real-suite performance measurement remains deferred.

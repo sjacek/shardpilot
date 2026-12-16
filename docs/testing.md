@@ -45,6 +45,13 @@ The [published-artifact workflow](published-artifact-audit.md#full-audit-in-gith
 use an empty version after the policy update reaches its selected tooling revision. Its original
 0.6.0 audit explicitly supplied that version while the tooling default was still 0.5.0.
 Registry-mode profile/C2/C3 [fresh-consumer acceptance](release-consumers.md) is a separate gate.
+The [19 November 0.6.0 acceptance](reports/registry-consumers-0.6.0-2026-11-19.md) passed all
+ten scenarios using fifteen authenticated registry files in fresh Gradle/Maven projects.
+Smoke/full/affected decisions agreed between tools, positive C2/C3 reports passed, and changed
+bytes or a wrong expected revision blocked native workers and aggregation. The compact receipt
+binds the locally retained XML, JSON/HTML, frozen decisions, compilation manifests and logs.
+This Windows/JDK-25 receipt does not replace the hosted JDK matrix, Linux network-isolation
+audit or service-specific acceptance. Benchmarking remains deferred.
 Historical results below retain their original toolchains and scope.
 
 ## 0.5.0 release verification

@@ -156,6 +156,7 @@ protected overflow. It retains compact per-path decisions plus full JSON/HTML fo
 scenarios. Input hashes and runtime hashes bind the result. This matrix tests configuration
 coverage; it is neither a real MR diff, new native test execution nor a benchmark.
 
-See the [17 November evidence report](reports/consumer-ci-baseline-2026-11-17.md). Publishing
-and checking the development candidate from both registries, replacing service selectors,
-and native C2/C3 production wiring remain separate steps. Performance measurement stays deferred.
+See the [17 November evidence report](reports/consumer-ci-baseline-2026-11-17.md). Publication
+and [fresh registry consumer acceptance](reports/registry-consumers-0.6.0-2026-11-19.md) are complete
+for 0.6.0. Replacing service selectors and native C2/C3 production wiring remain separate steps.
+Performance measurement stays deferred.
