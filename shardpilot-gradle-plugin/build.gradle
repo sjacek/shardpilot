@@ -90,7 +90,7 @@ dependencies {
     executionJunitFixtureImplementation 'org.junit.jupiter:junit-jupiter'
     executionJunitFixtureImplementation 'org.junit.platform:junit-platform-launcher'
     executionSpockFixtureImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
-    executionSpockFixtureImplementation 'org.apache.groovy:groovy:5.1.3'
+    executionSpockFixtureImplementation 'org.apache.groovy:groovy:5.1.4'
     executionSpockFixtureImplementation 'org.junit.platform:junit-platform-launcher:6.1.3'
     executionTestNgFixtureImplementation 'org.testng:testng:7.12.0'
 }
@@ -125,7 +125,7 @@ test {
             rootProject.fileTree('testing/published-artifacts'), rootProject.file('scripts/published_artifacts.py'),
             rootProject.file('scripts/run_published_artifact_audit.py'), rootProject.file('scripts/published_audit_report.py'))
             .withPropertyName('publishedArtifactAudit')
-    inputs.files(rootProject.file('security/scan-policy.json'), rootProject.file('security/grype.yaml'),
+    inputs.files(rootProject.file('security/scan-policy.json'), rootProject.file('security/grype-checksums.json'), rootProject.file('security/grype.yaml'),
             rootProject.file('security/gradle-sdk-artifacts.json'),
             rootProject.file('scripts/security_reports.py'), rootProject.file('scripts/security_scopes.py'),
             rootProject.file('scripts/maven_security_inventory.py'), rootProject.file('gradle/security-inventories.gradle'))
@@ -147,6 +147,9 @@ test {
             rootProject.file('scripts/prepare-maven-consumer-checksums.groovy'),
             rootProject.file('gradle/verification-fixtures.gradle')).withPropertyName('dependencyVerificationPolicy')
     systemProperty 'shardpilot.test.verificationMetadata', rootProject.file('gradle/verification-metadata.xml').absolutePath
+    inputs.files(['junit-jupiter', 'spock', 'testng'].collect {
+        rootProject.file("examples/gradle/${it}/testcontainers/build.gradle")
+    }).withPropertyName('infrastructureExampleDependencies')
     // NormalizeSvgTest inspects committed previews; changed renders must invalidate cached results.
     inputs.files(rootProject.fileTree('docs/diagrams') { include '*.puml', '*.svg' })
             .withPropertyName('documentationDiagramPreviews')

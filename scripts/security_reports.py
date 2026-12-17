@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import os
+import platform
 from pathlib import Path
 import re
 import subprocess
@@ -41,6 +42,37 @@ def policy():
     if type(age) is not int or not 1 <= age <= 720:
         raise ValueError('Invalid vulnerability database age policy')
     return value
+
+
+def verify_scanner(binary, system=None, machine=None):
+    """Verify installed bytes against the reviewed release before executing the scanner."""
+    version = policy()['scannerVersion']
+    pins = read_json(ROOT / 'security/grype-checksums.json')
+    manifest_url = f'https://github.com/anchore/grype/releases/download/v{version}/grype_{version}_checksums.txt'
+    if (set(pins) != {'schemaVersion', 'version', 'checksums', 'platforms'} or pins['schemaVersion'] != 1
+            or pins['version'] != version or set(pins['checksums']) != {'url', 'sha256'}
+            or pins['checksums']['url'] != manifest_url
+            or not re.fullmatch(r'[a-f0-9]{64}', pins['checksums']['sha256'])
+            or set(pins['platforms']) != {'linux-amd64', 'windows-amd64'}):
+        raise ValueError('Invalid or stale reviewed Grype checksums')
+    for key, entry in pins['platforms'].items():
+        suffix = 'linux_amd64.tar.gz' if key == 'linux-amd64' else 'windows_amd64.zip'
+        if (set(entry) != {'url', 'archiveSha256', 'binarySha256'}
+                or entry['url'] != f'https://github.com/anchore/grype/releases/download/v{version}/grype_{version}_{suffix}'
+                or any(not re.fullmatch(r'[a-f0-9]{64}', entry[field]) for field in ('archiveSha256', 'binarySha256'))):
+            raise ValueError('Invalid reviewed Grype platform checksums')
+    system = (system or platform.system()).lower()
+    machine = (machine or platform.machine()).lower()
+    if system not in ('linux', 'windows') or machine not in ('amd64', 'x86_64'):
+        raise ValueError('Grype platform has no reviewed binary checksum')
+    key = system + '-amd64'
+    path = Path(binary)
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('Grype binary must be a regular file')
+    actual = sha256(path)
+    if actual != pins['platforms'][key]['binarySha256']:
+        raise ValueError('Installed Grype binary SHA-256 differs from reviewed release')
+    return {'version': version, 'platform': key, 'binarySha256': actual, 'passed': True}
 
 
 def identity(component):
@@ -281,9 +313,10 @@ def summarize(distribution, now=None, scope='runtime'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=('policy', 'prepare', 'summarize'))
+    parser.add_argument('command', choices=('policy', 'prepare', 'summarize', 'verify-scanner'))
     parser.add_argument('--distribution', choices=('gradle', 'maven'))
     parser.add_argument('--commit')
+    parser.add_argument('--binary', type=Path)
     args = parser.parse_args()
     if args.command == 'policy':
         value = policy()
@@ -296,6 +329,11 @@ def main():
                 target.write(f'db-max-age={value["databaseMaxAgeHours"]}h\n')
         else:
             print(json.dumps(value))
+        return 0
+    if args.command == 'verify-scanner':
+        if args.binary is None:
+            parser.error('--binary is required')
+        print(json.dumps(verify_scanner(args.binary), sort_keys=True))
         return 0
     if args.distribution is None:
         parser.error('--distribution is required')

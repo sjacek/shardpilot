@@ -38,11 +38,19 @@ dependencies {
 
     // No Testcontainers Jupiter extension: the worker-local holder owns the shared service lifecycle.
     integrationTestImplementation platform('org.testcontainers:testcontainers-bom:2.0.5')
+    // Align Netty modules on the security release; the AMQP client's baseline is older.
+    integrationTestImplementation platform('io.netty:netty-bom:4.2.22.Final')
     integrationTestImplementation 'org.testcontainers:testcontainers-postgresql'
     integrationTestImplementation 'org.testcontainers:testcontainers-rabbitmq'
-    integrationTestImplementation 'org.postgresql:postgresql:42.7.14'
-    integrationTestImplementation 'com.rabbitmq:amqp-client:5.37.0'
+    integrationTestImplementation 'org.postgresql:postgresql:42.7.15'
+    integrationTestImplementation 'com.rabbitmq:amqp-client:5.38.0'
     integrationTestRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
+
+    constraints {
+        integrationTestImplementation('commons-codec:commons-codec:1.23.0') {
+            because 'CVE-2026-119078: use the corrected Blake3 finalization contract'
+        }
+    }
 }
 
 tasks.named('test', Test) {

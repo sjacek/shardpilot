@@ -329,9 +329,58 @@ before a tag is created. Tag creation and publication remain separate maintainer
 published-consumer smoke test can only run after both portals provide 0.4.0. Earlier verification
 records below describe their own versions and do not replace this release gate.
 
+## December 2026 toolchain refresh
+
+The active Wrapper now selects Gradle **9.9.4** and Maven **3.10.3**. Native consumer coverage
+retains Gradle 9.0.0/9.1.0 and Java 17/21/25. The newest Gradle matrix cells and Maven job labels
+move together with the reviewed distributions; update the six changed required contexts as
+explained in [release maintenance](releases.md#keep-required-checks-aligned-with-the-matrix).
+
+JSpecify moves to **1.0.1** in both build systems. The Groovy 5 consumer/compiler fixtures and
+TestKit warmup move to **5.1.4** together. Gradle's bundled Groovy and Maven Invoker's isolated
+Groovy **4.0.33** remain separate; this is not a consumer migration to Groovy 6. Maven's provided
+API/guard baseline remains 3.9.16, and the published 0.6.0 artifact audit retains its frozen inputs.
+
+Reviewed distribution pins:
+
+| Artifact | SHA-256 | Official source |
+| --- | --- | --- |
+| Gradle 9.9.4 ZIP | `b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b` | [versioned checksum](https://services.gradle.org/distributions/gradle-9.9.4-bin.zip.sha256) |
+| Gradle Wrapper JAR | `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8` | [versioned checksum](https://services.gradle.org/distributions/gradle-9.9.4-wrapper.jar.sha256) |
+| Maven 3.10.3 ZIP | `2de8fb0ea3128cf57d070602a2aa05821647943e1e09bd36f29eb1f7b2bd935d` | [official SHA-512 comparison](https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip.sha512) |
+
+The Wrapper task is run twice. Official binary/metadata bytes and checksum sidecars are reviewed
+before updating the native strict verification baseline; the IDE update/check workflow also
+covers sources and module metadata for bundled Groovy libraries. The Grype 0.122.1 upgrade adds
+reviewed archive/executable pins and a pre-execution gate; see [scanner policy](dependency-security.md#policy-and-report-layout).
+
+Local validation records belong outside the service sources under the workspace's
+`output/verification/shardpilot-upgrades-20261216/`. The final record distinguishes local tests
+from the full hosted release matrix; publication and live ruleset changes are separate actions.
+
+Local Windows verification for this refresh:
+
+| Check | Result |
+| --- | --- |
+| Gradle 9.9.4 `check assemble`, JDK 25 | Core: 823 tests, 9 skipped; Gradle plugin: 258 tests, 2 skipped; zero failures |
+| Targeted Gradle compatibility | Eight supported Gradle/JDK cells, five native cases each: 40 passed, no skips |
+| Maven 3.10.3, JDK 25 | Core: 823 tests, 9 skipped; Maven plugin: 212 tests, no skips; 22 Invoker fixtures and 6 runnable examples passed |
+| Targeted Maven compatibility, JDK 17/21 | 102 planning, setup-affinity contract and adapter cases passed on each JDK; no skips |
+| Python tooling | 181 tests, 3 platform skips, zero failures |
+| IDE source/SDK verification | 179 artifacts checked against official downloaded bytes; zero unpublished-source exceptions |
+| Native Maven verification | Changed/missing checksum rejection and all 14 tooling-guard controls passed |
+
+The targeted matrix checks runtime identity, the packaged plugin JAR, Jupiter/Spock execution
+with Groovy 5.1.4, selection/configuration-cache reuse and setup-affinity producer/worker provenance.
+It supplements the complete local suite; the hosted release matrix remains the release gate.
+Maven's unit suites and native fixtures were verified in separate passes: `-DskipTests` avoided
+repeating the passing producer units while Invoker continued checking native testcase counts
+and outcomes. The reviewed Maven model descriptors include the `commons-lang3:3.11` and
+`commons-parent:51` POMs required during plugin dependency resolution.
+
 ## Gradle 9.9.1 Wrapper upgrade
 
-The current build Wrapper pins Gradle 9.9.1. The distribution SHA-256
+This historical upgrade pinned Gradle 9.9.1. The distribution SHA-256
 `d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228` and Wrapper JAR SHA-256
 `621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8` were checked against
 the [official version metadata](https://services.gradle.org/versions/current) and the versioned

@@ -13,6 +13,9 @@ public final class TestKitCacheWarmup {
     static final String BUILD = """
             plugins { id 'java' }
             repositories { mavenCentral() }
+            java { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+            // Separate source-set configurations preserve the real examples' dependency graph.
+            sourceSets { infrastructureFixture }
             dependencies {
                 testImplementation platform('org.junit:junit-bom:6.1.3')
                 testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -20,15 +23,26 @@ public final class TestKitCacheWarmup {
                 testImplementation 'org.testng:testng:7.12.0'
                 testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
                 testImplementation platform('com.fasterxml.jackson:jackson-bom:2.22.4')
-                testImplementation 'org.apache.groovy:groovy:5.1.3'
-                testRuntimeOnly 'org.apache.groovy:groovy-all:5.1.3'
-                testRuntimeOnly 'org.apache.groovy:groovy-astbuilder:5.1.3'
-                testRuntimeOnly 'org.apache.groovy:groovy-dateutil:5.1.3'
+                testImplementation 'org.apache.groovy:groovy:5.1.4'
+                testRuntimeOnly 'org.apache.groovy:groovy-all:5.1.4'
+                testRuntimeOnly 'org.apache.groovy:groovy-astbuilder:5.1.4'
+                testRuntimeOnly 'org.apache.groovy:groovy-dateutil:5.1.4'
+                // Match the real examples' patched integration clients; this only downloads JARs.
+                infrastructureFixtureImplementation platform('org.testcontainers:testcontainers-bom:2.0.5')
+                infrastructureFixtureImplementation platform('io.netty:netty-bom:4.2.22.Final')
+                infrastructureFixtureImplementation 'org.testcontainers:testcontainers-postgresql'
+                infrastructureFixtureImplementation 'org.testcontainers:testcontainers-rabbitmq'
+                infrastructureFixtureImplementation 'org.postgresql:postgresql:42.7.15'
+                infrastructureFixtureImplementation 'com.rabbitmq:amqp-client:5.38.0'
+                infrastructureFixtureImplementation 'commons-codec:commons-codec:1.23.0'
+                infrastructureFixtureRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
             }
             tasks.register('warmDependencies') {
                 doLast {
                     configurations.testCompileClasspath.files.each { println it.name }
                     configurations.testRuntimeClasspath.files.each { println it.name }
+                    configurations.infrastructureFixtureCompileClasspath.files.each { println it.name }
+                    configurations.infrastructureFixtureRuntimeClasspath.files.each { println it.name }
                 }
             }
             """;

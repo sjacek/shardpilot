@@ -42,6 +42,14 @@
       "source": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-dateutil/4.0.33/groovy-dateutil-4.0.33.jar"
     },
     {
+      "file": "groovy-docgenerator-4.0.33.jar",
+      "group": "org.apache.groovy",
+      "name": "groovy-docgenerator",
+      "version": "4.0.33",
+      "sha256": "8f6fd413107e0772e21ff938966f23865052e6cfd402640f3789cb7b0648a960",
+      "source": "https://repo.maven.apache.org/maven2/org/apache/groovy/groovy-docgenerator/4.0.33/groovy-docgenerator-4.0.33.jar"
+    },
+    {
       "file": "groovy-groovydoc-4.0.33.jar",
       "group": "org.apache.groovy",
       "name": "groovy-groovydoc",

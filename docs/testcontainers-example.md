@@ -37,9 +37,12 @@ consumer choices, not behavior added by ShardPilot.
 | [AbstractInfrastructureIT](https://github.com/sjacek/shardpilot/blob/main/examples/gradle/junit-jupiter/testcontainers/src/integrationTest/java/example/shardpilot/AbstractInfrastructureIT.java) | Database per class, client factories and bounded message polling. |
 | [Timing history](https://github.com/sjacek/shardpilot/blob/main/examples/gradle/junit-jupiter/testcontainers/integration-test-durations.tsv) | Illustrative weights for a predictable two-shard demonstration. |
 
-Dependencies include JUnit Jupiter 6.1.3, Testcontainers 2.0.5, PostgreSQL JDBC 42.7.14 and RabbitMQ
-Java client 5.37.0. They belong to the example, not the published plugin's runtime. The tests exercise
+Dependencies include JUnit Jupiter 6.1.3, Testcontainers 2.0.5, PostgreSQL JDBC 42.7.15 and RabbitMQ
+Java client 5.38.0. They belong to the example, not the published plugin's runtime. The tests exercise
 JDBC/AMQP directly so container lifecycle remains visible without an application framework.
+
+Netty BOM 4.2.22.Final and the Commons Codec 1.23.0 constraint keep the integration clients aligned
+on patched versions. See the [security and compatibility notes](dependency-security.md#infrastructure-example-dependencies).
 
 ## Container lifecycle and isolation
 

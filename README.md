@@ -117,8 +117,8 @@ For future releases containing the updated workflow, temporary Central status er
 without repeating the upload. An accepted deployment can be resumed by ID; see
 [publication recovery](docs/maven-central.md#resume-an-accepted-central-deployment).
 The [compatibility matrix](docs/testing.md#gradle-and-jdk-matrix) defines eight Linux CI targets across
-Gradle 9.0.0, 9.1.0 and 9.9.1 with JDK 17, 21 and 25, excluding Gradle 9.0.0/JDK 25.
-The repository's build Wrapper uses Gradle 9.9.1; CI selects the consumer runtimes independently.
+Gradle 9.0.0, 9.1.0 and 9.9.4 with JDK 17, 21 and 25, excluding Gradle 9.0.0/JDK 25.
+The repository's build Wrapper uses Gradle 9.9.4; CI selects the consumer runtimes independently.
 For the 0.2.0 candidate, all eight pairs passed locally in Linux amd64 containers on 23 October 2026:
 67 tests per pair, 536 executions, no failures or skips. The tag workflow reruns the matrix for the
 release commit before publication. Plugin bytecode targets

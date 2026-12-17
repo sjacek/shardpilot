@@ -12,8 +12,11 @@ examples, using TestNG's inherited `@BeforeClass`, assertions and a two-row `@Da
 The example resolves the plugin checkout with `includeBuild('../../../..')`. It registers its own
 `integrationTest` source set, `Test` task and `check` dependency. Gradle's native `useTestNG()`
 adapter runs TestNG 7.12.0; no JUnit Platform engine, Jupiter extension or custom ShardPilot runner
-is involved. Dependencies include Testcontainers 2.0.5, PostgreSQL JDBC 42.7.14, RabbitMQ client
-5.37.0 and SLF4J Simple 2.0.20. They belong to this example, not the published plugin's runtime.
+is involved. Dependencies include Testcontainers 2.0.5, PostgreSQL JDBC 42.7.15, RabbitMQ client
+5.38.0 and SLF4J Simple 2.0.20. They belong to this example, not the published plugin's runtime.
+
+Netty BOM 4.2.22.Final and the Commons Codec 1.23.0 constraint keep the integration clients aligned
+on patched versions. See the [security and compatibility notes](dependency-security.md#infrastructure-example-dependencies).
 
 | File or class | Responsibility |
 | --- | --- |

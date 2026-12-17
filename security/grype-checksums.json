@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "version": "0.122.1",
+  "checksums": {
+    "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_checksums.txt",
+    "sha256": "c471fd777270bf4b859bfe4c5b0eed55b07de137f10408a789432d6da706a551"
+  },
+  "platforms": {
+    "linux-amd64": {
+      "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+      "archiveSha256": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538",
+      "binarySha256": "322a7839c1c9f6c1b6ac0aa6b61a7d94139b7f24780b82a05b63caab56d4286b"
+    },
+    "windows-amd64": {
+      "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_windows_amd64.zip",
+      "archiveSha256": "24e19d6378782d2da343b80c632e342bcdd3bd1bf44e415a0ff81cf85ce1043a",
+      "binarySha256": "663d5d39c88013ef043a159f7ccc3bf6a17a1bb1346edfc2272e2b7e241daf27"
+    }
+  }
+}

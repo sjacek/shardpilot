@@ -77,11 +77,11 @@ candidate TSV plus JSON evidence. It never runs producers, fetches history remot
 candidate into versioned history. CI collects one cohort; the consumer reviews and commits it.
 
 The [compatibility matrix](testing.md#gradle-and-jdk-matrix) defines eight Linux CI targets for
-Gradle 9.0.0, 9.1.0 and 9.9.1 with JDK 17, 21 and 25. Local verification also uses Windows.
-The repository Wrapper pins Gradle 9.9.1; the CI matrix selects TestKit consumers independently.
+Gradle 9.0.0, 9.1.0 and 9.9.4 with JDK 17, 21 and 25. Local verification also uses Windows.
+The repository Wrapper pins Gradle 9.9.4; the CI matrix selects TestKit consumers independently.
 Java 17 plugin bytecode alone is not a compatibility claim; support requires passing matrix
 results for the release revision. See the [verification scope](testing.md#verified-scope).
-The same workflow requires Maven 3.10.0 on JDK 17, 21 and 25. Gradle framework fixtures and
+The same workflow requires Maven 3.10.3 on JDK 17, 21 and 25. Gradle framework fixtures and
 Configuration Cache checks do not establish Maven framework/version coverage; native Maven fixtures
 currently exercise JUnit Jupiter with Surefire/Failsafe 3.5.4.
 

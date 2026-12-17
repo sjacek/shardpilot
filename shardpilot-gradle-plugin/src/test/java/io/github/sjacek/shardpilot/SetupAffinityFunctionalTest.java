@@ -76,7 +76,11 @@ class SetupAffinityFunctionalTest {
             arguments.add("-Pshardpilot.setupAffinitySelectionSha256=" + EvidenceFiles.digest(Files.readAllBytes(decision)));
         } catch (java.io.IOException error) { throw new java.io.UncheckedIOException(error); }
         arguments.addAll(List.of("--configuration-cache","--configuration-cache-problems=fail","--console=plain","--max-workers=1","--stacktrace"));
-        return VerifiedTestKit.create(directory).withPluginClasspath().withArguments(arguments);
+        // The producer uses the Wrapper; the consumer must use the runtime selected by the matrix.
+        return VerifiedTestKit.create(directory).withPluginClasspath()
+                .withGradleVersion(System.getProperty("shardpilot.test.gradleVersion",
+                        org.gradle.util.GradleVersion.current().getVersion()))
+                .withArguments(arguments);
     }
     @Test void producerAndWorkerUseTheSameAffinityAcrossConfigurationCacheRestore() throws Exception {
         fixture();

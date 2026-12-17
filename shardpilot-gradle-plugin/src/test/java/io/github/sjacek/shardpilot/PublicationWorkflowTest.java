@@ -9,6 +9,7 @@ import java.io.StringReader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.List;
@@ -254,7 +255,7 @@ class PublicationWorkflowTest {
             assertTrue(cells.remove(pair.get("gradle") + "/" + pair.get("java")));
         }
         assertEquals(Set.of("9.0.0/17", "9.0.0/21", "9.1.0/17", "9.1.0/21", "9.1.0/25",
-                "9.9.1/17", "9.9.1/21", "9.9.1/25"), cells);
+                "9.9.4/17", "9.9.4/21", "9.9.4/25"), cells);
         String checks = stepNamed(matrixJob, "Verify the plugin against the consumer runtime").get("run").toString();
         assertTrue(checks.contains("check assemble"));
         assertTrue(checks.contains("-PtestGradleVersion=${{ matrix.gradle }}"));
@@ -270,17 +271,17 @@ class PublicationWorkflowTest {
     void gradleWrapperAndNewestConsumerTargetUseTheVerifiedDistribution() throws Exception {
         Properties wrapper = new Properties();
         wrapper.load(new StringReader(Files.readString(Path.of("gradle/wrapper/gradle-wrapper.properties"))));
-        String checksum = "d8a18a7a841dd5df825d35a685fad6f2d7f12ac0c280e57b67c27b4a520ba228";
-        assertEquals("https://services.gradle.org/distributions/gradle-9.9.1-bin.zip",
+        String checksum = "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b";
+        assertEquals("https://services.gradle.org/distributions/gradle-9.9.4-bin.zip",
                 wrapper.getProperty("distributionUrl"));
         assertEquals(checksum, wrapper.getProperty("distributionSha256Sum"));
         assertEquals("true", wrapper.getProperty("validateDistributionUrl"));
         String build = Files.readString(Path.of("build.gradle"));
-        assertTrue(build.contains("gradleVersion = '9.9.1'"));
+        assertTrue(build.contains("gradleVersion = '9.9.4'"));
         assertTrue(build.contains("distributionSha256Sum = '" + checksum + "'"));
         var matrix = mapping(mapping(mapping(workflow("compatibility").get("jobs"))
                 .get("compatibility")).get("strategy"));
-        assertEquals(List.of("9.0.0", "9.1.0", "9.9.1"), mapping(matrix.get("matrix")).get("gradle"));
+        assertEquals(List.of("9.0.0", "9.1.0", "9.9.4"), mapping(matrix.get("matrix")).get("gradle"));
         byte[] jar = Files.readAllBytes(Path.of("gradle/wrapper/gradle-wrapper.jar"));
         assertEquals("621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
                 HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(jar)));
@@ -323,7 +324,7 @@ class PublicationWorkflowTest {
     @Test
     void sharedReleaseGateAlsoRequiresEveryMavenRuntimeAndRealInvokerBuilds() throws IOException {
         var maven = mapping(mapping(workflow("compatibility").get("jobs")).get("maven"));
-        assertEquals("Maven 3.10.0 / JDK ${{ matrix.java }}", maven.get("name"));
+        assertEquals("Maven 3.10.3 / JDK ${{ matrix.java }}", maven.get("name"));
         assertEquals("Signed Maven release bundle (no upload)",
                 mapping(mapping(workflow("compatibility").get("jobs")).get("release-artifacts")).get("name"));
         assertEquals(List.of("17", "21", "25"), mapping(mapping(maven.get("strategy")).get("matrix")).get("java"));
@@ -336,7 +337,7 @@ class PublicationWorkflowTest {
         // CI invokes the Wrapper, so the status label must describe its actual pinned runtime.
         Properties wrapper = new Properties();
         wrapper.load(new StringReader(Files.readString(Path.of(".mvn/wrapper/maven-wrapper.properties"))));
-        assertEquals("https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.0/apache-maven-3.10.0-bin.zip",
+        assertEquals("https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.3/apache-maven-3.10.3-bin.zip",
                 wrapper.getProperty("distributionUrl"));
         String checksum = wrapper.getProperty("distributionSha256Sum");
         assertNotNull(checksum, "the Maven distribution must be checksum-verified");
@@ -445,6 +446,8 @@ class PublicationWorkflowTest {
         assertTrue(database.contains("db update --config security/grype.yaml"));
         assertTrue(database.contains("db status -o json"));
         assertTrue(database.contains("version -o json"));
+        assertTrue(database.contains("security_reports.py verify-scanner --binary"));
+        assertTrue(database.indexOf("verify-scanner") < database.indexOf("version -o json"), "verify bytes before executing the scanner");
         String scan = stepNamed(job, "Scan every dependency scope").get("run").toString();
         assertTrue(scan.contains("scripts/security_scopes.py scan --distribution \"$DISTRIBUTION\" --grype \"$GRYPE_BIN\""));
         String scopeRunner = Files.readString(Path.of("scripts/security_scopes.py"));
@@ -463,7 +466,10 @@ class PublicationWorkflowTest {
         assertEquals("dependency-security-${{ matrix.distribution }}", mapping(retained.get("with")).get("name"));
         var policy = mapping(new Load(LoadSettings.builder().build())
                 .loadFromString(Files.readString(Path.of("security/scan-policy.json"))));
-        assertEquals("0.121.3", policy.get("scannerVersion"));
+        assertEquals("0.122.1", policy.get("scannerVersion"));
+        var checksums = mapping(new Load(LoadSettings.builder().build()).loadFromString(Files.readString(Path.of("security/grype-checksums.json"))));
+        assertEquals(policy.get("scannerVersion"), checksums.get("version"));
+        assertEquals(Set.of("linux-amd64", "windows-amd64"), mapping(checksums.get("platforms")).keySet());
         assertEquals("high", policy.get("severityCutoff"));
         assertEquals(true, policy.get("includeUnfixed"));
         assertEquals(120, policy.get("databaseMaxAgeHours"));
@@ -509,6 +515,7 @@ class PublicationWorkflowTest {
         assertTrue(producer.contains("testRuntimeClasspath"));
         assertTrue(producer.contains("execution.*FixtureRuntimeClasspath"));
         assertTrue(producer.contains("verificationFixtures"));
+        assertTrue(producer.contains("verificationInfrastructureFixtures"));
         assertTrue(producer.contains("extendsFrom compileOnly.get()"));
         assertTrue(producer.contains("localArtifacts"), "Gradle SDK file dependencies must not disappear from provided/test scopes");
     }
@@ -516,20 +523,28 @@ class PublicationWorkflowTest {
     @Test
     void warmupIncludesEveryVersionedLibraryUsedByRealFunctionalFixtures() throws IOException {
         var coordinate = java.util.regex.Pattern.compile("['\"]([\\w.-]+:[\\w.-]+:[\\w.-]+)['\"]");
+        List<Path> fixtures;
         try (var sources = Files.list(Path.of("shardpilot-gradle-plugin/src/test/java/io/github/sjacek/shardpilot"))) {
-            for (Path source : sources.filter(path -> path.getFileName().toString().endsWith("FunctionalTest.java")).toList()) {
-                // The integrity probe serves a harmless synthetic artifact on loopback, never Central.
-                if (source.getFileName().toString().equals("DependencyVerificationFunctionalTest.java")) continue;
-                var matcher = coordinate.matcher(Files.readString(source));
-                while (matcher.find()) {
-                    assertTrue(TestKitCacheWarmup.BUILD.contains(matcher.group(1)),
-                            () -> "Missing warmup library from " + source + ": " + matcher.group(1));
-                }
+            // The integrity probe serves a harmless synthetic artifact on loopback, never Central.
+            fixtures = new ArrayList<>(sources.filter(path -> path.getFileName().toString().endsWith("FunctionalTest.java"))
+                    .filter(path -> !path.getFileName().toString().equals("DependencyVerificationFunctionalTest.java")).toList());
+        }
+        // The dependency regression copies these real builds instead of embedding their declarations.
+        for (String framework : List.of("junit-jupiter", "spock", "testng")) {
+            fixtures.add(Path.of("examples/gradle", framework, "testcontainers/build.gradle"));
+        }
+        for (Path source : fixtures) {
+            var matcher = coordinate.matcher(Files.readString(source));
+            while (matcher.find()) {
+                assertTrue(TestKitCacheWarmup.BUILD.contains(matcher.group(1)),
+                        () -> "Missing warmup library from " + source + ": " + matcher.group(1));
             }
         }
         String build = Files.readString(Path.of("shardpilot-gradle-plugin/build.gradle"));
         assertTrue(build.contains("systemProperty 'org.gradle.testkit.dir'"));
         assertTrue(build.contains("providers.environmentVariable('SHARDPILOT_TESTKIT_DIR')"));
+        assertTrue(TestKitCacheWarmup.BUILD.contains("configurations.infrastructureFixtureCompileClasspath.files"));
+        assertTrue(TestKitCacheWarmup.BUILD.contains("configurations.infrastructureFixtureRuntimeClasspath.files"));
     }
 
     @Test
