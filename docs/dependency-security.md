@@ -31,8 +31,11 @@ The dependency regression resolves the three real build files with native strict
 verification, checks all Netty 4.x modules and verifies unit/integration classpath separation.
 Their download-only graph is included in `verificationInfrastructureFixtures` and TestKit warmup;
 its independent configurations keep the framework fixtures' Jackson constraints out of the
-infrastructure graph. Resolving this graph starts no containers. Updated binaries, metadata and IDE sources are reviewed through
-the same checksum workflow as the producer dependencies.
+infrastructure graph. The producer root applies `java-base` to derive Java ecosystem variants
+and honour Maven BOM constraints, including Netty's version alignment. The regression resolves
+that root configuration as well as the three consumer builds; successful example resolution alone
+does not validate the inventory graph. Resolving this graph starts no containers. Updated binaries,
+metadata and IDE sources are reviewed through the same checksum workflow as the producer dependencies.
 
 ## Scope boundaries and provenance
 

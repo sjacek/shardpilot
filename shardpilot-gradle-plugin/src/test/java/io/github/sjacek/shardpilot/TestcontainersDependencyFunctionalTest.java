@@ -13,7 +13,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/** Resolve the real example graphs: a declared override alone does not prove transitive alignment. */
+/** Resolve the producer inventory and real examples: declarations alone do not prove transitive alignment. */
 class TestcontainersDependencyFunctionalTest {
     @TempDir Path directory;
 
@@ -23,6 +23,10 @@ class TestcontainersDependencyFunctionalTest {
             Path consumer = Files.createDirectories(directory.resolve(framework));
             Files.copy(Path.of("examples/gradle", framework, "testcontainers/build.gradle"), consumer.resolve("build.gradle"));
         }
+        // Match the producer's base-only root. Child Java plugins must not hide missing BOM support here.
+        Path inventoryScript = directory.resolve("gradle/verification-fixtures.gradle");
+        Files.createDirectories(inventoryScript.getParent());
+        Files.copy(Path.of("gradle/verification-fixtures.gradle"), inventoryScript);
         Files.writeString(directory.resolve("settings.gradle"), """
                 rootProject.name = 'patched-infrastructure-clients-testdata'
                 include 'junit-jupiter', 'spock', 'testng'
@@ -31,10 +35,15 @@ class TestcontainersDependencyFunctionalTest {
         Files.writeString(directory.resolve("build.gradle"), """
                 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 
+                apply plugin: 'base'
+                apply from: 'gradle/verification-fixtures.gradle'
+
                 tasks.register('verifyPatchedClients') {
                     doLast {
-                        subprojects.each { consumer ->
-                            ['integrationTestCompileClasspath', 'integrationTestRuntimeClasspath'].each { scope ->
+                        allprojects.each { consumer ->
+                            def scopes = consumer == rootProject ? ['verificationInfrastructureFixtures'] :
+                                    ['integrationTestCompileClasspath', 'integrationTestRuntimeClasspath']
+                            scopes.each { scope ->
                                 def integrationClasspath = consumer.configurations.getByName(scope)
                                 // Access files as well as components: native strict verification must check JAR bytes.
                                 assert !integrationClasspath.files.empty
@@ -58,9 +67,11 @@ class TestcontainersDependencyFunctionalTest {
                                         .every { module, version -> version == '4.2.22.Final' }
                                 println "PATCHED_CLIENTS ${consumer.name} ${scope}"
                             }
-                            def unitModules = consumer.configurations.testRuntimeClasspath.incoming.resolutionResult.allComponents
-                                    .findAll { it.id instanceof ModuleComponentIdentifier }.collect { it.id.group }
-                            assert !unitModules.any { it in ['org.testcontainers', 'org.postgresql', 'com.rabbitmq', 'io.netty'] }
+                            if (consumer != rootProject) {
+                                def unitModules = consumer.configurations.testRuntimeClasspath.incoming.resolutionResult.allComponents
+                                        .findAll { it.id instanceof ModuleComponentIdentifier }.collect { it.id.group }
+                                assert !unitModules.any { it in ['org.testcontainers', 'org.postgresql', 'com.rabbitmq', 'io.netty'] }
+                            }
                         }
                     }
                 }
@@ -73,6 +84,8 @@ class TestcontainersDependencyFunctionalTest {
         var task = result.task(":verifyPatchedClients");
         assertNotNull(task);
         assertEquals(TaskOutcome.SUCCESS, task.getOutcome());
+        assertTrue(result.getOutput().contains("PATCHED_CLIENTS patched-infrastructure-clients-testdata verificationInfrastructureFixtures"),
+                result.getOutput());
         for (String framework : List.of("junit-jupiter", "spock", "testng")) {
             for (String scope : List.of("integrationTestCompileClasspath", "integrationTestRuntimeClasspath")) {
                 assertTrue(result.getOutput().contains("PATCHED_CLIENTS " + framework + " " + scope), result.getOutput());

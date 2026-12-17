@@ -1,5 +1,9 @@
 // These are download-only inputs for isolated TestKit consumers, never plugin runtime dependencies.
 // Resolving them here keeps native verification and security inventories on the reviewed policy.
+// The base-only producer root needs Java ecosystem variant derivation to honour Maven BOM constraints.
+// java-base adds that support without creating a source set or shipping these fixture dependencies.
+apply plugin: 'java-base'
+
 repositories { mavenCentral() }
 configurations {
     verificationFixtures {

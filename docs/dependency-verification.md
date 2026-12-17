@@ -125,6 +125,17 @@ new sums from a failed build, or retain a corrupted verifier JAR. A mismatch nee
    Collection preserves previous entries to support multiple profiles; remove obsolete entries
    only after reviewing their use across the supported matrix. Candidate coordinates must not
    appear in the committed baseline.
+   A missing coordinate can also be added individually after independently downloading its POM,
+   binary and sources from the official repository, validating available checksum sidecars and
+   recording the reviewed SHA-256 values. Retain the download URLs and sidecar provenance with
+   the review evidence. Check source classifier entries as well as executable bytes; a warm local
+   resolver cache is insufficient evidence for a cold release build.
+   Maven can read POMs for versions later evicted by dependency mediation; those metadata files
+   still need exact entries even when their JARs are absent from the final graph. Validate both
+   CI warmup (`python3 -B scripts/maven_verification.py warm`) and the signed release check
+   (`bash scripts/verify-maven-release.sh` with the prepared verifier environment). Run the release
+   check in an isolated source copy whose `build/release-verification/repository` starts empty;
+   it uses a disposable signing key and explicitly skips upload.
 4. Verify any new Maven verifier JAR against the intended official distribution before updating
    its pinned policy digest. A version edit alone must not authorize new executable bytes.
 5. Run the checks below and the applicable Gradle/Maven builds in enforcement mode. A successful

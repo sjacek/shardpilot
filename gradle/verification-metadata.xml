@@ -93,6 +93,9 @@
          </artifact>
       </component>
       <component group="com.fasterxml.jackson.core" name="jackson-annotations" version="2.20">
+         <artifact name="jackson-annotations-2.20.pom">
+            <sha256 value="4d740c4478dd08d089ecdc6d063228a55a11a7e8e497da4338f872f8115794a4" origin="Reviewed official Maven Central bytes and sidecar for SBOM inventory metadata; 2026-12-17"/>
+         </artifact>
          <artifact name="jackson-annotations-2.20-sources.jar">
             <sha256 value="6bdceeb142be2dc19f8ada2e7be1f028e47d94716d4b9ea8bd2c14b3cec0bca8" origin="Verified official repository artifact and checksum sidecar for IDE import"/>
          </artifact>
@@ -1910,6 +1913,9 @@
          </artifact>
       </component>
       <component group="org.checkerframework" name="checker-qual" version="3.55.1">
+         <artifact name="checker-qual-3.55.1.pom">
+            <sha256 value="627d92aa92fd4d6bb8c2b56bcbb38543417f49d38b5a62fbdb4aeff551e7b760" origin="Reviewed official Maven Central bytes and sidecar for SBOM inventory metadata; 2026-12-17"/>
+         </artifact>
          <artifact name="checker-qual-3.55.1-sources.jar">
             <sha256 value="2ec5c76038e65365a09b60997cfa790a8e3620571cae9b4d6020e6de2ca09712" origin="Verified official repository artifact and checksum sidecar for IDE import"/>
          </artifact>
