@@ -8,6 +8,35 @@ CycloneDX 1.6 reports: **runtime, build, test and provided**. Maven additionally
 of the checked-out candidate and its verification tooling. They do not claim to scan already
 published registry bytes, the entire runner, or every supported consumer installation.
 
+## Infrastructure example dependencies
+
+The standalone Jupiter, Spock and TestNG Testcontainers builds use PostgreSQL JDBC **42.7.15**,
+RabbitMQ Java client **5.38.0**, Netty BOM **4.2.22.Final** and Commons Codec **1.23.0**.
+The Netty platform aligns the client's transitive modules; the Codec constraint applies to
+both integration compile and runtime classpaths. Infrastructure clients remain outside the
+examples' ordinary unit-test classpaths and the published ShardPilot runtime.
+
+The PostgreSQL upgrade addresses the [driver's security advisories](https://jdbc.postgresql.org/security/),
+including query parsing, quoting and TLS settings. Netty's [4.2.20](https://netty.io/news/2026/11/02/4-2-20-Final.html)
+and [4.2.22 security fixes](https://netty.io/news/2026/12/07/4-2-22-Final.html) cover the affected
+buffer, codec and handler modules. Codec 1.23.0 [corrects the Blake3 finalization contract and KDF example](https://commons.apache.org/proper/commons-codec/changes.html#a1.23.0);
+repeated finalization still returns the same output, so callers deriving separate keys must
+follow the corrected guidance.
+
+RabbitMQ 5.38.0 also [enables hostname verification for a supplied `SSLSocketFactory` and redacts JSON-RPC error details](https://github.com/rabbitmq/rabbitmq-java-client/releases/tag/v5.38.0).
+Review these changes when adapting the examples to TLS or JSON-RPC. Their supplied fixtures
+use worker-local PostgreSQL and RabbitMQ containers.
+
+The dependency regression resolves the three real build files with native strict checksum
+verification, checks all Netty 4.x modules and verifies unit/integration classpath separation.
+Their download-only graph is included in `verificationInfrastructureFixtures` and TestKit warmup;
+its independent configurations keep the framework fixtures' Jackson constraints out of the
+infrastructure graph. The producer root applies `java-base` to derive Java ecosystem variants
+and honour Maven BOM constraints, including Netty's version alignment. The regression resolves
+that root configuration as well as the three consumer builds; successful example resolution alone
+does not validate the inventory graph. Resolving this graph starts no containers. Updated binaries,
+metadata and IDE sources are reviewed through the same checksum workflow as the producer dependencies.
+
 ## Scope boundaries and provenance
 
 | Scope | Gradle | Maven |
@@ -15,7 +44,7 @@ published registry bytes, the entire runner, or every supported consumer install
 | Runtime | Native CycloneDX Gradle plugin 3.5.1, `runtimeClasspath` in both modules; embedded core class bytes are checked against the candidate JAR. | Native CycloneDX Maven plugin 2.9.3, compile/runtime scopes; coordinates must match the candidate plugin descriptor. |
 | Build | Root/module buildscript `classpath`, including Plugin Publish, CycloneDX and their resolved transitives. | Native `resolve-plugins` for all reactor projects with `security-sbom,central-release`, selecting complete realms classified **blocking** by `security/maven-tooling-scope.json`. Includes startup checksum verification, the authored tooling guard and its verified compile APIs. |
 | Build-full | Not applicable. | The same complete native plugin inventory, including inherited Site/Jetty realms, plus startup tooling. Findings are diagnostic; missing or invalid evidence still fails CI. |
-| Test | Module test compile/runtime classpaths, the Jupiter/Spock/TestNG execution fixture classpaths and root `verificationFixtures`, including the declared lazy Groovy compiler inputs. Gradle API/TestKit file dependencies are retained too. | Complete reactor test classpaths, native dependency trees of the actual Invoker/example POMs, and an explicit model of the dynamically selected Surefire JUnit provider using the reactor's managed JUnit versions. |
+| Test | Module test compile/runtime classpaths, the Jupiter/Spock/TestNG execution fixture classpaths and root `verificationFixtures` / `verificationInfrastructureFixtures`, including the declared lazy Groovy compiler inputs. Gradle API/TestKit file dependencies are retained too. | Complete reactor test classpaths, native dependency trees of the actual Invoker/example POMs, and an explicit model of the dynamically selected Surefire JUnit provider using the reactor's managed JUnit versions. |
 | Provided | A resolvable view of `compileOnly` plus SDK file dependencies from the actual compile classpath. | Transitive closure of effective direct `provided` roots, selected using native `dependency:tree` JSON and the fully resolved CycloneDX graph. |
 
 Maven's test classpath includes compile/runtime/provided libraries. Filtering out compile scope
@@ -27,7 +56,7 @@ markers remain in provenance, while the dedicated scan document marks these comp
 for that scan, so the scanner does not silently skip them as non-runtime packages.
 
 Third-party SDK JARs are matched by exact SHA-256 against reviewed Maven Central artifact identities
-in `security/gradle-sdk-artifacts.json`. Thirteen SDK libraries now have their actual Maven PURL and
+in `security/gradle-sdk-artifacts.json`. Registered SDK libraries have their actual Maven PURL and
 library version, with the supplying Gradle version recorded separately. This registry performs no
 remote lookup in CI. Changed bytes or an unreviewed third-party SDK file fail preparation.
 
@@ -124,12 +153,19 @@ partial evidence. No `continue-on-error` converts a security failure into succes
 
 ## Policy and report layout
 
-`security/scan-policy.json` pins **Grype 0.121.3**, **high** as the blocking threshold, inclusion
+`security/scan-policy.json` pins **Grype 0.122.1**, **high** as the blocking threshold, inclusion
 of unfixed findings, and a maximum DB age of **120 hours** for every scope. The pinned downloader
-uses tag `v0.121.3`, while native scanner output must report plain version `0.121.3`. CI explicitly
+uses tag `v0.122.1`, while native scanner output must report plain version `0.122.1`. CI explicitly
 refreshes the DB and records its source/build/schema. The scanner runs locally, without submitting
 project inventories to an analysis API. Package exclusions, VEX filtering and suppressed matches
 are rejected by the reporting policy.
+
+`security/grype-checksums.json` records the reviewed official release checksum manifest, Linux
+amd64 and Windows amd64 archives, and the executable SHA-256 from each archive. Before invoking
+Grype, CI runs `scripts/security_reports.py verify-scanner --binary "$GRYPE_BIN"` and retains
+`scanner-verification.json`. A version-only update, unsupported platform or different executable
+fails before scanner code runs. Archive and binary pins are reviewed together; no CI job approves
+new checksums. Historical scan evidence below retains the scanner version that produced it.
 
 High and critical matches in blocking scopes block even without a fix. Medium, low, negligible and unknown results
 remain available for triage. Stale/different DBs, unexpected scanner versions, changed SBOMs or

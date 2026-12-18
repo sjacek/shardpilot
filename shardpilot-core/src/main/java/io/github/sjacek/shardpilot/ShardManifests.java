@@ -39,8 +39,21 @@ public final class ShardManifests {
      */
     public static void prepare(Path directory, Set<String> names, java.util.Map<String, Double> measuredSeconds,
                                int count) throws IOException {
+        prepare(directory, names, measuredSeconds, count, "");
+    }
+
+    /** Writes partitions using the same optional affinity as native worker filtering.
+     * @param directory owned output directory
+     * @param names selected native classes
+     * @param measuredSeconds selected-family timings
+     * @param count positive shard count
+     * @param affinity exact metadata or empty legacy mode
+     * @throws IOException when writing manifests fails
+     */
+    public static void prepare(Path directory, Set<String> names, java.util.Map<String, Double> measuredSeconds,
+                               int count, String affinity) throws IOException {
         if (names.isEmpty()) throw new IllegalArgumentException("ShardPilot verification requires nonempty eligibleClasses");
-        var plan = ShardPlan.create(measuredSeconds, count);
+        var plan = SetupAffinity.plan(measuredSeconds, count, names, affinity);
         Files.createDirectories(directory);
         try (var files = Files.list(directory)) {
             for (var file : files.filter(path -> path.getFileName().toString().matches("planned-[0-9]+\\.yaml")).toList()) {

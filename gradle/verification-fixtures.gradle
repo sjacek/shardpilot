@@ -1,10 +1,26 @@
 // These are download-only inputs for isolated TestKit consumers, never plugin runtime dependencies.
-// Keeping them resolvable here lets Gradle's native metadata writer maintain one reviewed policy.
+// Resolving them here keeps native verification and security inventories on the reviewed policy.
+// The base-only producer root needs Java ecosystem variant derivation to honour Maven BOM constraints.
+// java-base adds that support without creating a source set or shipping these fixture dependencies.
+apply plugin: 'java-base'
+
 repositories { mavenCentral() }
 configurations {
     verificationFixtures {
         canBeConsumed = false
         canBeResolved = true
+    }
+    verificationInfrastructureFixtures {
+        canBeConsumed = false
+        canBeResolved = true
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_RUNTIME))
+            attribute(Category.CATEGORY_ATTRIBUTE, objects.named(Category, Category.LIBRARY))
+            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.JAR))
+            attribute(Bundling.BUNDLING_ATTRIBUTE, objects.named(Bundling, Bundling.EXTERNAL))
+            attributeProvider(org.gradle.api.attributes.java.TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE,
+                    providers.provider { Integer.valueOf(17) })
+        }
     }
 }
 dependencies {
@@ -20,9 +36,19 @@ dependencies {
     verificationFixtures 'org.junit.platform:junit-platform-launcher'
     verificationFixtures 'org.testng:testng:7.12.0'
     verificationFixtures 'org.spockframework:spock-core:2.5-groovy-5.0'
-    verificationFixtures 'org.apache.groovy:groovy:5.1.3'
+    verificationFixtures 'org.apache.groovy:groovy:5.1.4'
     // GroovyCompile infers a detached compiler classpath (Ant and compiler modules) at execution time.
-    verificationFixtures 'org.apache.groovy:groovy-all:5.1.3'
-    verificationFixtures 'org.apache.groovy:groovy-astbuilder:5.1.3'
-    verificationFixtures 'org.apache.groovy:groovy-dateutil:5.1.3'
+    verificationFixtures 'org.apache.groovy:groovy-all:5.1.4'
+    verificationFixtures 'org.apache.groovy:groovy-astbuilder:5.1.4'
+    verificationFixtures 'org.apache.groovy:groovy-dateutil:5.1.4'
+    // The standalone infrastructure examples resolve these clients without starting containers.
+    // Keep this graph independent: the framework fixtures' Jackson constraints would change it.
+    verificationInfrastructureFixtures platform('org.testcontainers:testcontainers-bom:2.0.5')
+    verificationInfrastructureFixtures platform('io.netty:netty-bom:4.2.22.Final')
+    verificationInfrastructureFixtures 'org.testcontainers:testcontainers-postgresql'
+    verificationInfrastructureFixtures 'org.testcontainers:testcontainers-rabbitmq'
+    verificationInfrastructureFixtures 'org.postgresql:postgresql:42.7.15'
+    verificationInfrastructureFixtures 'com.rabbitmq:amqp-client:5.38.0'
+    verificationInfrastructureFixtures 'commons-codec:commons-codec:1.23.0'
+    verificationInfrastructureFixtures 'org.slf4j:slf4j-simple:2.0.20'
 }

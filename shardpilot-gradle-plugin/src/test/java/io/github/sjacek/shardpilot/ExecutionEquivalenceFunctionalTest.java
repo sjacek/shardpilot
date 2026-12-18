@@ -112,7 +112,7 @@ class ExecutionEquivalenceFunctionalTest {
                     """;
             case "spock" -> """
                     testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
-                    testImplementation 'org.apache.groovy:groovy:5.1.3'
+                    testImplementation 'org.apache.groovy:groovy:5.1.4'
                     testImplementation 'org.junit.platform:junit-platform-launcher:6.1.3'
                     """;
             case "testng" -> "testImplementation 'org.testng:testng:7.12.0'";

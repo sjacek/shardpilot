@@ -107,7 +107,7 @@ class NativeExecutionEvidenceFunctionalTest {
         Files.writeString(directory.resolve("gradle.properties"), "org.gradle.workers.max=1\norg.gradle.jvmargs=-Xmx256m\n");
         String dependencies = switch (framework) {
             case "junit" -> "testImplementation platform('org.junit:junit-bom:6.1.3'); testImplementation 'org.junit.jupiter:junit-jupiter'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher'";
-            case "spock" -> "testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'; testImplementation 'org.apache.groovy:groovy:5.1.3'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'";
+            case "spock" -> "testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'; testImplementation 'org.apache.groovy:groovy:5.1.4'; testRuntimeOnly 'org.junit.platform:junit-platform-launcher:6.1.3'";
             default -> "testImplementation 'org.testng:testng:7.12.0'";
         };
         if (!framework.equals("testng")) dependencies += "; testImplementation 'org.junit.platform:junit-platform-launcher:6.1.3'";

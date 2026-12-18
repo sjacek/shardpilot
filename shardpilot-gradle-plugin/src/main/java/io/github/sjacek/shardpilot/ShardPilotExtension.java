@@ -37,6 +37,12 @@ public abstract class ShardPilotExtension {
     @Inject
     public ShardPilotExtension(Test task, ObjectFactory objects) {
         this.task = task;
+        File setupBase = task.getProject().getProjectDir();
+        getSetupAffinitySelectionFile().fileProvider(task.getProject().getProviders()
+                .gradleProperty("shardpilot.setupAffinitySelectionFile").map(path -> resolve(setupBase, path)));
+        getSetupAffinitySelectionSha256().convention(task.getProject().getProviders().gradleProperty("shardpilot.setupAffinitySelectionSha256").orElse(""));
+        getSetupAffinityFile().fileProvider(task.getProject().getProviders()
+                .gradleProperty("shardpilot.setupAffinityFile").map(path -> resolve(setupBase, path)));
         this.objects = objects;
         this.verificationBaseline = objects.fileProperty();
         this.verificationShardCount = objects.property(Integer.class);
@@ -53,6 +59,27 @@ public abstract class ShardPilotExtension {
         this.selection.getGitTimeoutSeconds().convention(30);
         this.selectedManifest = objects.fileProperty();
         this.selectionEnabled = objects.property(Boolean.class).convention(false);
+    }
+
+    /** Optional strict JSON metadata. Setting this file opts the owning task into AFFINITY_V1.
+     * @return optional maintained metadata file
+     */
+    public abstract RegularFileProperty getSetupAffinityFile();
+
+    /** Frozen canonical decision, consumed without scheduling its producer.
+     * @return independently retained selection v3 file
+     */
+    public abstract RegularFileProperty getSetupAffinitySelectionFile();
+
+    /** Independent digest from the trusted planning channel.
+     * @return pinned canonical decision SHA-256
+     */
+    public abstract Property<String> getSetupAffinitySelectionSha256();
+
+    Provider<String> setupAffinityText() {
+        return task.getProject().getProviders().fileContents(getSetupAffinityFile()).getAsText()
+                .map(text -> text.isBlank() ? "invalid configured setup affinity" : text)
+                .orElse(getSetupAffinityFile().map(file -> "missing configured setup affinity")).orElse("");
     }
 
     /**
@@ -114,6 +141,8 @@ public abstract class ShardPilotExtension {
             producer.getClassDirectories().from(selection.getClassDirectories());
             producer.getShardCount().set(getShardCount());
             producer.getHistory().set(project.getProviders().fileContents(getDurationsFile()).getAsText().orElse(""));
+            producer.getSetupAffinity().set(setupAffinityText());
+            producer.getSetupAffinityPath().set(getSetupAffinityFile().map(file -> file.getAsFile().getAbsolutePath()).orElse(""));
             producer.getDirectory().set(project.getLayout().getBuildDirectory().dir(
                     selection.getSuite().map(suite -> {
                         TestSelection.validateSuite(suite);
@@ -133,6 +162,7 @@ public abstract class ShardPilotExtension {
             guard.getProfileSelection().set(profile);
             guard.getFrozenSelection().set(frozen);
             guard.getHistory().set(project.getProviders().fileContents(getDurationsFile()).getAsText().orElse(""));
+            guard.getSetupAffinity().set(setupAffinityText());
         });
         task.dependsOn(validate);
         task.getReports().getJunitXml().getOutputLocation().set(project.getLayout().getBuildDirectory()
@@ -311,6 +341,7 @@ public abstract class ShardPilotExtension {
                 producer.getSnapshotDirectory().convention(selection.getSnapshotDirectory());
                 producer.getExplicitManifestFile().convention(selection.getManifestFile());
             }
+            producer.getSetupAffinityFile().convention(getSetupAffinityFile());
             producer.getShardCount().convention(getShardCount());
             producer.getSelectionFile().convention(layout.getBuildDirectory().file("shardpilot/" + name + "/execution-selection.json"));
             action.execute(producer);

@@ -12,9 +12,12 @@ inherited class fixtures and data-provider invocations.
 ## Build and fixture structure
 
 The example resolves the checkout with `includeBuild('../../../..')` and registers its own
-`integrationTest` source set and task. It uses Groovy 5.1.3, Spock `2.5-groovy-5.0`, JUnit Platform
-6.1.3, Testcontainers 2.0.5, PostgreSQL JDBC 42.7.14 and RabbitMQ client 5.37.0. Spock supplies the test
+`integrationTest` source set and task. It uses Groovy 5.1.4, Spock `2.5-groovy-5.0`, JUnit Platform
+6.1.3, Testcontainers 2.0.5, PostgreSQL JDBC 42.7.15 and RabbitMQ client 5.38.0. Spock supplies the test
 engine; the Jupiter engine is not required. These dependencies are confined to the example build.
+
+Netty BOM 4.2.22.Final and the Commons Codec 1.23.0 constraint keep the integration clients aligned
+on patched versions. See the [security and compatibility notes](dependency-security.md#infrastructure-example-dependencies).
 
 | File or class | Responsibility |
 | --- | --- |

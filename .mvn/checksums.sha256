@@ -9,6 +9,8 @@ com.fasterxml.jackson.core:jackson-annotations:jar:2.17.2 873a606e23507969f9bbbe
 com.fasterxml.jackson.core:jackson-annotations:jar:2.22 21ddb598807d3a51a876704eb979d9296e1c6a6f47ab1826ff88c6d6a127a2d0
 com.fasterxml.jackson.core:jackson-annotations:pom:2.16.1 c6dff6a78b01498929a69af364e6cb78aef72d2a45254b92d6495b2a198ec129
 com.fasterxml.jackson.core:jackson-annotations:pom:2.17.2 4378184d608adcdbbb04a778bc6466863f07a4552a72044465c910403f9ec0bb
+com.fasterxml.jackson.core:jackson-annotations:pom:2.18.3 b9c98ba9e29ea61b693d4c8c801968feaae220b2b2002364a7bcec524998384b
+com.fasterxml.jackson.core:jackson-annotations:pom:2.20 4d740c4478dd08d089ecdc6d063228a55a11a7e8e497da4338f872f8115794a4
 com.fasterxml.jackson.core:jackson-annotations:pom:2.22 38c3ba52a0eade3e3eacc5b13499d56e1038ccbad8ec4bb79426dc21432b46d0
 com.fasterxml.jackson.core:jackson-core:jar:2.16.1 f5f8ef90609e64fec82eb908e497dc7d81b2eb983fe509b870292a193cde4dfb
 com.fasterxml.jackson.core:jackson-core:jar:2.17.2 721a189241dab0525d9e858e5cb604d3ecc0ede081e2de77d6f34fa5779a5b46
@@ -17,6 +19,7 @@ com.fasterxml.jackson.core:jackson-core:pom:2.16.1 1eed16104d80aecc137c41fe16e4a
 com.fasterxml.jackson.core:jackson-core:pom:2.17.1 d948831209a04c01391b93aaee7ad34a1c9e94863f9e7685c2f5b6149a2ab39d
 com.fasterxml.jackson.core:jackson-core:pom:2.17.2 17821e1988e832707ab471af1a306f4a5ee50134f22d8d2717b58da859eb35bb
 com.fasterxml.jackson.core:jackson-core:pom:2.18.3 37dc6b8f6391a4709ac215ca98fa2341c6dd65613c2277d96a4fd82a2f50e3c9
+com.fasterxml.jackson.core:jackson-core:pom:2.20.1 16e049ab248f82aa6cb048f04d52ef3ee1f54c80da1d263af24fbe50cf6e797e
 com.fasterxml.jackson.core:jackson-core:pom:2.22.4 371b6859b58c3fc1c0823fe66e1e6d6ab251ba99b26f7dce883bbb7c43906c21
 com.fasterxml.jackson.core:jackson-databind:jar:2.16.1 baf8a8ebee8f45ef68cdd5e2dd3923b3e296c0937b96ec0b4806aa3a31bccd1d
 com.fasterxml.jackson.core:jackson-databind:jar:2.17.2 c04993f33c0f845342653784f14f38373d005280e6359db5f808701cfae73c0c
@@ -25,6 +28,7 @@ com.fasterxml.jackson.core:jackson-databind:pom:2.16.1 7c8a6b428ea4688d01206956c
 com.fasterxml.jackson.core:jackson-databind:pom:2.17.1 60a08a986ac313ad3e32688a4e327a61283a8a801ad6fa61579f8c4be6dc8f6c
 com.fasterxml.jackson.core:jackson-databind:pom:2.17.2 d2450698bae90be338f2b99faeda694cd450adb52124213e7a53b41219b54062
 com.fasterxml.jackson.core:jackson-databind:pom:2.18.3 e58f48ac14e4dbd48595d69e20bad35019ec1281514ef7ef155e18072ada617f
+com.fasterxml.jackson.core:jackson-databind:pom:2.20.1 bcfdf278253232b683ab51de2dcbc8f98f20f47738c111ecfd2c85c41b131cec
 com.fasterxml.jackson.core:jackson-databind:pom:2.22.4 81867c3c99c0e014d133554f2d30cdad78ec58cf1b56087088204e1e5eb34baa
 com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.17.2 517add5f3848517894b319a93a7ebfc1c21737b2c17c9acccd38fea97d6adc6f
 com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.22.4 f335b5148fcb4e53f9dcb5c491362ceb60fabfe59bcda5272289d0fbc4bbb6d6
@@ -57,6 +61,7 @@ com.fasterxml.jackson:jackson-parent:pom:2.22 7d45a7efb69df207bed7cc54b87a0bb012
 com.fasterxml.woodstox:woodstox-core:jar:6.7.0 81cdeef50567735bda9f6b4aabe0cc0a3f6c04f15569192bc6505393d2612c25
 com.fasterxml.woodstox:woodstox-core:jar:7.2.0 689f5be95f9bb369d6c0e8db99a99f930b0c48d6a69b46151782b5816c7ea820
 com.fasterxml.woodstox:woodstox-core:pom:6.7.0 a11608fb92e1980f3d8c946265247140fbe37db691e115343875ab897abc4cc7
+com.fasterxml.woodstox:woodstox-core:pom:7.1.1 afb5cb45d41c1f9e3675909de4fef242bdc1cea4476a0634ae20f4d7a54433ff
 com.fasterxml.woodstox:woodstox-core:pom:7.2.0 24a55f1439060131dfd62943245bfdf79c536ae4372fef5f9446b8a0121a3945
 com.fasterxml:oss-parent:pom:55 0f5e18f2b35ebf6d839f7fd549972883f696c210f9ae3230afd2c20ba886c04d
 com.fasterxml:oss-parent:pom:56 fd491f78857424106d2e3d605bcd799b53d31a565cdc868463ca7e875db45a50
@@ -74,12 +79,15 @@ com.github.luben:zstd-jni:jar:1.5.5-11 d75b2ced6059f81ad23e021c554259b906b6c4f29
 com.github.luben:zstd-jni:jar:1.5.6-3 f72ede1b39258faf81277dc58de30c71cbae4253732558d2ce10b53d8b5763d5
 com.github.luben:zstd-jni:jar:1.5.7-15 88af05c50951c2c8d0fe10c7b3451736204fcc389eaad01e767e7acc64e75fe2
 com.github.luben:zstd-jni:jar:1.5.7-16 d84360d39f57a40dc1e26ea2d4bb66da0cb88057ba117edae67431a719057edc
+com.github.luben:zstd-jni:jar:1.5.7-4 e7f064bf1eab83fa785cf587f657f09649e3b0af6f27caa5382416953b5a35f8
 com.github.luben:zstd-jni:jar:1.5.7-6 8d6feb1da335f3ab13c584c613e23c7b3c61b392e37956872057baf8f0ca1d6f
 com.github.luben:zstd-jni:jar:1.5.7-9 087d02f39a46ab79b18f883ac7c3a3d6c2df1fd3bf7eaafeade699e0743d0dbe
+com.github.luben:zstd-jni:jar:sources:1.5.7-4 4f507cf68ab0470f4401e0de6ab509b6e2a2ae43da2fba898fb49c64e15c2fc8
 com.github.luben:zstd-jni:pom:1.5.5-11 a0152b1897c4a6e7dd36e5f686f0e631c3839b5db208b38daa11a4f6dc9b25ff
 com.github.luben:zstd-jni:pom:1.5.6-3 dfd2fa7b1d23939216902f844fa5e86a79cdfb9209760e4c04242b5a58d49490
 com.github.luben:zstd-jni:pom:1.5.7-15 42ae10b7881b5219010546c577578d57a23f69a31e3bac9c0fabb9ab4ffd2cd3
 com.github.luben:zstd-jni:pom:1.5.7-16 7e167aada5ae0d909911b42eb75abe592ce17eeb079eaaf19a46e6735422aa35
+com.github.luben:zstd-jni:pom:1.5.7-4 6d60134c7644852574cca4caa37573206b21ff21439fd3203c42785d071166b9
 com.github.luben:zstd-jni:pom:1.5.7-6 794d9b995ed59165c54243dcc73fe9483d7fe1af7fb80fcd89a5ae5b693f3eb7
 com.github.luben:zstd-jni:pom:1.5.7-9 4412e133520b8f9d01d3601080ce7fe146ee486f6a5a69ca9278d4a4ec69704d
 com.github.package-url:packageurl-java:jar:1.4.1 8e23280221afd1e6561d433dfb133252cd287167acb0eca5a991667118ff10a2
@@ -192,6 +200,7 @@ commons-codec:commons-codec:jar:1.11 e599d5318e97aa48f42136a2927e6dfa4e8881dff0e
 commons-codec:commons-codec:jar:1.19.0 5c3881e4f556855e9c532927ee0c9dfde94cc66760d5805c031a59887070af5f
 commons-codec:commons-codec:jar:1.22.0 d164fe79f262c32d9b18a0b5b2d317d1c27653d5e98fd2b998c24bf901c72ce4
 commons-codec:commons-codec:pom:1.11 c1e7140d1dea8fdf3528bc1e3c5444ac0b541297311f45f9806c213ec3ee9a10
+commons-codec:commons-codec:pom:1.16.1 b826ddd92f9d7cc64371a02fa0830c154d67c98370ea54a2d196e72eb590ad28
 commons-codec:commons-codec:pom:1.17.0 c01c4cda5e408f41ed1d83e4a0a170cf53801b6338aba49f0f904786bc1214fc
 commons-codec:commons-codec:pom:1.17.1 7fa0db4d8150daf932958b8aea89ee24abb4d18e2316a5de535278fc131512a0
 commons-codec:commons-codec:pom:1.19.0 e0f3269fa23de0c83130c5659f5f9514cc5422c0bcdf45f2eae004a78b9fca34
@@ -213,6 +222,7 @@ commons-io:commons-io:pom:2.19.0 542b7a502ed61950d1b83112b51b1617d3407e3a4df5ab5
 commons-io:commons-io:pom:2.20.0 bdbdf81072c190ee9a8b181a5c58f5bd917a750fb13a256debbf53f5dbd33a2a
 commons-io:commons-io:pom:2.21.0 ae47795e721803ec8ff1deed74be28a811a02713bd5a3ab0ac67c2b58cb635ab
 commons-io:commons-io:pom:2.22.0 6425cec0ea760035efa77277de85f89fa6dbed147ab3dd95b8d2cbc55340accf
+commons-io:commons-io:pom:2.5 28ebb2998bc7d7acb25078526971640892000f3413586ff42d611f1043bfec30
 commons-logging:commons-logging:jar:1.2 daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636
 commons-logging:commons-logging:jar:1.3.5 6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4
 commons-logging:commons-logging:pom:1.1.1 d0f2e16d054e8bb97add9ca26525eb2346f692809fcd2a28787da8ceb3c35ee8
@@ -257,6 +267,7 @@ org.apache.commons:commons-lang3:jar:3.18.0 4eeeae8d20c078abb64b015ec158add383ac
 org.apache.commons:commons-lang3:jar:3.19.0 32733ab4bc90b45b63eb72677d886961003fd4ed113e07b1028f9877cb2ac735
 org.apache.commons:commons-lang3:jar:3.20.0 69e5c9fa35da7a51a5fd2099dfe56a2d8d32cf233e2f6d770e796146440263f4
 org.apache.commons:commons-lang3:pom:3.10 005b5a3a88736bd2584f69cc59467e67c106e6a4b7a2dbd1ba2251267e96011d
+org.apache.commons:commons-lang3:pom:3.11 980d665d83fed04665134f0578e507442a0e750691073784391b0a7988724a75
 org.apache.commons:commons-lang3:pom:3.14.0 110438863bad37c28f906bf87016e38c7a8c758ba321e09d11dc5a2363a8e79e
 org.apache.commons:commons-lang3:pom:3.15.0 0cb75cb1e87d28b4c45492fc8c6cc81d7cca3cb4882896735e28e448cdf810ce
 org.apache.commons:commons-lang3:pom:3.17.0 351c6e4940e939b1f330df47f60f13ba383db81ee008181af541f3a2a6d2a56c
@@ -272,6 +283,7 @@ org.apache.commons:commons-parent:pom:47 8a8ecb570553bf9f1ffae211a8d4ca9ee630c17
 org.apache.commons:commons-parent:pom:48 1e1f7de9370a7b7901f128f1dacd1422be74e3f47f9558b0f79e04c0637ca0b4
 org.apache.commons:commons-parent:pom:5 8bd632c00bdf80a7de36c22b60f12452c147d8eca2f00d79d66699ebe7daa02a
 org.apache.commons:commons-parent:pom:50 7b7a2db3f747074b5867f553d5efc8072be26ede32879d052c347e7c81117f06
+org.apache.commons:commons-parent:pom:51 9b779d18b22d8de559605558e7bb0a0a31b3f00c2abb9c878117c398aacabeca
 org.apache.commons:commons-parent:pom:52 75dbe8f34e98e4c3ff42daae4a2f9eb4cbcd3b5f1047d54460ace906dbb4502e
 org.apache.commons:commons-parent:pom:64 6f19638994e8357b4ed734696f992057efaafa1235673998133299798e2ccddb
 org.apache.commons:commons-parent:pom:65 6cf3495fc2e6ac913a2b7f2e03fb5908fb3f229fb06d3358dc45678d5af3e36e
@@ -497,6 +509,7 @@ org.apache.maven.shared:maven-invoker:pom:3.3.0 234a09e4fdefbdc064d740b378edd5e3
 org.apache.maven.shared:maven-script-interpreter:jar:1.7 783e24bab0a561b443bda7e503b2d087ea4bd54a9007d5f1d6fd7117f68de86c
 org.apache.maven.shared:maven-script-interpreter:pom:1.7 22cfda536c3e8db04d653308b5c2654159df5824f4d0115d1ca11254ab6f5d09
 org.apache.maven.shared:maven-shared-components:pom:19 d82408269aada2eb1521ee8ff17f7c67333684f8ed2a09a9e35badd2e7575957
+org.apache.maven.shared:maven-shared-components:pom:30 ad9df3b73df8bbc0309ad42818fa9779cd10528df0708788f4aceddc514bd031
 org.apache.maven.shared:maven-shared-components:pom:33 f43ff6fee0b32533765b3406648d6a5532f85d5e488079480788cb36e79d0980
 org.apache.maven.shared:maven-shared-components:pom:34 64d0edb5f21cfff600b1c3ab7d45f9754cd18ba5fbf83b3d1bb7c4849437d8e3
 org.apache.maven.shared:maven-shared-components:pom:39 17e81388d88ba61c4055450ec90a32ee30acd07f46dc6e31e096b8e53735f4b2
@@ -510,6 +523,7 @@ org.apache.maven.shared:maven-shared-components:pom:48 4a8f3bc226f6f1b7f7362fa2a
 org.apache.maven.shared:maven-shared-incremental:jar:1.1 61988e54486a5dc38f06c70fdae5b108556c63bd433697b9f4305fcdb30fa40e
 org.apache.maven.shared:maven-shared-incremental:pom:1.1 f21d19eb49b4a66cd85354a9ee7335439ea92a368173760a202766008cc19924
 org.apache.maven.shared:maven-shared-utils:jar:3.4.2 b613357e1bad4dfc1dead801691c9460f9585fe7c6b466bc25186212d7d18487
+org.apache.maven.shared:maven-shared-utils:pom:3.1.0 68f9fdef85d2c89f53c63cbc559920e0115bd30eb6f7076c9854931d3829027b
 org.apache.maven.shared:maven-shared-utils:pom:3.4.2 a941745d7faeb8dc9a75edc2c330c994b7440b9a44d21142716b6053967a41c1
 org.apache.maven.surefire:common-java5:jar:3.5.4 1e2285c65cf579059bec9f0c3d31ad60ea50598c8b8ff17c940aac94562e6e90
 org.apache.maven.surefire:common-java5:jar:3.6.1 40a6bdfd6e9243c77aaf4119c242b04c7dc72c4886272700a4bc9abcd38df9d9
@@ -589,9 +603,12 @@ org.apache.maven:maven-core:pom:3.9.16 186f17628c5235d03e34c593122d05fdc1be96944
 org.apache.maven:maven-model-builder:jar:3.9.16 002be86d1f53b36f559a0786034a17598d71087f1935f205a1f9e51d4dd124b3
 org.apache.maven:maven-model-builder:pom:3.9.16 6e2a59eadd77b244fe60fc60b7ed3a9b2dee704d44a4f5baca4f9d3be6e53e10
 org.apache.maven:maven-model:jar:3.9.16 f59d86a507c241bf17bbf050050d1b8b9c0d34d5010a7e2386c3cab7c83b93de
+org.apache.maven:maven-model:pom:3.0 3d6fdeb72b2967f1fa2784134fb832d08d8d6e879b7ace7712f2c7281994fc1e
 org.apache.maven:maven-model:pom:3.9.16 64883ffcfd91ddaadb4181740236a823bfe0880e0c20f5beee74bc32a93914a7
+org.apache.maven:maven-parent:pom:15 e25770d5d46dcdfdbb9e38ca04f272c5bdf476d88392ab4044ba90678e616d54
 org.apache.maven:maven-parent:pom:23 5425501edd9e0bd7b01eca53cc92e06836d24851151304f9c6759e1713541685
 org.apache.maven:maven-parent:pom:27 56987ec424c449a9dc4dd427458ea1cb09b38e67ef4c219378a268a5e0d1b8a0
+org.apache.maven:maven-parent:pom:30 70709ad646f5aa57bb44e2a8b4f3de4993b108202ba095bd164e41cdc3181e70
 org.apache.maven:maven-parent:pom:33 3856e3fcd169502d5f12fe2452604ebf6c7c025f15656bfa558ea99ed29d73ea
 org.apache.maven:maven-parent:pom:34 1a8faf7a6a2b848acb26a959954ee115c0d79dbe75a6206fb3b8c7c2f45a237f
 org.apache.maven:maven-parent:pom:39 cfe4820aa1d96ae51d1dc5b0e2a9dc582c42478c24c95ca8238f547e60bef721
@@ -605,6 +622,7 @@ org.apache.maven:maven-parent:pom:48 cc9eed84b90a96cbc33aefecc93facb9a49f960ad67
 org.apache.maven:maven-parent:pom:49 ca906201ee34de09e76632c5dec04a9b868ee38ce68c134b765fd1871d1d3eed
 org.apache.maven:maven-parent:pom:50 cf9f5cddd094740deb8912cfe06ddeda81f8bd914779aa9037488c27d08fe7da
 org.apache.maven:maven-plugin-api:jar:3.9.16 37cb5e483e23327cf4ba18f920b45e000d20eec0428a086a5c1bd6bbdecf088c
+org.apache.maven:maven-plugin-api:pom:3.0 8a722af2564205ae996f9035cc04670d3e9e4ae592f5a643c58fb7b0f43e1501
 org.apache.maven:maven-plugin-api:pom:3.9.16 6fe60dbb3157b9466a6b18f70a4c6eca7f68978eaf015ce164bb2471e1acbc12
 org.apache.maven:maven-repository-metadata:jar:3.9.16 bc3dd413b89a16b695f35a5d0496b58ea2787c30b7b6062c130d24d6d764720f
 org.apache.maven:maven-repository-metadata:pom:3.9.16 1c018bbd6cd513b43df5dd64c82579b14c414d35f99e06a0c3878b05ae070912
@@ -614,6 +632,7 @@ org.apache.maven:maven-settings-builder:jar:3.9.16 226f1cbb0b4d414eff773fb151a89
 org.apache.maven:maven-settings-builder:pom:3.9.16 bce946240bf297982f524666674acff5c14878a24849f1f3c3489cd1d829ed48
 org.apache.maven:maven-settings:jar:3.9.16 322ae5b23f4b7b6ce7896bd33a793143dbbbbcc16c4475e2d7eebbd8f755da92
 org.apache.maven:maven-settings:pom:3.9.16 d3df811fe57832933adef90c119cbf3abb941884cf840cc9777aa639cf1a145d
+org.apache.maven:maven:pom:3.0 28fc63720c4a5ff92bf0e358ed55a6f24626f35bccc13cc3e194231e158848f6
 org.apache.maven:maven:pom:3.9.16 5a761e32d3f3b5d65a70345cab4a327730c1d2000bb935bae7276dcc8fa81738
 org.apache.velocity.tools:velocity-tools-generic:jar:3.1 8258cfdcaa16127f35ffe610a3fa4f76b7ebe51b88922c73c4ee39ce8f378ce5
 org.apache.velocity.tools:velocity-tools-generic:pom:3.1 a6f50cb3f413875c039652269d2a89f8878d0d9fc8cc662fc13591ca20d84758
@@ -648,6 +667,7 @@ org.apache:apache:pom:38 9b0a5f28ddfb4b7500a37022bee8245efdd044fb9a3d79fb8275509
 org.apache:apache:pom:39 71752ed4c2435a1d8385fe0a4d330f39d04efec89f0d1ba5d1598d39f7397a44
 org.apache:apache:pom:4 9e9323a26ba8eb2394efef0c96d31b70df570808630dc147cab1e73541cc5194
 org.apache:apache:pom:40 9c79f575a59ab5b622f591169411a4fdcfab71f8dc0440beaed87ac6b9b941f7
+org.apache:apache:pom:6 12edb5096e13f40c362d0bd40902589fa9586505123fa26799ce50b116fa5bb3
 org.apache:apache:pom:7 1397ce1db433adc9f223dbf07496d133681448751f4ae29e58f68e78fb4b6c25
 org.apache:apache:pom:9 4946e60a547c8eda69f3bc23c5b6f0dadcf8469ea49b1d1da7de34aecfcf18dd
 org.apiguardian:apiguardian-api:jar:1.1.2 b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38
@@ -694,6 +714,7 @@ org.codehaus.plexus:plexus-classworlds:jar:2.6.0 52f77c5ec49f787c9c417ebed5d6efd
 org.codehaus.plexus:plexus-classworlds:jar:2.9.0 1ad3292cd563381e3fd632f3fded1988f9e9b2be7a9f3db63ff4c4cedba13fa5
 org.codehaus.plexus:plexus-classworlds:pom:2.11.0 281d317bf8a5fe818708cdd00e377dd234ec949f498d30f4b363f6b9771e1fa2
 org.codehaus.plexus:plexus-classworlds:pom:2.12.0 b310712c41e5940a1ecd11bf0d6b442e4a04caa6c6139236d4a5af57f51fc0e0
+org.codehaus.plexus:plexus-classworlds:pom:2.2.3 a2d14b6752e30a100a6cb03c040d0160b71b61928daf8ea97cabfb4a3335b213
 org.codehaus.plexus:plexus-classworlds:pom:2.6.0 469a6c59f92effa62c0797ce7d52d2c03cf8ee1034b923c360dd78a9f505a7ba
 org.codehaus.plexus:plexus-classworlds:pom:2.9.0 d9a3fe6374558b88948a96382b6b8a7ad75c23bed754994ea6f002586bb35f27
 org.codehaus.plexus:plexus-compiler-api:jar:2.15.0 d31d744eb69f77dffd3722dca4094758e0f90e79918a7b3b9fdc37ce49b60342
@@ -715,10 +736,12 @@ org.codehaus.plexus:plexus-compilers:pom:2.17.0 a7bd62ce59cd3822b8202228471eb363
 org.codehaus.plexus:plexus-component-annotations:jar:2.0.0 405eef6fc9188241ec88579c3e473f5c8997455c69bcd62e142492aca15106bc
 org.codehaus.plexus:plexus-component-annotations:jar:2.1.0 bde3617ce9b5bcf9584126046080043af6a4b3baea40a3b153f02e7bbc32acac
 org.codehaus.plexus:plexus-component-annotations:jar:2.2.0 50edb93c73786e62822b4fe1336e22880fdf147191373cf5c911370e16748fcf
+org.codehaus.plexus:plexus-component-annotations:pom:1.5.4 0124227bc47efc9a00b9aa4fc3ef7f70823d322213c26489e5369a914339c84a
 org.codehaus.plexus:plexus-component-annotations:pom:2.0.0 dcf193612b315713771e267b42de2d44de090be5945b2577345ed5ab8de2d271
 org.codehaus.plexus:plexus-component-annotations:pom:2.1.0 0670b605255f7dc9a454daaec7912918ccf1b5475cbfca374363b51fcfd4ea00
 org.codehaus.plexus:plexus-component-annotations:pom:2.2.0 c5483fc9c8e1a7ef6b0f899e37aaa6ce2f8afae54955bfa559fd63a33dbb065b
 org.codehaus.plexus:plexus-components:pom:1.1.12 a854365061c28821ddf1a520b8a197991613fd1d56f50f42c468b789b4714f20
+org.codehaus.plexus:plexus-containers:pom:1.5.4 18b4a1b0a65c0d6b7cf9cd48ee9f3467b6deb8ace4c1309522c184f94c4cfa2e
 org.codehaus.plexus:plexus-containers:pom:2.0.0 be5e3f8e59edce852a0fdaef8caedb32f364bf13db654d15f98e17930e456487
 org.codehaus.plexus:plexus-containers:pom:2.1.0 94d5aedb3c46023265396527cf8ce7fc944b7bd79e4ebab907386418eb5a08d7
 org.codehaus.plexus:plexus-containers:pom:2.2.0 743f42d967d02826ee79f0601108e2deeb11dd3e6add24fc5f2758b1b68634ec
@@ -795,6 +818,8 @@ org.codehaus.plexus:plexus:pom:16 68d4eed65a3dbbc342ed80dd138fbe9c67cb7fb4c2abc4
 org.codehaus.plexus:plexus:pom:17 91526ee66327c7f50fbb25bd41bfcb916e284414b868e31d50a23004bd7deea7
 org.codehaus.plexus:plexus:pom:18 b43ee89c8890b9e5bc48d079fcb4c44f082b5139253356dc455806a33c3dd8fd
 org.codehaus.plexus:plexus:pom:19 8d3e51c3902fd7596e548eab121ebf6b0d4aa73857077f26a24fc86f9b8455b4
+org.codehaus.plexus:plexus:pom:2.0.5 72b31dc11351a5bf4f5841221be5b1afc2b802ff96f23f2b77838f6d46cd3ad5
+org.codehaus.plexus:plexus:pom:2.0.6 bea12e747708d25e73410ca1c731ebdfa102e8bdb6ec7d81bd4522583b234bcc
 org.codehaus.plexus:plexus:pom:20 a7b594b002fc791733c8e94470d09045f4fd69a93ad5c375752f2057f84633b4
 org.codehaus.plexus:plexus:pom:23 7728c57471730a6ec9e04654b60f37f57c01a2708e53aa6a0d7005aad29cbb10
 org.codehaus.plexus:plexus:pom:24 89a1bc79e46c35ab108b7e215bb2c5c215ff8f3af1ae3cfef82d9a2b33b06c51
@@ -962,10 +987,18 @@ org.snakeyaml:snakeyaml-engine:pom:3.2 a9d99fd7ba9c27aad1bf093268079c46e0199fa78
 org.sonatype.central:central-publishing-maven-plugin:jar:0.12.0 9b067dab03f3e10de85700806bdd6743af8b8c68309d52cf5299daf9e0f7fc3a
 org.sonatype.central:central-publishing-maven-plugin:pom:0.12.0 2dad5934b6dc03d6cc2de0d1683c5da4b3d6877c64931b0e86e6ea43be5dacf9
 org.sonatype.forge:forge-parent:pom:5 e56188aa8ce51278006aa90bc7e0f304a81e2f1219f462e7d21f262535cd2795
+org.sonatype.forge:forge-parent:pom:6 9c5f7cd5226ac8c3798cb1f800c031f7dedc1606dc50dc29567877c8224459a7
 org.sonatype.oss:oss-parent:pom:7 b51f8867c92b6a722499557fc3a1fdea77bdf9ef574722fe90ce436a29559454
 org.sonatype.oss:oss-parent:pom:9 fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a
 org.sonatype.plexus:plexus-build-api:jar:0.0.7 934171640fbd3d2495c50b79b0d9adb11e2c83e65bad157df8fe34bcac0ff798
 org.sonatype.plexus:plexus-build-api:pom:0.0.7 e067317a47ed9e84b2ba85a76d3cf72980e2b0dc873a90b9cbfe74fe80c37c17
+org.sonatype.sisu.inject:guice-bean:pom:1.4.2 d2ee7efbcdc82206c69559548aef86a99add95378f03cc58b4d9696b3969c8bb
+org.sonatype.sisu.inject:guice-plexus:pom:1.4.2 13a66ca6e6ad1a186076513eea822db2c3c0e460a983a0a31f4d937de336ad98
+org.sonatype.sisu:sisu-guice:pom:2.1.7 2b3f02f2d0ec3e95884f9ab415596ce627492469c2d8fd75e3fb00fb69532c44
+org.sonatype.sisu:sisu-inject-bean:pom:1.4.2 06d75dd6f2a0dc9ea6bf73a67491ba4790f92251c654bf4925511e5e4f48f1df
+org.sonatype.sisu:sisu-inject-plexus:pom:1.4.2 e302200cf462cf1af9f3e870738253cdf90d7abc8279b9d3b507a5d0d3b9f289
+org.sonatype.sisu:sisu-inject:pom:1.4.2 a5991ead85259ba9f8c985d194aace3b069e14bcd8cde68fce928223714d3968
+org.sonatype.sisu:sisu-parent:pom:1.4.2 abb04084d0885319fd0b372d77655f8feb8aa8bb091699fcd99b45798a9587d5
 org.sonatype.spice:spice-parent:pom:15 13d15ddfe9946b8427bb7b4b081ab63962285eed0bf6fa5142aea25a46e15814
 org.testcontainers:testcontainers-bom:pom:1.20.4 a15147c2da8edec13401d1d3e6a0a01b619e6b67b66c103592cef3a70cc1ec89
 org.tukaani:xz:jar:1.10 95c63c1a55b22dd6453890a419cc1a640f790bbf7d8ae82db1e30aefefb08888

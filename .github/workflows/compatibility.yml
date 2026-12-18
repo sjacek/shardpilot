@@ -81,7 +81,7 @@ jobs:
         run: >-
           bash ./gradlew :shardpilot-gradle-plugin:warmTestKitCache
           securityInventories --no-configuration-cache
-          -PtestGradleVersions=9.0.0,9.1.0,9.9.1 --stacktrace --console=plain
+          -PtestGradleVersions=9.0.0,9.1.0,9.9.4 --stacktrace --console=plain
       - name: Warm Maven reactor and native fixture dependencies without running tests
         if: steps.dependencies.outputs.cache-hit != 'true'
         run: python3 -B scripts/ci_dependency_cache.py warm-maven
@@ -161,7 +161,7 @@ jobs:
       # Keep all results even if one supported runtime regresses.
       fail-fast: false
       matrix:
-        gradle: ['9.0.0', '9.1.0', '9.9.1']
+        gradle: ['9.0.0', '9.1.0', '9.9.4']
         java: ['17', '21', '25']
         exclude:
           # Running Gradle on JDK 25 is supported starting with Gradle 9.1.0.
@@ -207,18 +207,18 @@ jobs:
           -PtestGradleVersion=${{ matrix.gradle }} -PtestJavaVersion=${{ matrix.java }}
           --stacktrace --console=plain
       - name: Verify complete Gradle selection and execution workflow
-        if: matrix.gradle == '9.9.1' && matrix.java == '17'
+        if: matrix.gradle == '9.9.4' && matrix.java == '17'
         run: |
           python3 -B scripts/run_selection_workflow.py --tool gradle --output build/selection-workflow-gradle --command-json '["bash", "./gradlew"]'
           python3 -B scripts/run_selection_workflow.py --tool gradle --output build/selection-workflow-gradle-invalid --command-json '["bash", "./gradlew"]' --corrupt bytes
       - name: Download Maven dependencies for packaged release consumers
-        if: matrix.gradle == '9.9.1' && matrix.java == '17'
+        if: matrix.gradle == '9.9.4' && matrix.java == '17'
         uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
         with:
           name: maven-dependencies
           path: build
       - name: Verify fresh packaged Gradle and Maven consumers
-        if: matrix.gradle == '9.9.1' && matrix.java == '17'
+        if: matrix.gradle == '9.9.4' && matrix.java == '17'
         run: |
           python3 -B scripts/ci_dependency_cache.py restore maven
           python3 -B scripts/release_consumers.py --output build/release-consumers --gradle-command-json '["bash", "./gradlew"]' --maven-command-json '["bash", "./mvnw"]' --maven-repository "$GITHUB_WORKSPACE/build/ci-dependencies/maven"
@@ -282,7 +282,7 @@ jobs:
           retention-days: 14
 
   maven:
-    name: Maven 3.10.0 / JDK ${{ matrix.java }}
+    name: Maven 3.10.3 / JDK ${{ matrix.java }}
     # A security finding must not prevent native tests from producing their own evidence.
     needs: warm-cache
     if: ${{ !cancelled() }}

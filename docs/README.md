@@ -2,6 +2,8 @@
 
 Current release: **[0.6.0](releases/0.6.0.md)**, published in both registries on 18 November 2026.
 See [fresh Gradle/Maven consumer acceptance](release-consumers.md) for the separate package-consumer checks.
+The [19 November registry acceptance](reports/registry-consumers-0.6.0-2026-11-19.md) passed
+smoke/full/affected profiles and C2/C3 checks for both tools using authenticated published bytes.
 
 [![ShardPilot avatar: three parallel green shard towers and a mint fan-out arrow.](assets/branding/shardpilot-avatar-256.png)](assets/branding/README.md)
 
@@ -14,7 +16,7 @@ for either adapter. Current snippets target this
 release; use the [local development setup](https://github.com/sjacek/shardpilot/blob/main/README.md#local-plugin-development) for source changes.
 
 The default [published/audited baseline is 0.6.0](published-artifact-audit.md#published-060-baseline-18-november-2026).
-[Current audit status](security-review-2026-11-12.md#current-status-18-november-2026)
+[Current audit status](security-review-2026-11-12.md#current-status-19-november-2026)
 distinguishes registry evidence, source CI checks and remaining assurance work.
 
 ![Coding agents choose relevant tests from a growing suite and distribute classes across three balanced parallel CI shards. The screen reads: Too many tests? Choose relevant tests. Run balanced shards.](assets/illustrations/shardpilot-agent-team.png)
@@ -75,11 +77,11 @@ candidate TSV plus JSON evidence. It never runs producers, fetches history remot
 candidate into versioned history. CI collects one cohort; the consumer reviews and commits it.
 
 The [compatibility matrix](testing.md#gradle-and-jdk-matrix) defines eight Linux CI targets for
-Gradle 9.0.0, 9.1.0 and 9.9.1 with JDK 17, 21 and 25. Local verification also uses Windows.
-The repository Wrapper pins Gradle 9.9.1; the CI matrix selects TestKit consumers independently.
+Gradle 9.0.0, 9.1.0 and 9.9.4 with JDK 17, 21 and 25. Local verification also uses Windows.
+The repository Wrapper pins Gradle 9.9.4; the CI matrix selects TestKit consumers independently.
 Java 17 plugin bytecode alone is not a compatibility claim; support requires passing matrix
 results for the release revision. See the [verification scope](testing.md#verified-scope).
-The same workflow requires Maven 3.10.0 on JDK 17, 21 and 25. Gradle framework fixtures and
+The same workflow requires Maven 3.10.3 on JDK 17, 21 and 25. Gradle framework fixtures and
 Configuration Cache checks do not establish Maven framework/version coverage; native Maven fixtures
 currently exercise JUnit Jupiter with Surefire/Failsafe 3.5.4.
 

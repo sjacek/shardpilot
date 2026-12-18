@@ -89,8 +89,10 @@ supports source changes.
 The default [published-artifact audit](docs/published-artifact-audit.md#published-060-baseline-18-november-2026)
 uses **0.6.0**, bound to signed tag `v0.6.0`, source `55c44e8d85f0b75c83807c62211bbac71797f83e`
 and retained registry/isolation evidence.
-The [audit follow-up](docs/security-review-2026-11-12.md#current-status-18-november-2026)
+The [audit follow-up](docs/security-review-2026-11-12.md#current-status-19-november-2026)
 separates published-artifact evidence, the green source CI cohort and remaining assurance work.
+[Fresh registry consumers](docs/reports/registry-consumers-0.6.0-2026-11-19.md) passed smoke/full/affected
+profiles and C2/C3 checks for Gradle and Maven on 19 November; service adoption remains separate work.
 Candidate [SBOMs and vulnerability scans](docs/dependency-security.md) distinguish Gradle and Maven,
 with separate runtime, build, test and provided reports. Runtime, supported build tooling, test and provided scopes gate CI/publication under the
 recorded severity/database policy. Maven's additional full-tooling report retains inherited
@@ -115,8 +117,8 @@ For future releases containing the updated workflow, temporary Central status er
 without repeating the upload. An accepted deployment can be resumed by ID; see
 [publication recovery](docs/maven-central.md#resume-an-accepted-central-deployment).
 The [compatibility matrix](docs/testing.md#gradle-and-jdk-matrix) defines eight Linux CI targets across
-Gradle 9.0.0, 9.1.0 and 9.9.1 with JDK 17, 21 and 25, excluding Gradle 9.0.0/JDK 25.
-The repository's build Wrapper uses Gradle 9.9.1; CI selects the consumer runtimes independently.
+Gradle 9.0.0, 9.1.0 and 9.9.4 with JDK 17, 21 and 25, excluding Gradle 9.0.0/JDK 25.
+The repository's build Wrapper uses Gradle 9.9.4; CI selects the consumer runtimes independently.
 For the 0.2.0 candidate, all eight pairs passed locally in Linux amd64 containers on 23 October 2026:
 67 tests per pair, 536 executions, no failures or skips. The tag workflow reruns the matrix for the
 release commit before publication. Plugin bytecode targets
@@ -592,3 +594,7 @@ without corresponding test results. Keep service-specific configuration out of t
 ShardPilot's original implementation is distributed under the [MIT license](LICENSE).
 Third-party components retain their own licenses; the generated Gradle Wrapper is covered
 separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Development: setup-aware scheduling
+
+The optional, unreleased JVM-local affinity contract and rollout boundaries are described in [setup-aware scheduling](docs/setup-aware-scheduling.md). Published 0.6.0 consumers keep their current behavior.

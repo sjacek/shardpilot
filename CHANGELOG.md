@@ -8,6 +8,18 @@ For build, CI and publication details, see the [maintainer documentation](docs/R
 
 ## Unreleased
 
+### Fixed
+
+- The Jupiter, Spock and TestNG PostgreSQL/RabbitMQ examples use patched JDBC, Netty and Commons
+  Codec dependencies. See the [dependency notes](docs/dependency-security.md#infrastructure-example-dependencies)
+  for versions and RabbitMQ client compatibility changes.
+
+### Compatibility
+
+- The repository build targets Gradle 9.9.4 and Maven 3.10.3 while retaining the older supported
+  consumer test targets. Maintainers using required GitHub checks must update the six changed
+  runtime status names before merging; see the [migration steps](docs/releases.md#keep-required-checks-aligned-with-the-matrix).
+
 ## [0.6.0](docs/releases/0.6.0.md) — 2026-11-18
 
 ### Added

@@ -821,7 +821,7 @@ class ShardPilotFunctionalTest {
                     testImplementation platform('org.junit:junit-bom:6.1.3')
                     testImplementation 'org.junit.jupiter:junit-jupiter'
                     testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
-                    testImplementation 'org.apache.groovy:groovy:5.1.3'
+                    testImplementation 'org.apache.groovy:groovy:5.1.4'
                     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
                 }
                 test {

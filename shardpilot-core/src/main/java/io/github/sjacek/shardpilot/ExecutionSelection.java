@@ -19,7 +19,8 @@ import static io.github.sjacek.shardpilot.ExecutionEvidence.Reason.*;
 
 /**
  * Artifact-only bridge from a replayed C5 decision to C2's existing selection digest. Version 2
- * binds decision inputs even when their selected families coincide. No Git or producer is run.
+ * binds decision inputs even when their selected families coincide; opt-in version 3 also binds
+ * exact affinity bytes and the resulting plan. No Git or producer is run.
  * Only canonical selection JSON gains a new version: expected-cohort, per-node evidence and C3
  * manifests retain their v1 protocols. The trusted planning channel must pin the resulting digest;
  * producer claims alone cannot establish which decision the aggregate job intended to verify.
@@ -126,9 +127,20 @@ public final class ExecutionSelection {
      * @throws IOException if the owned output cannot be replaced
      */
     public static String write(Inputs inputs, Path output) throws IOException {
-        protect(inputs, output);
+        return write(inputs, output, null);
+    }
+
+    /** Writes optional setup-aware v3 evidence without changing the existing Inputs record/API.
+     * @param inputs retained C5/C3 inputs
+     * @param output owned canonical decision output
+     * @param affinityFile exact metadata file, or null for unchanged v2 behavior
+     * @return canonical decision SHA-256
+     * @throws IOException if retained inputs or the output are inaccessible
+     */
+    public static String write(Inputs inputs, Path output, @Nullable Path affinityFile) throws IOException {
+        protect(inputs, output, affinityFile);
         Files.deleteIfExists(output);
-        String result = create(inputs);
+        String result = create(inputs, affinityFile);
         byte[] bytes = result.getBytes(StandardCharsets.UTF_8);
         if (bytes.length > JSON_LIMIT) throw problem(RESOURCE_LIMIT);
         Files.createDirectories(output.toAbsolutePath().getParent());
@@ -136,7 +148,7 @@ public final class ExecutionSelection {
         return EvidenceFiles.digest(bytes);
     }
 
-    private static String create(Inputs inputs) {
+    private static String create(Inputs inputs, @Nullable Path affinityFile) {
         try {
             // Bound reads and reject unsafe paths before ProfileSelection reads its fixed owned files. Old snapshots
             // remain valid: this operation adds a new output and never changes their manifest protocol.
@@ -158,6 +170,9 @@ public final class ExecutionSelection {
             var decision = SelectionEngine.select(policy, new SelectionContext(inputs.profile(), eligible, git.changes(), DurationHistory.parse(history), explicit));
             var profileMode = decision.mode();
             if (profileMode == null) throw problem(SELECTION_PROVENANCE_MISMATCH);
+            String affinitySource = affinityFile == null ? "" : EvidenceFiles.text(EvidenceFiles.read(affinityFile, JSON_LIMIT));
+            if (!affinitySource.isEmpty()) SetupAffinity.parse(affinitySource).validateEligible(eligible);
+            else if (affinityFile != null) throw new IllegalArgumentException("Empty setup affinity document");
             var provenance = new TreeMap<String, @Nullable Object>();
             provenance.put("revision", inputs.revision()); provenance.put("suite", inputs.suite()); provenance.put("shardCount", inputs.shardCount());
             provenance.put("profile", inputs.profile()); provenance.put("profileMode", profileMode.name()); provenance.put("engineVersion", 1);
@@ -171,7 +186,7 @@ public final class ExecutionSelection {
             // reasons about outer families, but cannot substitute another valid partition of S.
             // Balancing uses only selected-family timings; historySha256 above binds the full raw input.
             var plans = new TreeMap<String, String>();
-            var plan = ShardPlan.create(TestSelection.history(history, selected.selected()), inputs.shardCount());
+            var plan = SetupAffinity.plan(TestSelection.history(history, selected.selected()), inputs.shardCount(), selected.selected(), affinitySource);
             for (int index = 1; index <= inputs.shardCount(); index++) {
                 int node = index;
                 var names = new TreeSet<String>();
@@ -181,7 +196,13 @@ public final class ExecutionSelection {
             provenance.put("planSha256", plans);
             provenance.put("compiledArtifactsSha256", inputs.compiled() == null ? null : inputs.compiled().verify(inputs.revision(), inputs.suite(), null));
             var document = new TreeMap<String, Object>();
-            document.put("schemaVersion", 2); document.put("provenance", provenance);
+            document.put("schemaVersion", affinitySource.isEmpty() ? 2 : 3); document.put("provenance", provenance);
+            if (!affinitySource.isEmpty()) {
+                provenance.put("setupAlgorithm", SetupAffinity.ALGORITHM);
+                provenance.put("setupAffinitySha256", SetupAffinity.parse(affinitySource).sha256());
+                provenance.put("engineVersion", 2);
+                document.put("scheduling", affinitySource);
+            }
             boolean full = profileMode == SelectionPolicy.Mode.FULL;
             // An affected profile's full fallback remains an explicit profile result, not a claim that
             // the independently configured full-suite gate ran. profileMode retains that distinction.
@@ -203,9 +224,20 @@ public final class ExecutionSelection {
                               String suite, int count, String baselineHash, Map<String, String> expectedPlans,
                               int maxFamilies, @Nullable Compiled compiled) {
         boolean full = "full".equals(root.get("mode"));
-        if (!root.keySet().equals(full ? Set.of("schemaVersion", "mode", "provenance") : Set.of("schemaVersion", "mode", "provenance", "families"))) throw problem(INVALID_EVIDENCE);
+        boolean affinity = BigDecimal.valueOf(3).equals(root.get("schemaVersion"));
+        var rootFields = new TreeSet<>(full ? Set.of("schemaVersion", "mode", "provenance") : Set.of("schemaVersion", "mode", "provenance", "families"));
+        if (affinity) rootFields.add("scheduling");
+        if (!root.keySet().equals(rootFields)) throw problem(INVALID_EVIDENCE);
         var metadata = fields(root.get("provenance"));
-        if (!metadata.keySet().equals(PROVENANCE_FIELDS)) throw problem(INVALID_EVIDENCE);
+        var provenanceFields = new TreeSet<>(PROVENANCE_FIELDS);
+        if (affinity) provenanceFields.addAll(Set.of("setupAlgorithm", "setupAffinitySha256"));
+        if (!metadata.keySet().equals(provenanceFields)) throw problem(INVALID_EVIDENCE);
+        if (affinity) {
+            try {
+                var setup = SetupAffinity.parse(string(root.get("scheduling"))); setup.validateEligible(eligible);
+                if (!SetupAffinity.ALGORITHM.equals(metadata.get("setupAlgorithm")) || !setup.sha256().equals(metadata.get("setupAffinitySha256"))) throw problem(SELECTION_PROVENANCE_MISMATCH);
+            } catch (IllegalArgumentException failure) { throw problem(SELECTION_PROVENANCE_MISMATCH); }
+        }
         if (!revision.equals(metadata.get("revision")) || !suite.equals(metadata.get("suite"))
                 || !BigDecimal.valueOf(count).equals(metadata.get("shardCount")) || !baselineHash.equals(metadata.get("eligibilitySha256"))) throw problem(SELECTION_PROVENANCE_MISMATCH);
         TestSelection.validateSuite(suite);
@@ -213,7 +245,7 @@ public final class ExecutionSelection {
         SelectionPolicy.identifier(string(metadata.get("profile")));
         String mode = string(metadata.get("profileMode"));
         if (!Set.of("FULL", "SMOKE", "AFFECTED", "EXPLICIT").contains(mode) || full != mode.equals("FULL")
-                || !BigDecimal.ONE.equals(metadata.get("engineVersion"))) throw problem(INVALID_EVIDENCE);
+                || !BigDecimal.valueOf(affinity ? 2 : 1).equals(metadata.get("engineVersion"))) throw problem(INVALID_EVIDENCE);
         for (String key : List.of("decisionIdentity", "policySha256", "gitSha256", "historySha256", "eligibilitySha256", "sourceManifestSha256", "cohortSha256")) hash(metadata.get(key));
         var plans = fields(metadata.get("planSha256"));
         plans.values().forEach(ExecutionSelection::hash);
@@ -244,11 +276,53 @@ public final class ExecutionSelection {
         return new Validated(selected, metadata);
     }
 
-    private static void protect(Inputs inputs, Path output) throws IOException {
+    /** Checks the worker's actual metadata and local partition against an independently pinned v3 decision.
+     * @param selection frozen canonical decision outside compiled roots
+     * @param expectedSha256 digest supplied by the trusted planning channel
+     * @param affinity exact worker metadata
+     * @param selected complete selected native cohort before local ownership filtering
+     * @param plan actual worker planner result
+     * @param count common shard count
+     * @param index one-based worker index
+     * @throws IOException when reading retained evidence fails
+     */
+    public static void verifySetupAffinityWorker(Path selection, String expectedSha256, String affinity,
+                                                Set<String> selected, ShardPlan plan, int count, int index) throws IOException {
+        ShardPlan.validateShard(count, index);
+        // The digest must arrive independently from the planning channel. Rehashing a worker's
+        // downloaded decision and trusting that value would authenticate a substituted plan.
+        byte[] bytes = EvidenceFiles.read(selection, JSON_LIMIT);
+        if (!hash(expectedSha256).equals(EvidenceFiles.digest(bytes))) throw problem(SELECTION_PROVENANCE_MISMATCH);
+        var root = fields(EvidenceJson.parse(EvidenceFiles.text(bytes)));
+        var provenance = fields(root.get("provenance"));
+        boolean full = "full".equals(root.get("mode"));
+        if (!root.keySet().equals(full ? Set.of("schemaVersion", "mode", "provenance", "scheduling") : Set.of("schemaVersion", "mode", "provenance", "scheduling", "families"))) throw problem(INVALID_EVIDENCE);
+        var expectedFields = new TreeSet<>(PROVENANCE_FIELDS); expectedFields.addAll(Set.of("setupAlgorithm", "setupAffinitySha256"));
+        if (!provenance.keySet().equals(expectedFields) || !BigDecimal.valueOf(2).equals(provenance.get("engineVersion"))) throw problem(INVALID_EVIDENCE);
+        for (String field : List.of("decisionIdentity", "policySha256", "gitSha256", "historySha256", "eligibilitySha256", "sourceManifestSha256", "cohortSha256", "setupAffinitySha256")) hash(provenance.get(field));
+        if (!BigDecimal.valueOf(3).equals(root.get("schemaVersion")) || !affinity.equals(root.get("scheduling"))
+                || !SetupAffinity.ALGORITHM.equals(provenance.get("setupAlgorithm"))
+                || !SetupAffinity.parse(affinity).sha256().equals(provenance.get("setupAffinitySha256"))
+                || !BigDecimal.valueOf(count).equals(provenance.get("shardCount"))) throw problem(SELECTION_PROVENANCE_MISMATCH);
+        if ("explicit".equals(root.get("mode"))) {
+            if (!(root.get("families") instanceof List<?> names) || !new TreeSet<>(names.stream().map(ExecutionSelection::string).toList()).equals(families(selected))) throw problem(SELECTION_MISMATCH);
+        } else if (!"full".equals(root.get("mode"))) throw problem(SELECTION_MISMATCH);
+        // Compare executable class membership, not only outer families: nested native classes
+        // participate in the manifest digest although ownership follows their outer class.
+        var local = new TreeSet<String>(); selected.stream().filter(name -> plan.shardFor(name) == index).forEach(local::add);
+        String digest = EvidenceFiles.digest(ClassManifest.format(local).getBytes(StandardCharsets.UTF_8));
+        var plans = fields(provenance.get("planSha256"));
+        if (plans.size() != count) throw problem(INVALID_EVIDENCE);
+        for (int node = 1; node <= count; node++) hash(plans.get(Integer.toString(node)));
+        if (!digest.equals(plans.get(Integer.toString(index)))) throw problem(SELECTION_PROVENANCE_MISMATCH);
+    }
+
+    private static void protect(Inputs inputs, Path output, @Nullable Path affinityFile) throws IOException {
         EvidenceFiles.safe(output);
         ProfileSelection.protectSnapshot(inputs.snapshotDirectory(), output);
         for (Path input : List.of(inputs.policyFile(), inputs.eligibilityFile())) TestSelection.protectInput(input, output);
         if (inputs.historyFile() != null) TestSelection.protectInput(inputs.historyFile(), output);
+        if (affinityFile != null) TestSelection.protectInput(affinityFile, output);
         if (inputs.explicitManifestFile() != null) TestSelection.protectInput(inputs.explicitManifestFile(), output);
         // Check existing hard links to any owned snapshot file without traversing arbitrary extra files.
         for (String name : List.of("selected.yaml", "eligible.yaml", "selection.id", "selection.json", "selection.html",

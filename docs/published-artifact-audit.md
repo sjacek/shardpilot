@@ -290,6 +290,28 @@ tooling revisions use 0.6.0 when the input is absent or empty, and reject anothe
 that default. Explicit older releases remain selectable. Existing immutable tags keep their
 original policy.
 
+### Subsequent default-input and consumer checks
+
+After the policy update, [audit 44404724545](https://github.com/sjacek/shardpilot/actions/runs/44404724545)
+passed on 18 November with tooling commit `a4f36392494955c10a415b03c290cba25005795a` and
+`inputs: {}`. The job environment had an empty `AUDIT_VERSION`; its retained request selected
+both `version=0.6.0` and `defaultPublishedVersion=0.6.0`. The audited release source remained
+`55c44e8d85f0b75c83807c62211bbac71797f83e`. All fifteen files, ten OpenPGP signatures,
+28 isolated executions, eight comparisons and 24 negative controls passed again, with zero
+observed outbound attempts and a successful tracer control.
+
+The artifact is `published-artifact-audit-44404724545-1`, ID `14473719355`, SHA-256
+`d9fe8d50b28f267ffa52f4b83260e1b6df17729c7db981660b9711c64e46ddb9`.
+Its inner report ZIP has SHA-256
+`ad8564ba68e05058e9f80f91e62d8261e0a7e57c697cf720156794c8d176e29f`.
+Both archive hashes, all thirteen archived tooling files and the original native evidence
+were rechecked. This subsequent run does not overwrite the original explicit-version record above.
+
+On 19 November, its authenticated published files also passed the separate
+[fresh registry-consumer profile/C2/C3 acceptance](reports/registry-consumers-0.6.0-2026-11-19.md).
+The [compact consumer receipt](evidence/registry-consumers-0.6.0-2026-11-19.json) retains both
+archive identities and distinguishes local consumer execution from the Linux isolation audit.
+
 This is bounded evidence for the authored fixtures and release bytes. Profiles, Git acquisition,
 C2/C3 and diagnostics are published features; this audit does not exercise every optional path
 or replace the separate [fresh-consumer profile/C2/C3 acceptance](release-consumers.md).

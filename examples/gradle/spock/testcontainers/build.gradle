@@ -41,17 +41,25 @@ dependencies {
     testImplementation platform('org.junit:junit-bom:6.1.3')
     // Spock's Groovy variant and the compiler dependency must agree on the Groovy major version.
     testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
-    testImplementation 'org.apache.groovy:groovy:5.1.3'
+    testImplementation 'org.apache.groovy:groovy:5.1.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     // No Testcontainers Spock extension: the fixture pair belongs to a worker, not one specification.
     integrationTestImplementation platform('org.testcontainers:testcontainers-bom:2.0.5')
+    // Align Netty modules on the security release; the AMQP client's baseline is older.
+    integrationTestImplementation platform('io.netty:netty-bom:4.2.22.Final')
     integrationTestImplementation 'org.testcontainers:testcontainers-postgresql'
     integrationTestImplementation 'org.testcontainers:testcontainers-rabbitmq'
     // The container supplies a PostgreSQL server; JDBC calls still need their own driver dependency.
-    integrationTestImplementation 'org.postgresql:postgresql:42.7.14'
-    integrationTestImplementation 'com.rabbitmq:amqp-client:5.37.0'
+    integrationTestImplementation 'org.postgresql:postgresql:42.7.15'
+    integrationTestImplementation 'com.rabbitmq:amqp-client:5.38.0'
     integrationTestRuntimeOnly 'org.slf4j:slf4j-simple:2.0.20'
+
+    constraints {
+        integrationTestImplementation('commons-codec:commons-codec:1.23.0') {
+            because 'CVE-2026-119078: use the corrected Blake3 finalization contract'
+        }
+    }
 }
 
 tasks.named('test', Test) {

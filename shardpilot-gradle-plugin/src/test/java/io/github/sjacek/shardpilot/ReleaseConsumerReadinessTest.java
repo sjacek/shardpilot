@@ -64,7 +64,7 @@ class ReleaseConsumerReadinessTest {
         var steps = (java.util.List<?>) cell.get("steps");
         var fresh = steps.stream().map(step -> (Map<?, ?>) step)
                 .filter(step -> "Verify fresh packaged Gradle and Maven consumers".equals(step.get("name"))).findFirst().orElseThrow();
-        assertEquals("matrix.gradle == '9.9.1' && matrix.java == '17'", fresh.get("if"));
+        assertEquals("matrix.gradle == '9.9.4' && matrix.java == '17'", fresh.get("if"));
         String command = fresh.get("run").toString();
         assertTrue(command.contains("scripts/release_consumers.py"));
         assertTrue(command.contains("restore maven"));

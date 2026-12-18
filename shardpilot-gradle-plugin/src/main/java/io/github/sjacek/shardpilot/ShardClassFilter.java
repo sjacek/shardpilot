@@ -23,16 +23,17 @@ final class ShardClassFilter implements Spec<FileTreeElement>, Serializable {
     private final Provider<Integer> shardIndex;
     private final Provider<String> history;
     private final Provider<String> selection;
+    private final Provider<String> affinity;
     private transient ShardPlan plan;
     private transient Set<String> selected;
 
     ShardClassFilter(Provider<Boolean> enabled, Provider<Integer> shardCount,
-                     Provider<Integer> shardIndex, Provider<String> history, Provider<String> selection) {
+                     Provider<Integer> shardIndex, Provider<String> history, Provider<String> selection, Provider<String> affinity) {
         this.enabled = enabled;
         this.shardCount = shardCount;
         this.shardIndex = shardIndex;
         this.history = history;
-        this.selection = selection;
+        this.selection = selection; this.affinity = affinity;
     }
 
     boolean isDisabled() {
@@ -59,14 +60,19 @@ final class ShardClassFilter implements Spec<FileTreeElement>, Serializable {
         if (plan == null) {
             try {
                 ShardPlan.validateShard(count(), index());
-                plan = ShardPlan.create(hasSelection() ? TestSelection.history(history.get(), selected())
-                        : DurationHistory.parse(history.get()), count());
+                if (!affinity.get().isEmpty() && !hasSelection()) throw new IllegalArgumentException("Setup affinity requires explicit selection eligibility");
+                plan = SetupAffinity.plan(hasSelection() ? TestSelection.history(history.get(), selected())
+                        : DurationHistory.parse(history.get()), count(), hasSelection() ? selected() : Set.of(), affinity.get());
             } catch (IllegalArgumentException failure) {
                 throw new GradleException(failure.getMessage(), failure);
             }
         }
         return plan;
     }
+
+    Set<String> selectedSnapshot() { return selected(); }
+    String affinity() { return affinity.get(); }
+    String workerOrder() { return SetupAffinity.parse(affinity.get()).workerProperties(selected(), plan(), index()); }
 
     @Override
     public boolean isSatisfiedBy(FileTreeElement element) {

@@ -71,8 +71,9 @@ this gate without a new administrative ruleset change.
 
 ## Fresh consumers after publication
 
-First run the [full published audit](published-artifact-audit.md) explicitly for `0.6.0`
-after both registries expose it. Keep the signed source tag and complete original evidence.
+First run the [full published audit](published-artifact-audit.md) for the same published version
+after both registries expose it. An empty version selects the reviewed 0.6.0 baseline; an explicit
+version must identify the intended release. Keep the signed source tag and complete original evidence.
 Then import that audit into fresh consumers:
 
 ```shell
@@ -88,11 +89,23 @@ The importer re-reads the existing signature, tag/source, registry-byte and isol
 checks; a success flag alone is insufficient. It rejects a different audited version, stages
 only the authenticated registry files and uses them for every consumer. The result identifies
 `audited-registries` rather than `candidate-publication`. This path can be prepared and regression
-tested before a version is published. Registry-mode acceptance for 0.6.0 is now possible with
-the [verified audit evidence](published-artifact-audit.md#published-060-baseline-18-november-2026);
-record that run separately from candidate-mode acceptance.
+tested before a version is published; an actual registry acceptance requires the completed audit.
+
+## Accepted 0.6.0 registry consumers: 19 November 2026
+
+The [retained acceptance report](reports/registry-consumers-0.6.0-2026-11-19.md) and
+[compact receipt](evidence/registry-consumers-0.6.0-2026-11-19.json) record a successful local
+Windows/JDK-25 run with Gradle 9.9.1 and Maven 3.10.0. All ten scenarios passed: smoke, full and
+affected profiles for each tool, plus byte/revision rejections before native worker execution.
+All three profile decisions matched between tools. Native C2/C3 verification passed for the
+positive scenarios; negative workers and aggregation remained failed as required.
+
+Input [audit 44404724545](https://github.com/sjacek/shardpilot/actions/runs/44404724545)
+selected 0.6.0 with an empty workflow input. The importer authenticated its original registry
+bytes and staged exactly those fifteen files; it did not rebuild the plugin or use cached
+ShardPilot coordinates. The report distinguishes local synthetic job metadata from hosted CI,
+and records the separate input-audit archive and local acceptance-archive hashes.
 
 The default published/audited baseline is [0.6.0](published-artifact-audit.md#published-060-baseline-18-november-2026),
-following publication and the successful full audit. The separate registry-mode profile/C2/C3
-acceptance remains a follow-up; the retained 0.6.0 audit covers its documented four-framework
-execution fixtures. Benchmarking remains deferred.
+following publication, the successful full audit and the separate registry-mode profile/C2/C3
+acceptance above. Service migration remains separate work. Benchmarking remains deferred.
