@@ -3,6 +3,12 @@ buildscript {
     dependencies {
         // Align the generator's Jackson modules on patched releases without changing its API.
         classpath platform('com.fasterxml.jackson:jackson-bom:2.22.4')
+        constraints {
+            // CycloneDX brings an older Guava through maven-core.
+            classpath('com.google.guava:guava:33.7.2-jre') {
+                because 'CVE-2026-102554: use the patched Guava JVM release'
+            }
+        }
     }
 }
 
