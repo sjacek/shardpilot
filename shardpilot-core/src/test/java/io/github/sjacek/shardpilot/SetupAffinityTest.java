@@ -2,6 +2,7 @@ package io.github.sjacek.shardpilot;
 
 import org.junit.jupiter.api.Test;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,6 +44,32 @@ class SetupAffinityTest {
         var plan = SetupAffinity.plan(Map.of("test.C", 1.0), 1, Set.of("test.C"), metadata());
         String order = affinity.workerOrder(Set.of("test.C"), plan, 1);
         assertFalse(order.contains("test.A")); assertTrue(order.contains("test.C"));
+    }
+
+    @Test void requiredPairIsIndivisibleWithOnlyTwoSelectedClassesAndWithoutHistory() {
+        String clauses = "com.grinnotech.tichodroma.privacy.PrivacyClauseCommandServiceIT";
+        String reads = "com.grinnotech.tichodroma.privacy.PrivacyPortalReadsIT";
+        String source = metadata().replace("spock-terminal-last-v1", SetupAffinity.REQUIRED_ADAPTER)
+                .replace("test.A", clauses).replace("test.C", reads);
+        var selected = Set.of(clauses, reads);
+        var history = Map.of(clauses, 12.1, reads, 10.4);
+        var baseline = ShardPlan.create(history, 3);
+        assertNotEquals(baseline.shardFor(clauses), baseline.shardFor(reads));
+        var plan = SetupAffinity.plan(history, 3, selected, source);
+        assertEquals(plan.shardFor(clauses), plan.shardFor(reads));
+        assertEquals(22.5, plan.recordedSeconds(plan.shardFor(clauses)));
+        assertTrue(SetupAffinity.parse(source).report(selected, baseline, plan, 3).contains("\"placement\":\"required\""));
+
+        for (var incomplete : List.of(Map.<String, Double>of(), Map.of(clauses, 12.1))) {
+            var unmeasured = SetupAffinity.plan(incomplete, 3, selected, source);
+            assertEquals(unmeasured.shardFor(clauses), unmeasured.shardFor(reads));
+            assertEquals(incomplete.size(), unmeasured.recordedFamilies());
+            assertEquals(unmeasured.shardFor(clauses), unmeasured.shardFor(clauses + "$Nested"));
+        }
+
+        var single = SetupAffinity.plan(Map.of(), 3, Set.of(reads), source);
+        assertEquals(ShardPlan.create(Map.of(), 3).shardFor(reads), single.shardFor(reads));
+        assertFalse(SetupAffinity.parse(source).workerOrder(Set.of(reads), single, single.shardFor(reads)).contains(clauses));
     }
 
     @Test void parsingRejectsUnknownFieldsDuplicatesConflictsOversizedAndUnsupportedProfiles() {

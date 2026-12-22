@@ -2,9 +2,8 @@
 
 [Maven examples](../README.md) · [Selection guide](../../../docs/test-selection.md)
 
-Uses published **0.6.0**. Java 17+ is required; Docker is not.
-The POM resolves 0.6.0 from Central. To exercise source changes, install the checkout first
-with the verified producer command `python3 -B scripts/maven_verification.py run -- -B -ntp install -DskipITs`.
+Targets **0.7.0** and requires Java 17+. Before it is available in Maven Central, install the
+candidate with `python3 -B scripts/maven_verification.py run -- -B -ntp install -DskipITs`.
 Three classes are eligible; `selection.yaml` selects only
 Alpha and Beta. A one-node run is:
 

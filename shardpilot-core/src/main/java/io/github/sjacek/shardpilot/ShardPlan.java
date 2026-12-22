@@ -26,6 +26,10 @@ public final class ShardPlan {
      * @return an immutable plan with one-based shard indices
      */
     public static ShardPlan create(Map<String, Double> measuredSeconds, int shardCount) {
+        return create(measuredSeconds, shardCount, Map.of());
+    }
+
+    static ShardPlan create(Map<String, Double> measuredSeconds, int shardCount, Map<String, String> groupKeys) {
         validateShard(shardCount, 1);
         var families = new TreeMap<String, Double>();
         measuredSeconds.forEach((name, seconds) -> {
@@ -40,10 +44,12 @@ public final class ShardPlan {
         if (families.values().stream().anyMatch(seconds -> !Double.isFinite(seconds))) {
             throw new IllegalArgumentException("ShardPilot class family duration overflow");
         }
-        // No more than one nonempty bin per family is needed, even with a very large shard count.
-        double[] loads = new double[Math.min(shardCount, families.size())];
-        var assignments = new HashMap<String, Integer>();
-        families.entrySet().stream()
+        var units = new TreeMap<String, Double>();
+        families.forEach((family, seconds) -> units.merge(groupKeys.getOrDefault(family, family), seconds, Double::sum));
+        // No more than one nonempty bin per scheduling unit is needed.
+        double[] loads = new double[Math.min(shardCount, units.size())];
+        var owners = new HashMap<String, Integer>();
+        units.entrySet().stream()
                 .sorted(Map.Entry.<String, Double>comparingByValue(Comparator.reverseOrder())
                         .thenComparing(Map.Entry.comparingByKey()))
                 .forEach(entry -> {
@@ -55,8 +61,11 @@ public final class ShardPlan {
                     if (!Double.isFinite(loads[target])) {
                         throw new IllegalArgumentException("ShardPilot shard duration overflow");
                     }
-                    assignments.put(entry.getKey(), target + 1);
+                    owners.put(entry.getKey(), target + 1);
                 });
+        var assignments = new HashMap<String, Integer>();
+        families.keySet().forEach(family -> assignments.put(family, owners.get(groupKeys.getOrDefault(family, family))));
+        groupKeys.forEach((family, key) -> assignments.put(family, owners.getOrDefault(key, hashOwner(key, shardCount))));
         return new ShardPlan(shardCount, assignments, families);
     }
 
@@ -76,8 +85,10 @@ public final class ShardPlan {
      */
     public int shardFor(String className) {
         String name = DurationHistory.family(className);
-        return assignments.getOrDefault(name, Math.floorMod(name.hashCode(), shardCount) + 1);
+        return assignments.getOrDefault(name, hashOwner(name, shardCount));
     }
+
+    private static int hashOwner(String name, int count) { return Math.floorMod(name.hashCode(), count) + 1; }
 
     /**
      * Reports known work only; excludes unmeasured classes and JVM/container startup.
@@ -99,7 +110,7 @@ public final class ShardPlan {
      * @return the number of measured outer-class families
      */
     public int recordedFamilies() {
-        return assignments.size();
+        return durations.size();
     }
 
     /**

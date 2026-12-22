@@ -9,7 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import maven_verification
-from run_selection_workflow import observe, sha, write
+from run_selection_workflow import current_version, observe, sha, write
 
 
 def verify(case, output, gradle, maven, repository):
@@ -34,7 +34,7 @@ def verify(case, output, gradle, maven, repository):
                 'maven': [*maven, '-f', str(output / 'maven/pom.xml'), '-o', 'shardpilot:prepare-execution-selection',
                           '-Dmaven.repo.local=' + str(repository.resolve())]}
     verified = dict(os.environ) if os.environ.get('SHARDPILOT_MAVEN_VERIFICATION') == 'enforce' else maven_verification.environment(False)
-    environment = maven_verification.consumer_environment(repository, '0.6.0', verified)
+    environment = maven_verification.consumer_environment(repository, current_version(), verified)
     for tool in ['gradle', 'maven']:
         prefix = '-P' if tool == 'gradle' else '-D'
         arguments = [prefix + 'shardpilot.' + name + '=' + value for name, value in properties.items()]

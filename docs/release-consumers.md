@@ -25,7 +25,7 @@ uses the declared version in an isolated repository. Workers and aggregation run
 | --- | --- |
 | `smoke-testdata` | Two of three eligible native tests, two workers, successful C2/C3 verification. |
 | `full-testdata` | All three eligible tests, with the same complete eligibility. |
-| `acceptance-affected-testdata` | A clean local clone supplies a real committed diff; mandatory login and the configured payment probe execute. No commits are created. |
+| `acceptance-affected-testdata` | A clean local clone compares HEAD with the first parent that has a different tree. The committed diff selects the payment probe alongside the mandatory login test. |
 | Changed compiled bytes | Both workers and aggregation reject; no native worker XML is produced. |
 | Wrong revision | Both workers and aggregation reject for the revision mismatch; no native worker XML is produced. |
 

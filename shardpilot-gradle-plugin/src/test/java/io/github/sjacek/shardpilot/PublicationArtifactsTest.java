@@ -2,8 +2,10 @@ package io.github.sjacek.shardpilot;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.jar.JarInputStream;
 import java.util.zip.ZipFile;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.xpath.XPathFactory;
@@ -79,6 +81,28 @@ class PublicationArtifactsTest {
             }
             assertNotNull(binary.getEntry("META-INF/gradle-plugins/io.github.sjacek.shardpilot.properties"));
             for (var archive : List.of(binary, sources, javadoc)) assertNotNull(archive.getEntry("META-INF/LICENSE"));
+        }
+    }
+
+    @Test
+    void requiredWorkerAdapterShipsAsAnIsolatedServiceProvider() throws Exception {
+        String adapter = "io/github/sjacek/shardpilot/worker/RequiredSpockOrder";
+        String service = "META-INF/services/org.junit.platform.launcher.PostDiscoveryFilter";
+        Path jar = Path.of(System.getProperty("shardpilot.test.pluginJar"));
+        try (var binary = new ZipFile(jar.toFile());
+             var sources = new ZipFile(jar.resolveSibling("shardpilot-" + version + "-sources.jar").toFile())) {
+            assertNull(binary.getEntry(service));
+            assertNotNull(sources.getEntry(adapter + ".java"));
+            var embedded = binary.getEntry("META-INF/shardpilot/setup-affinity-worker.jar");
+            assertNotNull(embedded);
+            try (var worker = new JarInputStream(binary.getInputStream(embedded))) {
+                var files = new ArrayList<String>();
+                for (var entry = worker.getNextJarEntry(); entry != null; entry = worker.getNextJarEntry()) {
+                    if (!entry.isDirectory()) files.add(entry.getName());
+                }
+                assertEquals(List.of("META-INF/LICENSE", service, adapter + ".class"),
+                        files.stream().sorted().toList());
+            }
         }
     }
 }

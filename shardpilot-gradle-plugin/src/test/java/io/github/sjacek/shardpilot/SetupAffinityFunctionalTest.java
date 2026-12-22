@@ -1,16 +1,22 @@
 package io.github.sjacek.shardpilot;
 
 import org.gradle.testkit.runner.GradleRunner;
+import org.gradle.testkit.runner.TaskOutcome;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Tiny native consumer: no Spring, containers, publication or application tests. */
 class SetupAffinityFunctionalTest {
+    private static final String PRIVACY_PACKAGE = "com.grinnotech.tichodroma.privacy.";
+    private static final String CLAUSES = PRIVACY_PACKAGE + "PrivacyClauseCommandServiceIT";
+    private static final String READS = PRIVACY_PACKAGE + "PrivacyPortalReadsIT";
+    private static final String UNRELATED = PRIVACY_PACKAGE + "UnrelatedIT";
     @TempDir Path directory;
     private void fixture() throws Exception {
         Files.writeString(directory.resolve("settings.gradle"), "rootProject.name='affinity-fixture'\n");
@@ -54,7 +60,7 @@ class SetupAffinityFunctionalTest {
         for (String name : List.of("A","B","C","D")) Files.writeString(source.resolve(name+".java"),
                 "package test; public class "+name+" { @org.junit.jupiter.api.Test void nativeCase() { org.junit.jupiter.api.Assertions.assertNotNull(System.getProperty(\"shardpilot.setupAffinityOrderSha256\")); } }\n");
     }
-    private void pinDecision() throws Exception {
+    private void pinDecision(int count) throws Exception {
         var eligible = ClassManifest.read(directory.resolve("build/shardpilot/test/selections/tiny/plan/baseline.yaml"), false);
         var explicit = ClassManifest.read(directory.resolve("selection.yaml"), false);
         String history = Files.readString(directory.resolve("history.tsv"));
@@ -62,10 +68,10 @@ class SetupAffinityFunctionalTest {
         Files.writeString(directory.resolve("policy.yaml"), policyText);
         var policy = SelectionPolicyYaml.parse(policyText); var git = GitChanges.notRequired();
         ProfileSelection.prepare(directory.resolve("snapshot"), policy,
-                new SelectionContext("tiny", eligible, git.changes(), DurationHistory.parse(history), explicit), git, "tiny", history, 2);
+                new SelectionContext("tiny", eligible, git.changes(), DurationHistory.parse(history), explicit), git, "tiny", history, count);
         ExecutionSelection.write(new ExecutionSelection.Inputs(directory.resolve("snapshot"), directory.resolve("policy.yaml"),
                 directory.resolve("build/shardpilot/test/selections/tiny/plan/baseline.yaml"), directory.resolve("history.tsv"), directory.resolve("selection.yaml"),
-                "tiny", "a".repeat(40), "tiny", 2, null), directory.resolve("decision.json"), directory.resolve("affinity.json"));
+                "tiny", "a".repeat(40), "tiny", count, null), directory.resolve("decision.json"), directory.resolve("affinity.json"));
     }
 
     private GradleRunner runner(String... args) {
@@ -85,7 +91,7 @@ class SetupAffinityFunctionalTest {
     @Test void producerAndWorkerUseTheSameAffinityAcrossConfigurationCacheRestore() throws Exception {
         fixture();
         runner("prepareTestShardManifests", "-Pshardpilot.count=2", "-Pshardpilot.index=1").build();
-        pinDecision();
+        pinDecision(2);
         var first=runner("test","prepareTestShardManifests","-Pshardpilot.count=2","-Pshardpilot.index=1").build();
         assertTrue(first.getOutput().contains("BUILD SUCCESSFUL"));
         Path plan=directory.resolve("build/shardpilot/test/selections/tiny/plan");
@@ -98,7 +104,7 @@ class SetupAffinityFunctionalTest {
         Files.writeString(directory.resolve("affinity.json"),Files.readString(directory.resolve("affinity.json"))+" ");
         var stale = runner("test","prepareTestShardManifests","-Pshardpilot.count=2","-Pshardpilot.index=1").buildAndFail();
         assertTrue(stale.getOutput().contains("SELECTION_PROVENANCE_MISMATCH"), stale.getOutput());
-        pinDecision();
+        pinDecision(2);
         runner("test","prepareTestShardManifests","-Pshardpilot.count=2","-Pshardpilot.index=1").build();
         assertTrue(Files.readString(directory.resolve("build/shardpilot/test/selections/tiny/selection/setup-affinity.json")).contains("AFFINITY_V1"));
     }
@@ -113,6 +119,98 @@ class SetupAffinityFunctionalTest {
             assertTrue(failed.getOutput().contains("one continuous worker"),failed.getOutput());
             assertNoNativeXml();
         }
+    }
+
+    @Test void requiredPrivacyPairRunsConsecutivelyInOneNativeWorkerAsTheEntireSelection() throws Exception {
+        privacyFixture(List.of(READS, CLAUSES));
+        Path plan = preparePrivacyDecision();
+        assertEquals(Set.of(CLAUSES, READS), ClassManifest.read(plan.resolve("planned-1.yaml"), false));
+        for (int index = 2; index <= 3; index++) {
+            assertTrue(ClassManifest.read(plan.resolve("planned-" + index + ".yaml"), true).isEmpty());
+            var result = runner("test", "-Pshardpilot.count=3", "-Pshardpilot.index=" + index).build();
+            var test = result.task(":test");
+            assertNotNull(test, result.getOutput());
+            assertEquals(TaskOutcome.NO_SOURCE, test.getOutcome());
+        }
+        var result = runner("test", "--rerun-tasks", "-Pshardpilot.count=3", "-Pshardpilot.index=1").build();
+        var extraction = result.task(":extractTestSetupAffinityWorker");
+        assertNotNull(extraction, result.getOutput());
+        assertEquals(TaskOutcome.SUCCESS, extraction.getOutcome());
+        assertNativePrivacyOrder(List.of(READS, CLAUSES));
+        Files.delete(directory.resolve("execution.txt"));
+        var repeated = runner("test", "--rerun-tasks", "-Pshardpilot.count=3", "-Pshardpilot.index=1").build();
+        assertTrue(repeated.getOutput().contains("Reusing configuration cache"), repeated.getOutput());
+        assertNativePrivacyOrder(List.of(READS, CLAUSES));
+    }
+
+    @Test void requiredPrivacyPairStaysAdjacentToEachOtherInALargerSelection() throws Exception {
+        privacyFixture(List.of(READS, UNRELATED, CLAUSES));
+        // Put all three synthetic classes in the same shard to test ordering, not just placement.
+        runner("prepareTestShardManifests").build();
+        pinDecision(1);
+        runner("test").build();
+        assertNativePrivacyOrder(List.of(UNRELATED, READS, CLAUSES));
+    }
+
+    @Test void requiredPrivacyPairRejectsParallelSpockConfiguration() throws Exception {
+        privacyFixture(List.of(READS, CLAUSES));
+        preparePrivacyDecision();
+        Path resources = Files.createDirectories(directory.resolve("src/test/resources"));
+        Files.writeString(resources.resolve("SpockConfig.groovy"), "runner { parallel { enabled true } }\n");
+        var result = runner("test", "-Pshardpilot.count=3", "-Pshardpilot.index=1").buildAndFail();
+        assertTrue(result.getOutput().contains("sequential Spock"), result.getOutput());
+        assertFalse(Files.exists(directory.resolve("execution.txt")));
+    }
+
+    private Path preparePrivacyDecision() throws Exception {
+        runner("prepareTestShardManifests", "-Pshardpilot.count=3").build();
+        pinDecision(3);
+        return directory.resolve("build/shardpilot/test/selections/tiny/plan");
+    }
+
+    private void privacyFixture(List<String> selected) throws Exception {
+        fixture();
+        Files.writeString(directory.resolve("selection.yaml"), ClassManifest.format(Set.copyOf(selected)));
+        Files.writeString(directory.resolve("history.tsv"), CLAUSES + "\t12.1\n" + READS + "\t10.4\n" + UNRELATED + "\t7\n");
+        Path affinity = directory.resolve("affinity.json");
+        Files.writeString(affinity, Files.readString(affinity)
+                .replace("spock-terminal-last-v1", SetupAffinity.REQUIRED_ADAPTER)
+                .replace("test.A", READS).replace("test.C", CLAUSES));
+        Path build = directory.resolve("build.gradle");
+        String script = Files.readString(build).replace("id 'java'", "id 'groovy'");
+        script = script.substring(0, script.indexOf("dependencies {")) + """
+                dependencies {
+                    testImplementation 'org.spockframework:spock-core:2.5-groovy-5.0'
+                    testImplementation 'org.apache.groovy:groovy:5.1.4'
+                    testImplementation 'org.junit.platform:junit-platform-launcher:6.1.3'
+                }
+                """ + script.substring(script.indexOf("test {"));
+        // Only the three specifications belong to the native compiled inventory.
+        for (String original : List.of("A", "B", "C", "D")) {
+            Files.delete(directory.resolve("src/test/java/test/" + original + ".java"));
+        }
+        Files.writeString(build, script);
+        Path source = Files.createDirectories(directory.resolve("src/test/groovy/com/grinnotech/tichodroma/privacy"));
+        for (String name : List.of(CLAUSES, READS, UNRELATED)) {
+            String simpleName = name.substring(PRIVACY_PACKAGE.length());
+            Files.writeString(source.resolve(simpleName + ".groovy"), """
+                    package com.grinnotech.tichodroma.privacy
+                    class %s extends spock.lang.Specification {
+                        def 'records actual class execution'() {
+                            when:
+                            new File('execution.txt').append('%s:' + ProcessHandle.current().pid() + '\\n')
+                            then:
+                            true
+                        }
+                    }
+                    """.formatted(simpleName, name));
+        }
+    }
+
+    private void assertNativePrivacyOrder(List<String> names) throws Exception {
+        var rows = Files.readAllLines(directory.resolve("execution.txt"));
+        assertEquals(names, rows.stream().map(row -> row.substring(0, row.indexOf(':'))).toList());
+        assertEquals(1, rows.stream().map(row -> row.substring(row.indexOf(':') + 1)).distinct().count());
     }
     @Test void planningNeverInitializesConsumerClassesAndRejectsAnOwnedMetadataPath() throws Exception {
         fixture();

@@ -1,5 +1,5 @@
 pluginManagement {
-    // Use this checkout while 0.6.0 is being prepared, without consulting a plugin registry.
+    // Use the plugin built from this checkout.
     includeBuild('../../../..')
 }
 rootProject.name = 'shardpilot-jupiter-selection-example'

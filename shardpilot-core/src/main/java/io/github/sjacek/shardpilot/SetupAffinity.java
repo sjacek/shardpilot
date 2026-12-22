@@ -5,6 +5,7 @@ import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -19,11 +20,15 @@ import java.util.TreeSet;
 public final class SetupAffinity {
     /** Stable algorithm identity bound into execution provenance. */
     public static final String ALGORITHM = "AFFINITY_V1";
+    /** Spock worker profile with a bundled adapter and indivisible selected groups. */
+    public static final String REQUIRED_ADAPTER = "spock-required-groups-v1";
+    private static final String PREFERRED_ADAPTER = "spock-terminal-last-v1";
     private static final int LIMIT = 1_048_576;
     private final String source;
     private final List<Group> groups;
     private final Set<String> isolated;
     private final BigDecimal regression;
+    private final String adapter;
 
     /** A locality preference, not permission to share mutable state.
      * @param id stable non-sensitive group identity
@@ -31,8 +36,9 @@ public final class SetupAffinity {
      * @param terminalMembers optional final context-closing member */
     public record Group(@NonNull String id, @NonNull Set<String> members, @NonNull Set<String> terminalMembers) { }
 
-    private SetupAffinity(String source, List<Group> groups, Set<String> isolated, BigDecimal regression) {
-        this.source = source; this.groups = List.copyOf(groups); this.isolated = Set.copyOf(isolated); this.regression = regression;
+    private SetupAffinity(String source, List<Group> groups, Set<String> isolated, BigDecimal regression, String adapter) {
+        this.source = source; this.groups = List.copyOf(groups); this.isolated = Set.copyOf(isolated);
+        this.regression = regression; this.adapter = adapter;
     }
 
     /** Parses strict, bounded JSON without loading consumer classes.
@@ -46,7 +52,8 @@ public final class SetupAffinity {
             identifier(root.get("mappingVersion"));
             if (!(root.get("maxLoadRegression") instanceof BigDecimal ratio) || ratio.signum() < 0 || ratio.compareTo(new BigDecimal("0.05")) > 0) throw invalid();
             var profile = fields(root.get("executionProfile"), Set.of("adapter", "maxParallelForks", "forkEvery", "springCacheSize", "parallelMethods"));
-            if (!"spock-terminal-last-v1".equals(profile.get("adapter")) || !BigDecimal.ONE.equals(profile.get("maxParallelForks"))
+            if (!(profile.get("adapter") instanceof String adapter) || !Set.of(PREFERRED_ADAPTER, REQUIRED_ADAPTER).contains(adapter)
+                    || !BigDecimal.ONE.equals(profile.get("maxParallelForks"))
                     || !BigDecimal.ZERO.equals(profile.get("forkEvery")) || !BigDecimal.ONE.equals(profile.get("springCacheSize")) || !Boolean.FALSE.equals(profile.get("parallelMethods"))) throw invalid();
             var groups = new ArrayList<Group>(); var assigned = new TreeSet<String>(); var ids = new TreeSet<String>();
             for (Object value : list(root.get("groups"))) {
@@ -65,8 +72,8 @@ public final class SetupAffinity {
                         || assigned.contains(name) || !isolated.add(name)) throw invalid();
             }
             if (groups.size() > 256 || assigned.size() + isolated.size() > 10_000) throw invalid();
-            groups.sort(java.util.Comparator.comparing(Group::id));
-            return new SetupAffinity(source, groups, isolated, ratio);
+            groups.sort(Comparator.comparing(Group::id));
+            return new SetupAffinity(source, groups, isolated, ratio, adapter);
         } catch (IllegalArgumentException failure) { throw invalid(); }
     }
 
@@ -79,6 +86,10 @@ public final class SetupAffinity {
     /** Exposes validated group declarations.
      * @return immutable groups sorted by identity */
     public List<Group> groups() { return groups; }
+    /** Identifies the worker ordering capability selected by the metadata.
+     * @return configured worker adapter
+     */
+    public String adapter() { return adapter; }
 
     /** Checks mapping ownership against full eligibility before selection.
      * @param eligible complete native class inventory */
@@ -98,7 +109,19 @@ public final class SetupAffinity {
         // Preserve the legacy path before applying affinity-specific limits or parsing metadata.
         if (source.isEmpty()) return ShardPlan.create(history, count);
         if (count < 1 || count > 1024) throw invalid();
-        var affinity = parse(source); var baseline = ShardPlan.create(history, count); var selectedFamilies = families(selected);
+        var affinity = parse(source);
+        var selectedFamilies = families(selected);
+        if (REQUIRED_ADAPTER.equals(affinity.adapter)) {
+            var groupKeys = new TreeMap<String, String>();
+            for (Group group : affinity.groups) {
+                var members = group.members().stream().filter(selectedFamilies::contains).sorted().toList();
+                if (members.size() < 2) continue;
+                // Use the first selected family as the scheduling key. Disjoint families cannot collide.
+                for (String member : members) groupKeys.put(member, members.get(0));
+            }
+            return ShardPlan.create(history, count, groupKeys);
+        }
+        var baseline = ShardPlan.create(history, count);
         var assignments = new TreeMap<String, Integer>();
         for (String name : selectedFamilies) assignments.put(name, baseline.shardFor(name));
         // Keep one budget relative to the original plan. Recomputing it after each accepted move
@@ -167,8 +190,8 @@ public final class SetupAffinity {
     }
 
     /** Produces bounded JDK-only worker transport without a worker parser dependency.
-     * A block contains only this worker's selected outer families. A terminal owned by another
-     * worker is omitted; the runtime adapter remains responsible for validating actual contexts.
+     * A block contains only this worker's selected outer families. The required adapter receives
+     * the execution order. The preferred adapter retains its original sorted membership list.
      * @param selected exact selected cohort
      * @param plan validated ownership
      * @param index one-based worker index
@@ -179,9 +202,11 @@ public final class SetupAffinity {
             var members = new TreeSet<>(group.members()); members.retainAll(names); members.removeIf(name -> plan.shardFor(name) != index);
             if (members.isEmpty()) continue;
             var terminal = new TreeSet<>(group.terminalMembers()); terminal.retainAll(members);
+            List<String> order = new ArrayList<>(members);
+            if (REQUIRED_ADAPTER.equals(adapter)) order.sort(Comparator.comparing(terminal::contains));
             String prefix = "group." + (++block) + ".";
             body.append(prefix).append("id=").append(group.id()).append("\n")
-                    .append(prefix).append("members=").append(String.join(",", members)).append("\n")
+                    .append(prefix).append("members=").append(String.join(",", order)).append("\n")
                     .append(prefix).append("terminalMembers=").append(String.join(",", terminal)).append("\n");
         }
         return "schemaVersion=1\nalgorithm=" + ALGORITHM + "\nmetadataSha256=" + sha256() + "\ngroups=" + block + "\n" + body;
@@ -202,8 +227,11 @@ public final class SetupAffinity {
                     : members.stream().anyMatch(name -> !baseline.measured(name)) ? "UNMEASURED_BASELINE_OWNER" : "LOAD_BOUND";
             rows.add(new TreeMap<>(Map.of("id", group.id(), "members", members, "owners", owners, "reason", reason)));
         }
-        return EvidenceJson.write(new TreeMap<>(Map.of("algorithm", ALGORITHM, "metadataSha256", sha256(), "maxLoadRegression", regression,
-                "baselineKnownMaximum", maximum(baseline, count), "proposedKnownMaximum", maximum(proposed, count), "groups", rows)));
+        Map<String, Object> report = new TreeMap<>(Map.of("algorithm", ALGORITHM, "metadataSha256", sha256(),
+                "baselineKnownMaximum", maximum(baseline, count), "proposedKnownMaximum", maximum(proposed, count), "groups", rows));
+        if (REQUIRED_ADAPTER.equals(adapter)) report.put("placement", "required");
+        else report.put("maxLoadRegression", regression);
+        return EvidenceJson.write(report);
     }
 
     private static double maximum(ShardPlan plan, int count) { if (count < 1 || count > 1024) throw invalid(); double max = 0; for (int i = 1; i <= count; i++) max = Math.max(max, plan.recordedSeconds(i)); return max; }

@@ -595,6 +595,8 @@ ShardPilot's original implementation is distributed under the [MIT license](LICE
 Third-party components retain their own licenses; the generated Gradle Wrapper is covered
 separately in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Development: setup-aware scheduling
+## Setup-aware scheduling
 
-The optional, unreleased JVM-local affinity contract and rollout boundaries are described in [setup-aware scheduling](docs/setup-aware-scheduling.md). Published 0.6.0 consumers keep their current behavior.
+ShardPilot 0.7.0 is being prepared for the Gradle Plugin Portal. It can keep selected Spock
+classes together on one shard and run them consecutively in one worker. See the
+[release notes](docs/releases/0.7.0.md) and [setup guide](docs/setup-aware-scheduling.md).

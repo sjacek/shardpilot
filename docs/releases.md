@@ -9,9 +9,8 @@ that version and commit. The separate [fresh packaged-consumer gate](release-con
 covers profiles and C2/C3, with source-publication and registry-import modes identified in receipts.
 
 The [0.5.0 release and its original evidence](releases/0.5.0.md) remain historical records.
-The procedure below applies to future releases. Its `v0.6.0` commands illustrate the completed
-release; use a new reviewed version/tag for a new publication. Do not recreate `v0.6.0` or
-upload its immutable artifacts again.
+The [0.7.0 candidate notes](releases/0.7.0.md) describe the upcoming Gradle Plugin Portal release.
+The commands below use the planned tag `v0.7.0`. Keep the published `v0.6.0` tag and artifacts immutable.
 The build uses `com.gradle.plugin-publish` 2.2.1 and produces plugin, source and Javadoc JARs,
 Maven publication metadata and the `publishPlugins` task. Project/SCM URLs, tags and the tested
 configuration-cache feature are configured in `shardpilot-gradle-plugin/build.gradle`.
@@ -154,18 +153,18 @@ It does not create tags, change the changelog or create a GitHub Release.
 
 ## Publish from a version tag
 
-1. Set `version` in root `build.gradle` to the new release version, currently `0.6.0`.
+1. Set `version` in root `build.gradle` to the release version, `0.7.0` for this candidate.
    Align root `pom.xml`, core/plugin module parent versions and pinned example POM versions.
    `PublicationWorkflowTest` checks Maven reactor versions against the evaluated Gradle version.
    Published versions must not be overwritten. Do not derive the version from a tag or source revision.
-2. Run local checks and `bash ./gradlew verifyReleaseTag -PreleaseTag=v0.6.0`. This offline guard
+2. Run local checks and `bash ./gradlew verifyReleaseTag -PreleaseTag=v0.7.0`. This offline guard
    accepts only `vMAJOR.MINOR.PATCH` with no leading zeroes, suffixes or build metadata, and checks
    equality with the evaluated `project.version`. Snapshots and prerelease tags are not released
    by this workflow.
 3. Commit and push the intended release revision, including the publication, compatibility and audit workflows and
    `gradle/release-verification.gradle`. The maintainer then creates and pushes the immutable
-   tag `v0.6.0` on that revision. Future versions use the same `v` prefix and must match the build.
-4. Follow **Actions → Publish ShardPilot**, run **Gradle Plugin Portal / v0.6.0**. The job chain is tag validation → reusable
+   tag `v0.7.0` on that revision. Future versions use the same `v` prefix and must match the build.
+4. Follow **Gradle Plugin Portal / v0.7.0** in **Actions → Publish ShardPilot**. The workflow validates the tag, then runs the reusable
    compatibility workflow (eight Gradle cells, three Maven/JDK jobs and signed-bundle verification)
    plus the separate published-baseline audit → Gradle publication. The audit checks the last complete
    published version from `security/published-artifact-audit.json`, not the unpublished candidate.
@@ -190,7 +189,7 @@ The `workflow_dispatch` path publishes only Maven Central. Configure its environ
 then run **Publish ShardPilot** with the existing release tag as the workflow ref. From GitHub CLI:
 
 ```shell
-gh workflow run publish.yml --repo sjacek/shardpilot --ref v0.6.0
+gh workflow run publish.yml --repo sjacek/shardpilot --ref v0.7.0
 ```
 
 Use the CLI command to select the tag explicitly. A manual run from `main` fails before checkout:
@@ -199,7 +198,7 @@ on the default branch and included in the release tag. See the
 [GitHub CLI ref option](https://cli.github.com/manual/gh_workflow_run).
 There is no separate version/tag input that could disagree with the selected checkout.
 
-Follow **Maven Central / v0.6.0**. This run checks out the tag's exact commit SHA, revalidates the
+Follow **Maven Central / v0.7.0**. This run checks out the tag's exact commit SHA, revalidates the
 version and reruns the eleven native matrix cells, signed-bundle verification, both dependency security jobs and the published-baseline audit. It then signs the parent/core/adapter cohort,
 uploads it and waits for Central publication. The Gradle publisher is skipped. Verify ordinary
 Maven resolution in a fresh consumer without local candidate artifacts afterwards.
@@ -234,13 +233,13 @@ remote marker artifacts and metadata are correct.
 Source-module names and distribution coordinates serve different purposes. The Gradle adapter's
 module move must not rename its published `shardpilot` artifact or plugin marker.
 
-| Distribution | Coordinates at 0.6.0 | Local output / dependency boundary |
+| Distribution | Candidate coordinates | Local output / dependency boundary |
 | --- | --- | --- |
-| Gradle implementation | `io.github.sjacek:shardpilot:0.6.0` | `shardpilot-gradle-plugin/build/libs/shardpilot-0.6.0.jar`; core classes bundled, SnakeYAML resolved at runtime. |
-| Gradle marker | `io.github.sjacek.shardpilot:io.github.sjacek.shardpilot.gradle.plugin:0.6.0` | Generated marker POM depends on the unchanged implementation coordinates. |
-| Maven parent | `io.github.sjacek:shardpilot-parent:0.6.0` | Root `pom.xml`; parent POM required to resolve the Maven modules' models. |
-| Maven core | `io.github.sjacek:shardpilot-core:0.6.0` | `shardpilot-core/target/shardpilot-core-0.6.0.jar`; shared logic and normal SnakeYAML dependency. |
-| Maven adapter | `io.github.sjacek:shardpilot-maven-plugin:0.6.0` | `shardpilot-maven-plugin/target/shardpilot-maven-plugin-0.6.0.jar`; generated native plugin descriptor and core dependency. |
+| Gradle implementation | `io.github.sjacek:shardpilot:0.7.0` | `shardpilot-gradle-plugin/build/libs/shardpilot-0.7.0.jar` bundles the core and Spock worker adapter. SnakeYAML resolves at runtime. |
+| Gradle marker | `io.github.sjacek.shardpilot:io.github.sjacek.shardpilot.gradle.plugin:0.7.0` | The generated marker POM depends on the implementation at the same version. |
+| Maven parent | `io.github.sjacek:shardpilot-parent:0.7.0` | Maven modules use the root `pom.xml` as their parent. |
+| Maven core | `io.github.sjacek:shardpilot-core:0.7.0` | `shardpilot-core/target/shardpilot-core-0.7.0.jar` supplies shared logic and depends on SnakeYAML. |
+| Maven adapter | `io.github.sjacek:shardpilot-maven-plugin:0.7.0` | `shardpilot-maven-plugin/target/shardpilot-maven-plugin-0.7.0.jar` contains the native plugin descriptor and depends on the core. |
 
 Inspect generated Gradle metadata under `shardpilot-gradle-plugin/build/publications/` using
 `generatePomFileForPluginMavenPublication`, `generatePomFileForShardpilotPluginMarkerMavenPublication`

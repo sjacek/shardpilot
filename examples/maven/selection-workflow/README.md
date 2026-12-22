@@ -1,6 +1,7 @@
 # Complete selection and execution example
 
-Uses published **ShardPilot 0.6.0**. Smoke selects two of three
+Targets **ShardPilot 0.7.0**. Install the candidate locally before running the example until it
+is available in Maven Central. Smoke selects two of three
 native JUnit tests, full selects all three, and `acceptance-affected-testdata` uses a
 committed Git diff to protect a boundary probe. Each flow freezes its decision, runs
 two workers and verifies native results together with compiled-file integrity.

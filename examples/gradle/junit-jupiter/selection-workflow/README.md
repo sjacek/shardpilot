@@ -1,14 +1,15 @@
 # Complete selection and execution example
 
-Uses published **ShardPilot 0.6.0**. Smoke selects two of three
+Targets **ShardPilot 0.7.0**. Smoke selects two of three
 native JUnit tests, full selects all three, and `acceptance-affected-testdata` uses a
 committed Git diff to protect a boundary probe. Each flow freezes its decision, runs
 two workers and verifies native results together with compiled-file integrity.
 
 See the [complete workflow guide](https://github.com/sjacek/shardpilot/blob/main/docs/selection-migration.md)
 and [fresh packaged-consumer acceptance](https://github.com/sjacek/shardpilot/blob/main/docs/release-consumers.md).
-The Gradle settings use a versioned plugin by default; explicit `example.pluginSourceDirectory`
-selects a source-development build. Maven pins the same candidate version in its POM.
+The Gradle settings use the versioned Portal plugin after publication. Before publication,
+`example.pluginSourceDirectory` selects a local source build. Maven pins the same candidate
+version in its POM.
 
 The release driver stages real publication artifacts or imports a completed registry audit.
 It excludes cached ShardPilot binaries, keeps strict native verification, runs all three
