@@ -73,6 +73,7 @@ sourceSets.test.java.srcDir(rootProject.file('testing/java'))
 // Model shared fixtures explicitly for Gradle/IDE import. Separate classpaths keep identical
 // JUnit/TestNG class names isolated; these intentionally failing suites have no local Test task.
 sourceSets {
+    setupAffinityWorker
     executionJunitFixture {
         java.setSrcDirs([rootProject.file('testing/execution-equivalence/junit/src')])
         resources.setSrcDirs([rootProject.file('testing/execution-equivalence/junit/resources')])
@@ -86,6 +87,11 @@ sourceSets {
 }
 
 dependencies {
+    // The adapter runs against the consumer's Spock and JUnit Platform, using the same reviewed
+    // APIs as the native fixtures. These libraries are never distributed by the Gradle plugin.
+    setupAffinityWorkerCompileOnly 'org.spockframework:spock-core:2.5-groovy-5.0'
+    setupAffinityWorkerCompileOnly 'org.apache.groovy:groovy:5.1.4'
+    setupAffinityWorkerCompileOnly 'org.junit.platform:junit-platform-launcher:6.1.3'
     executionJunitFixtureImplementation platform('org.junit:junit-bom:6.1.3')
     executionJunitFixtureImplementation 'org.junit.jupiter:junit-jupiter'
     executionJunitFixtureImplementation 'org.junit.platform:junit-platform-launcher'
@@ -94,6 +100,20 @@ dependencies {
     executionSpockFixtureImplementation 'org.junit.platform:junit-platform-launcher:6.1.3'
     executionTestNgFixtureImplementation 'org.testng:testng:7.12.0'
 }
+
+tasks.named('processSetupAffinityWorkerResources', ProcessResources) {
+    // The provider is only visible on the worker classpath. Materialize its service descriptor there.
+    from('src/setupAffinityWorker/service-providers') { into 'META-INF/services' }
+}
+def setupAffinityWorkerJar = tasks.register('setupAffinityWorkerJar', Jar) {
+    archiveFileName = 'setup-affinity-worker.jar'
+    destinationDirectory = layout.buildDirectory.dir('worker')
+    from sourceSets.setupAffinityWorker.output
+}
+tasks.named('processResources', ProcessResources) {
+    from(setupAffinityWorkerJar) { into 'META-INF/shardpilot' }
+}
+tasks.named('sourcesJar', Jar) { from sourceSets.setupAffinityWorker.allJava }
 
 // This boundary ships bundled core classes plus external runtime libraries. Tests, Gradle APIs
 // and producer plugins belong to other scopes and must not appear as distributed dependencies.

@@ -30,7 +30,7 @@ gradle.projectsEvaluated {
                       test: ['testCompileClasspath', 'testRuntimeClasspath',
                              'execution.*FixtureCompileClasspath', 'execution.*FixtureRuntimeClasspath',
                              'verificationFixtures', 'verificationInfrastructureFixtures'],
-                      provided: [provided.name]]
+                      provided: [provided.name, 'setupAffinityWorkerCompileClasspath']]
         scopes.each { scope, patterns ->
             String bomTaskName = "security${scope.capitalize()}Bom"
             def bomTask = owner.tasks.register(bomTaskName, cyclonedxTask)

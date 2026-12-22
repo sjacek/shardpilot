@@ -1,6 +1,7 @@
 package io.github.sjacek.shardpilot;
 
 import org.gradle.api.Action;
+import org.gradle.api.Project;
 import org.gradle.api.file.Directory;
 import org.gradle.api.file.RegularFile;
 import org.gradle.api.provider.Provider;
@@ -165,10 +166,23 @@ public abstract class ShardPilotExtension {
             guard.getSetupAffinity().set(setupAffinityText());
         });
         task.dependsOn(validate);
+        configureRequiredWorker(project, suffix, taskName);
         task.getReports().getJunitXml().getOutputLocation().set(project.getLayout().getBuildDirectory()
                 .dir(outputNamespace().map(path -> path + "/test-results")));
         task.getReports().getHtml().getOutputLocation().set(project.getLayout().getBuildDirectory()
                 .dir(outputNamespace().map(path -> path + "/test-report")));
+    }
+
+    private void configureRequiredWorker(Project project, String suffix, String taskName) {
+        var archive = project.getLayout().getBuildDirectory().file("shardpilot/" + taskName + "/setup-affinity-worker.jar");
+        // Consumers can still configure their normal test classpath before finalization.
+        project.afterEvaluate(ignored -> {
+            String metadata = setupAffinityText().get();
+            if (metadata.isEmpty() || !SetupAffinity.REQUIRED_ADAPTER.equals(SetupAffinity.parse(metadata).adapter())) return;
+            var worker = project.getTasks().register("extract" + suffix + "SetupAffinityWorker",
+                    ExtractSetupAffinityWorker.class, extract -> extract.getArchive().set(archive));
+            task.setClasspath(task.getClasspath().plus(project.files(worker.flatMap(ExtractSetupAffinityWorker::getArchive))));
+        });
     }
 
     private static File resolve(File base, String path) {

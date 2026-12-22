@@ -8,6 +8,12 @@ For build, CI and publication details, see the [maintainer documentation](docs/R
 
 ## Unreleased
 
+### Added
+
+- Require selected Spock classes to run consecutively in one Gradle test worker, even when the
+  group makes up the entire selection. Enable required grouping with the
+  [setup-aware scheduling configuration](docs/setup-aware-scheduling.md).
+
 ### Fixed
 
 - The Jupiter, Spock and TestNG PostgreSQL/RabbitMQ examples use patched JDBC, Netty and Commons
