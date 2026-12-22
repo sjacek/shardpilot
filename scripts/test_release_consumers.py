@@ -133,6 +133,28 @@ class ReleaseConsumerTest(unittest.TestCase):
         release.seed_downloads(source, target, 'gradle')
         self.assertEqual([paths[0]], [p.relative_to(target).as_posix() for p in target.rglob('*') if p.is_file()])
 
+    def test_affected_base_uses_the_first_parent_with_a_different_tree(self):
+        head, first, second = 'a' * 40, 'b' * 40, 'c' * 40
+        current_tree, other_tree = 'd' * 40, 'e' * 40
+        for parent_trees, expected in [
+                ([other_tree], first),
+                ([other_tree, current_tree], first),
+                ([current_tree, other_tree], second),
+                ([current_tree, current_tree], None),
+        ]:
+            with self.subTest(parent_trees=parent_trees):
+                revisions = [head, *[first, second][:len(parent_trees)]]
+                with patch.object(release.subprocess, 'check_output', side_effect=[
+                        ' '.join(revisions) + '\n', '\n'.join([current_tree, *parent_trees]) + '\n',
+                ]) as git:
+                    if expected is None:
+                        with self.assertRaisesRegex(ValueError, 'requires HEAD to differ'):
+                            release.affected_base(self.root)
+                    else:
+                        self.assertEqual(expected, release.affected_base(self.root))
+                    git.assert_called_with(['git', '-C', str(self.root), 'show', '-s', '--format=%T', *revisions],
+                                           text=True)
+
     def test_fresh_gradle_driver_uses_packaged_coordinates_without_source_substitution(self):
         output = self.root / 'consumer'
         with patch.object(workflow.subprocess, 'check_output', return_value='a' * 40), \

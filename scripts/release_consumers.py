@@ -177,6 +177,18 @@ def launch(command, log, environment=None):
         raise RuntimeError('Release-consumer preparation failed; inspect ' + str(log))
 
 
+def affected_base(directory):
+    """Choose a parent that supplies a real committed diff for the affected profile."""
+    git = ['git', '-C', str(directory)]
+    head, *parents = subprocess.check_output([*git, 'rev-list', '--parents', '-1', 'HEAD'], text=True).split()
+    trees = subprocess.check_output([*git, 'show', '-s', '--format=%T', head, *parents], text=True).splitlines()
+    # A branch-update merge can have the same tree as its first parent.
+    for parent, tree in zip(parents, trees[1:], strict=True):
+        if tree != trees[0]:
+            return parent
+    raise ValueError('Packaged affected-profile acceptance requires HEAD to differ from a parent')
+
+
 def prepare(output, gradle, maven, maven_repository, registry=None):
     """Stage producer publications or import authenticated registry evidence, retaining their provenance."""
     output.mkdir(parents=True)
@@ -250,7 +262,7 @@ def accept(output, gradle, maven, maven_repository, gradle_home, registry=None, 
     # Committed Git input is a separate clean clone, never a source substitution in a consumer build.
     git_data = output / 'git-input'
     launch(['git', '-c', 'core.autocrlf=false', 'clone', '--local', '--shared', str(ROOT), str(git_data)], output / 'git-input.log')
-    base = subprocess.check_output(['git', '-C', str(git_data), 'rev-parse', 'HEAD^'], text=True).strip()
+    base = affected_base(git_data)
     rows = []
     for tool, command in [('gradle', gradle), ('maven', maven)]:
         if tool == 'maven':
