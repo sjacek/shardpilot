@@ -5,12 +5,14 @@ import org.gradle.api.GradleException;
 import org.gradle.api.file.RegularFileProperty;
 import org.gradle.api.tasks.OutputFile;
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 
 /** Makes the bundled adapter a regular native test classpath input before Gradle snapshots it. */
+@DisableCachingByDefault(because = "Extracting the small bundled worker archive is cheaper than caching it")
 public abstract class ExtractSetupAffinityWorker extends DefaultTask {
     /** Creates the extraction task managed by Gradle. */
     public ExtractSetupAffinityWorker() { }

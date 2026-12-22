@@ -20,7 +20,7 @@ plugins {
 
 allprojects {
     group = 'io.github.sjacek'
-    version = '0.6.0'
+    version = '0.7.0'
 }
 
 // The Gradle adapter uses this text for both its Portal listing and publication POMs.
@@ -31,6 +31,7 @@ project.setDescription('ShardPilot helps shorten CI feedback for large JVM unit 
         'Works with existing JUnit Jupiter, Spock and TestNG tasks while preserving nested test families and configured test filters. ' +
         'Opt-in YAML selection manifests run a chosen test subset on one or multiple shards with separate suite evidence. ' +
         'Optional per-task controls set worker heap size, parallel forks and process recycling. ' +
+        'Optional Spock groups keep related selected classes on one shard and run them consecutively in one worker. ' +
         'Opt-in YAML class manifests and standalone JSON and HTML reports compare planned assignments with class selections collected from CI jobs. ' +
         'Opt-in history refresh creates candidate TSV and JSON from existing JUnit XML without rerunning tests or modifying maintained history. ' +
         'Supports Gradle Configuration Cache and any CI provider without a coordinator, replacement test runner or telemetry. ' +

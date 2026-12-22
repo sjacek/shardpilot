@@ -1,6 +1,7 @@
-# Setup-aware scheduling — development contract
+# Setup-aware scheduling
 
-This opt-in source feature is not part of the published 0.6.0 release. Existing consumers keep their pinned release. Do not republish modified bytes as 0.6.0; release and checksum review precede adoption.
+This opt-in Gradle feature is part of the [0.7.0 release candidate](releases/0.7.0.md).
+After publication, use the same reviewed plugin version in the planner, workers and evidence jobs.
 
 ## Compatibility and scope
 

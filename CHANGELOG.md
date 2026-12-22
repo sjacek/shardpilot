@@ -8,10 +8,15 @@ For build, CI and publication details, see the [maintainer documentation](docs/R
 
 ## Unreleased
 
+## [0.7.0](docs/releases/0.7.0.md) — pending publication
+
 ### Added
 
+- Prefer running related Spock classes in the same worker to reuse JVM-local setup. ShardPilot
+  limits how much the resulting placement can increase the largest measured shard load.
 - Require selected Spock classes to run consecutively in one Gradle test worker, even when the
-  group makes up the entire selection. Enable required grouping with the
+  group makes up the entire selection. A small selection can leave some shards empty. Enable
+  grouping with the
   [setup-aware scheduling configuration](docs/setup-aware-scheduling.md).
 
 ### Fixed
@@ -22,9 +27,8 @@ For build, CI and publication details, see the [maintainer documentation](docs/R
 
 ### Compatibility
 
-- The repository build targets Gradle 9.9.4 and Maven 3.10.3 while retaining the older supported
-  consumer test targets. Maintainers using required GitHub checks must update the six changed
-  runtime status names before merging; see the [migration steps](docs/releases.md#keep-required-checks-aligned-with-the-matrix).
+- Required grouping uses Gradle's native `Test` task with Spock 2.5 and JUnit Platform 6.1.3.
+  Enable it on a task configured for a single sequential worker with process recycling disabled.
 
 ## [0.6.0](docs/releases/0.6.0.md) — 2026-11-18
 

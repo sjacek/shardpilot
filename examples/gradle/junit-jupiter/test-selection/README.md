@@ -2,7 +2,7 @@
 
 [Gradle examples](../../README.md) Â· [Selection guide](../../../../docs/test-selection.md)
 
-Uses **0.6.0**. Run from the repository root with Java 17+ and the
+Uses the plugin from this checkout. Run from the repository root with Java 17+ and the
 Wrapper. The composite resolves this checkout; Docker and a published plugin are not required.
 Three classes are eligible. `selection.yaml` chooses Alpha and Beta, leaving Gamma out.
 
